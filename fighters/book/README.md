@@ -16,7 +16,7 @@
 
 ## The movements
 
-On the page, a move with an arrow can be watched: 90 movements, tied to 749 of the 1,547 moves in 213 styles. 35 show two people. 60 were recorded from real people, **25 throws, locks and chokes were drawn by hand** after named teachers, and the page says so each time.
+On the page, a move with an arrow can be watched: 90 movements, tied to 749 of the 1,547 moves in 213 styles. 38 show two people. 60 were recorded from real people, **28 throws, locks and chokes were drawn by hand** after named teachers, and the page says so each time.
 
 | | Moves | What it means |
 |---|---|---|
