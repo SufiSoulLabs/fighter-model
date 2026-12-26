@@ -1,6 +1,7 @@
 # What real fighters did in real bouts, counted by somebody else. ONLY COUNTED NUMBERS, each with its source: how a style thinks is judged against these, not against our own idea of it.
 # style | what | number, or from-to | whose fights | source
 #   what: blows = blows a minute for one fighter, defends = blocks and evasions a minute, hand = % of blows that are punches, lands = % of blows that land, takedowns = tries a minute
+#         grab X+Y = % of the grabs that are ours X or Y; lock X = % of the chokes and joint locks; two kinds joined by + are taken together
 #         top = the blows used most, when nobody says how often (single moves; + between the first and the second)
 #         low (at the leg), middle (ribs and belly), high, front, knee, spin, sweep = % of the kicks and knees; straight, hook, upper = % of the punches
 boxing | blows | 20-21 | 79 bouts, elite amateur men | Davis 2015 pubmed.ncbi.nlm.nih.gov/24912199, 2018 pubmed.ncbi.nlm.nih.gov/30480653
@@ -26,5 +27,33 @@ olympic taekwondo | blows | 5-6 | 12 men, world championships 2005: 31 kicks, 28
 point karate | blows | 6 | 14 elite men, point karate of all styles: high-intensity actions | pubmed.ncbi.nlm.nih.gov/23881174
 point karate | hand | 76 | the same | the same
 point karate | lands | 9 | elite men: scoring blows among all blows | pubmed.ncbi.nlm.nih.gov/26434016
+muay thai | blows | 6.9 | 16 Thai champions who won, bouts of 15 minutes: 18 knees, 18 punches, 11 kicks at the leg, 33 at body and neck, 23 push kicks (the study's own model, its table 1) | Myers 2013 www.scirp.org/html/39710.html
+muay thai | hand | 17 | the same | Myers 2013
+muay thai | defends | 3.7 | the same: 56 a bout | Myers 2013
+muay thai | takedowns | .9 | the same: 13 times into the clinch, 1 throw a bout | Myers 2013
+muay thai | grab clinch | 92 | the same | Myers 2013
+muay thai | knee | 21 | the same, of kicks and knees | Myers 2013
+muay thai | low | 13 | the same | Myers 2013
+muay thai | middle+high | 39 | the same | Myers 2013
+muay thai | front | 27 | the same | Myers 2013
+muay thai | straight | 83 | Thai and UK champions, 32 winners | Myers 2013
+muay thai | hook | 15 | the same | Myers 2013
+muay thai | upper | 2 | the same | Myers 2013
+muay thai | elbow | 4 | the same: elbows have no row; all rows together leave 0.9 a bout for everything else | Myers 2013
+judo | grab shoulder | 51 | men, Olympic Games 2012: 329 seoi-nage among the 646 tries of the eight throws listed | Sacripanti 2013 arxiv.org/abs/1308.0716, table 4
+judo | grab hip | 21 | the same: 138 uchi-mata; our hip throw is the nearest we have | the same
+judo | grab trip | 17 | the same: 110 o-uchi-gari and ko-uchi-gari | the same
+sumo | grab waist | 52 | 2131 bouts of all divisions, March 2024, how they were won: forced out by the belt (yorikiri and its kin) | Sumo Reference, table by M. P. Campbell sumostats.substack.com/p/haru-basho-2024-kimarite-high-level
+sumo | grab snap | 27 | the same: slapped or pulled down (hatakikomi, tsukiotoshi, hikiotoshi) | the same
+sumo | grab throw+hip | 19 | the same: thrown (the nage group) | the same
+sumo | grab reap+trip | 2 | the same: tripped | the same
+freestyle wrestling | grab tackle | 50 | world championships 2025, seniors: single and double leg, share of the points won standing by a technique | United World Wrestling academy.uww.org FS_ANALYSIS-WCH-2025, table of techniques
+freestyle wrestling | grab hip+shoulder | 6 | the same | the same
+freestyle wrestling | grab lift | 4 | the same: suplex | the same
+greco-roman wrestling | grab hip+shoulder | 24 | the same, Greco-Roman, with lifts from the ground | United World Wrestling academy.uww.org GR_Competitive-Analysis-WCH-2025, table 1
+greco-roman wrestling | grab lift | 39 | the same: suplex, standing and from the ground | the same
+brazilian jiu-jitsu | lock choke | 45 | black belts, world championships 2023, quarter-finals on: 21 of 47 submissions were a choke from the back | ibjjf.com/news/2023-world-championships-submission-breakdown
+brazilian jiu-jitsu | lock armbar | 21 | the same: 10 | the same
+brazilian jiu-jitsu | lock triangle | 9 | the same: 4 | the same
 kyokushin | top | body + legkick round | finals of national and international championships: back-hand punch and round kick; no counts given | congress.nsa.bg/pdf/2019/28.pdf
 mixed martial arts | takedowns | .2-.4 | 1.0 to 1.9 tries a round of 5 minutes | pubmed.ncbi.nlm.nih.gov/31523324
