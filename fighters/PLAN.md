@@ -28,6 +28,7 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 - **Later, not now:** mix and match styles; let styles evolve; work out how two styles would fight each other, and why one wins.
 - **From inside to outside.** "Prioritize what forms first." The to-do list follows that: nothing outer is polished while something inside it is missing.
 - Search widely before building: repositories, best practices, materials.
+- **First one fighter from every style, healthy and sober.** "We don't need the drunk right now. We just need a fighter from every different fighting style." (26 December.) Drunk, angry, tired, beginner and the pasts stay in `words.js` as they are and get no more work until every style has its fighter.
 - **Free to try** (26 December). Whether and when somebody pays after that is not decided; the suggestion on the table is free for hobby games, paid once a game earns money. Before anything is sold: choose a licence and check the terms of every recording again.
 - Free tools only, unless the owner agrees to a cost. Nothing private in this repository.
 - The owner judges 20 finished sample moves before the rest are made.
@@ -40,13 +41,14 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 1. **In training since 26 December, 06:10 UTC:** 47 moves: the 22 first blows, elbow, knee, low kick, five open-hand blows (`chop hammer ridge spear push`), eight throws (`tackle throw lift hip reap shoulder trip snap`), three plain holds (`clinch waist pin`), six chokes and locks (`choke guillotine armbar triangle armlock leglock`), and two new defences: `shin` (stops kicks at the legs) and `sprawl` (stops takedowns that need the hips). In a choke or lock somebody with 18 health or less **gives up**. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
 2. **After it:** `odds.py`, `pack.py`, then `balance.py`, `check.py` with several seeds, `words-check.mjs`, `serve-check.mjs`, `exam.mjs`; then the page "Tell me a fighter".
 3. **This repository** was opened by the owner on 26 December: "Main has something. We'll open a new repo." The fighter model lives here, on `main`, and came with its whole history from [Vesper](https://github.com/SufiSoulLabs/vesper), a game. Work on it here only; the copy on Vesper's branch `claude/friendly-goldberg-ca1cbl` is old and was never merged there.
-4. **Then:** the master test without weapons (ring 7). It shows what is still missing.
-5. **The way to the master (the owner asked "how long?", 26 December):**
+4. **Then a fighter for every style.** 222 of the 272 styles have at least one bare-hand move; the other 50 are weapons only and wait. Of the 222, by how many of their three favourite moves are really theirs: **38 all three, 65 two, 49 one, 70 none** (aikido, hung ga, chen tai chi, eagle claw, freestyle wrestling and others fight with stand-ins). No two are exactly the same, but 15 share the same three grabs. Goal: all 222 at three. Start with the 70.
+5. **Then:** the master test without weapons (ring 7). It shows what is still missing.
+6. **The way to the master (the owner asked "how long?", 26 December):**
    - *First master:* this training (about 3.3 s a round, 1,000 rounds, done about 07:05 UTC), then odds, checks and `master.py`. The same day.
    - *A master who passes the three checks:* a guess of three to six more rounds of "see what he lacks, add it, train again", about an hour of training each.
    - *A master who holds every hand-to-hand move:* no date. It waits for recordings nobody has given away yet (headbutts, palms, wrist locks), and for people who practise a style to say whether it is right.
-6. **Next round, from [science.md](science.md):** headbutt and palm strike into the ring; harm by measured force; a tired man loses less force and more speed; a drunk reacts later. One round kick becomes three (Muay Thai, karate, taekwondo) from measured numbers. Then build the foot sweep and the first wrist lock (shihonage, nikyo, sankyo have recipes).
-7. **Still nothing to watch for:** claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
+7. **Next round, from [science.md](science.md):** headbutt and palm strike into the ring; harm by measured force; (tired and drunk wait, see the decision above). One round kick becomes three (Muay Thai, karate, taekwondo) from measured numbers. Then build the foot sweep and the first wrist lock (shihonage, nikyo, sankyo have recipes).
+8. **Still nothing to watch for:** claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
 
 ## Where it stands
 
@@ -94,7 +96,7 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 - [ ] A move set for every style: stance, step, guard, quick, heavy, low, high, special, answer to a miss. Every move marked *from this style*, *borrowed from a close one* or *missing*.
 - [ ] Check them against real matches and with people who know the styles.
 
-**4. The person.** Past, nature, condition.
+**4. The person.** Past, nature, condition. *Waits until every style has its fighter.*
 - [x] Layers from plain words, a first version.
 - [ ] Understand unusual sentences.
 - [ ] Condition must be seen as well as counted: a drunk sways, a tired one drops the hands.
