@@ -6,7 +6,14 @@ out = {}
 for n, m in book['moves'].items():
     if n in ('swing', 'swung'): continue
     P = places(m, n in CUTS); P[..., [0, 2]] -= P[:, :1][..., [0, 2]]; out[n] = np.round(P[..., [2, 1, 0]] * 100).astype(int).reshape(len(P), -1).tolist()
-for n in STRIKES: out[n] = np.round(strike(n)[2]).astype(int).reshape(-1, len(B) * 3).tolist()
+blows = {}
+for n in STRIKES: blows[n] = np.round(strike(n)[2]).astype(int).reshape(-1, len(B) * 3).tolist()
+def chin(c, rest=15):
+    """In ten of the cut kicks the head hangs 30 to 73 degrees forward all the way through, also standing in guard: that is how their skeleton was drawn, not what the man did (the other recordings: -35 to 20). The whole clip is turned back until its middle picture holds the head like our body at rest; the nods in it stay."""
+    X = np.array(c, float).reshape(len(c), len(B), 3); u = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-9); g = lambda b: X[:, B.index(b)]; up = u(g('neck_01') - g('spine_02')); fwd = u(np.cross(up, g('upperarm_l') - g('upperarm_r'))); side = np.cross(fwd, up); h = g('Head') - g('neck_01'); a = np.degrees(np.arctan2((h * fwd).sum(-1), (h * up).sum(-1))); m = np.median(a)
+    if m < 25: return c
+    k = np.radians(m - rest); f, y, z = (h * fwd).sum(-1), (h * up).sum(-1), (h * side).sum(-1); X[:, B.index('Head')] = g('neck_01') + ((f * np.cos(k) - y * np.sin(k))[:, None] * fwd + (y * np.cos(k) + f * np.sin(k))[:, None] * up + z[:, None] * side); return np.round(X).astype(int).reshape(len(c), -1).tolist()
+out = {n: chin(c) for n, c in out.items()} | blows
 # Two defences: the shin raised against a low kick (recorded), the legs thrown back against a takedown (drawn)
 for n, c, a, k in (('shin', 'w-check', None, 5), ('sprawl', 'd-sprawl', 9, 9)):
     P = pair(c)[0]; P[..., [0, 2]] -= P[:, :1][..., [0, 2]]; a = a or int(P[:, [I['calf_l'], I['calf_r']], 1].max(1).argmax()); t = np.clip(np.r_[a - k * np.array([1, 2 / 3, 1 / 3, 0]), a + np.arange(1, 10) * 1.25], 0, len(P) - 1).round().astype(int); out[n] = np.round(P[t]).astype(int).reshape(-1, len(B) * 3).tolist()

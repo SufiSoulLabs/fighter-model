@@ -24,13 +24,18 @@ GRABS = {n: dict(zip('limb reach height windup speed recover cost dmg down hold 
     choke=('grab', .65, 1.5, .28, 3, .6, 15, 13, 0, 2., 0, 1, 0, 'd-choke'), guillotine=('grab', .95, .5, .15, 3, .5, 12, 11, 0, 1.8, 1, 1, 0, 'd-guillotine'), armbar=('grab', 1., .5, .2, 3, .6, 14, 14, 0, 1.8, 1, 1, 0, 'd-armbar'),
     triangle=('grab', .95, .5, .22, 3, .6, 14, 14, 0, 2.2, 1, 1, 0, 'd-triangle'), armlock=('grab', 1., .5, .17, 3, .5, 12, 12, 0, 1.8, 1, 1, 0, 'd-kimura'), leglock=('grab', 1.15, .5, .2, 3, .6, 13, 13, 0, 1.6, 1, 1, 0, 'd-kneebar')).items()}
 CLIPS = json.loads((here / 'book/clips.json').read_text()); Q = CLIPS['points']
+def foot(G, q):
+    """Feet were not recorded. A foot goes where its knee goes (a knee is a hinge): square to the shin, on the side the knee bends to; with a straight leg, where hips and back face. Our own rule. (Until 26 December they always pointed at the other man, also when he had his back to him.)"""
+    u = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-6); hip, knee, ankle = (G[f'{b}_{q}'] for b in ('thigh', 'calf', 'foot')); shin = u(ankle - knee); front = u(np.cross(G['spine_03'] - G['pelvis'], G['thigh_l'] - G['thigh_r'])); bent = knee - (hip + ankle) / 2; f = bent + front * 6; f = u(f - shin * (f * shin).sum(-1, keepdims=True)); r = np.exp(-.5 * (np.arange(-6, 7) / 2.5) ** 2); r /= r.sum()
+    if len(f) > 1: f = u(np.stack([np.convolve(np.pad(f[:, i], 6, 'edge'), r, 'valid') for i in range(3)], -1))
+    b = 13 * f + 5 * shin; b[:, 1] = np.maximum(b[:, 1], 2 - ankle[:, 1]); return b
 def pair(c, a=0, z=None):
-    """Two people in one recording (book/clips.json, 30 pictures a second), on our bones, in cm: forward, up, sideways. Both stand round the middle between them, turned so that the other one is always in front"""
+    """Two people in one recording (book/clips.json, 30 pictures a second), on our bones, in cm: forward, up, left (up to 26 December the left was right: every throw and twelve blows were a mirror image with the names of the sides left as they were, so chest and knees faced opposite ways). Both stand round the middle between them, turned so that the other one is always in front"""
     P = np.stack([np.array(CLIPS['clips'][c][w], float).reshape(-1, len(Q), 3) for w in 'fg'], 1)[a:z]; hip = P[:, :, 0][..., [0, 2]]; way = hip[:, 1] - hip[:, 0]; r = np.exp(-.5 * (np.arange(-16, 17) / 7) ** 2); way = np.stack([np.convolve(np.pad(way[:, i], 16, 'edge'), r / r.sum(), 'valid') for i in (0, 1)], 1)
     y = np.arctan2(way[:, 1], way[:, 0])[:, None, None]; mid = hip.mean(1)[:, None, None]; X, Z = P[..., 0] - mid[..., 0], P[..., 2] - mid[..., 1]; X, Z = X * np.cos(y) + Z * np.sin(y), Z * np.cos(y) - X * np.sin(y); out = []
     for w, s in ((0, 1), (1, -1)):
-        G = {b: np.stack([s * X[:, w, i], P[:, w, i, 1], s * Z[:, w, i]], -1) for i, b in enumerate(Q)}; lerp = lambda a, b, k: G[a] * (1 - k) + G[b] * k; G['spine_01'], G['spine_02'] = lerp('pelvis', 'spine_03', .25), lerp('pelvis', 'spine_03', .55)
-        for q in 'lr': G['clavicle_' + q] = lerp('neck_01', 'upperarm_' + q, .3); G['ball_' + q] = G['foot_' + q] + np.array([13., -5, 0])     # feet were not recorded: they point forward
+        G = {b: np.stack([s * X[:, w, i], P[:, w, i, 1], -s * Z[:, w, i]], -1) for i, b in enumerate(Q)}; lerp = lambda a, b, k: G[a] * (1 - k) + G[b] * k; G['spine_01'], G['spine_02'] = lerp('pelvis', 'spine_03', .25), lerp('pelvis', 'spine_03', .55)
+        for q in 'lr': G['clavicle_' + q] = lerp('neck_01', 'upperarm_' + q, .3); G['ball_' + q] = G['foot_' + q] + foot(G, q)
         out.append(np.stack([G[b] for b in B], 1))
     return out
 # Blows out of those recordings: the joint that strikes, and how long before it lands the blow begins
@@ -41,7 +46,7 @@ STRIKES = dict(elbow=('w-elbow', 'lowerarm', .2), knee=('w-knee', 'calf', .3), l
 def alone(c, j, at):
     """One person: the same, turned so that the limb that strikes points forward when it lands (at)"""
     P = np.array(CLIPS['clips'][c]['f'], float).reshape(-1, len(Q), 3); h = P[at, [Q.index(f'{j}_{q}') for q in 'lr']] - P[at, 0]; h = h.mean(0) if c[0] == 't' else h[np.argmax(np.hypot(h[:, 0], h[:, 2]))]; y = np.arctan2(h[2], h[0]); X, Z = P[..., 0] * np.cos(y) + P[..., 2] * np.sin(y), P[..., 2] * np.cos(y) - P[..., 0] * np.sin(y)
-    G = {b: np.stack([X[:, i], P[:, i, 1], Z[:, i]], -1) for i, b in enumerate(Q)}; lerp = lambda a, b, k: G[a] * (1 - k) + G[b] * k; G['spine_01'], G['spine_02'] = lerp('pelvis', 'spine_03', .25), lerp('pelvis', 'spine_03', .55)
+    G = {b: np.stack([X[:, i], P[:, i, 1], -Z[:, i]], -1) for i, b in enumerate(Q)}; lerp = lambda a, b, k: G[a] * (1 - k) + G[b] * k; G['spine_01'], G['spine_02'] = lerp('pelvis', 'spine_03', .25), lerp('pelvis', 'spine_03', .55)
     for q in 'lr': G['clavicle_' + q] = lerp('neck_01', 'upperarm_' + q, .3)
     return np.stack([G[b] for b in B], 1)
 def strike(n):
