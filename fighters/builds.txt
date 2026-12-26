@@ -12,3 +12,4 @@ kyokushin | 1.8 | 81.9 | .6 | 0 | kyokushin | 28 men of Kyokushin, 6th kyu to 3r
 freestyle | 1.754 | 71.1 | .85 | 0 | freestyle wrestling | 16 male freestyle wrestlers, 20.2 years, 11.2% fat, before they lost weight for a competition (pmc.ncbi.nlm.nih.gov/articles/PMC11518747, 2024)
 bjj | 1.785 | 74.8 | .6 | 0 | brazilian jiu-jitsu | 10 men, purple to black belt, 24.7 years (pmc.ncbi.nlm.nih.gov/articles/PMC8589206, 2021)
 pointkarate | 1.813 | 77.6 | .5 | 0 | point karate | 19 elite kumite competitors, 21 years (pmc.ncbi.nlm.nih.gov/articles/PMC3588641, 2011). Not Shotokan: the study does not say which school they come from, so Shotokan has no build yet
+shotokan | 1.742 | 86.7 | .75 | 0 | shotokan | only 3 men, 1st dan, 21 to 23 years, one of them 104 kg (Karate Stances Dataset, Porto, CC0, doi.org/10.6084/m9.figshare.32288943; the 4 women: 1.594 m, 73.8 kg)
