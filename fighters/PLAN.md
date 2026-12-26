@@ -28,6 +28,7 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 - **Later, not now:** mix and match styles; let styles evolve; work out how two styles would fight each other, and why one wins.
 - **From inside to outside.** "Prioritize what forms first." The to-do list follows that: nothing outer is polished while something inside it is missing.
 - Search widely before building: repositories, best practices, materials.
+- **Free to try** (26 December). Whether and when somebody pays after that is not decided; the suggestion on the table is free for hobby games, paid once a game earns money. Before anything is sold: choose a licence and check the terms of every recording again.
 - Free tools only, unless the owner agrees to a cost. Nothing private in this repository.
 - The owner judges 20 finished sample moves before the rest are made.
 - Explain in plain, short words, pictures first. Twice the owner could not tell what was being done.
