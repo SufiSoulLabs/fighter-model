@@ -29,6 +29,7 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 - **From inside to outside.** "Prioritize what forms first." The to-do list follows that: nothing outer is polished while something inside it is missing.
 - Search widely before building: repositories, best practices, materials.
 - **The core is to master every hand-to-hand style, and nothing else until that is done.** Every style counts the same, boxing too. Said twice on 26 December.
+- **"Hand to hand" means the full body** (the owner, 26 December: "full body physical fighting"): fists, open hands, elbows, knees, legs, head, throws, holds, locks, chokes and the ground, with footwork and defence. Only weapons are outside.
 - **First one fighter from every style, healthy and sober.** "We don't need the drunk right now. We just need a fighter from every different fighting style." (26 December.) Drunk, angry, tired, beginner and the pasts stay in `words.js` as they are and get no more work until every style has its fighter.
 - **Free to try** (26 December). Whether and when somebody pays after that is not decided; the suggestion on the table is free for hobby games, paid once a game earns money. Before anything is sold: choose a licence and check the terms of every recording again.
 - Free tools only, unless the owner agrees to a cost. Nothing private in this repository.
