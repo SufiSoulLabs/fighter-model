@@ -1,5 +1,5 @@
 """Can a real body do this? Every move and every throw in poses.json, joint by joint: python fighters/measure/joints.py [-v]
-knee back: the knee bends the wrong way, degrees, seen from the shin, because the foot sits on the shin (seen from the thigh even a filmed champion failed); not asked while the foot is stretched in line with the shin. knee, elbow: how far it bends. length: how much a bone changes its length inside one clip, percent; bones do not, so this is the recording's or our mistake."""
+knee back: the knee bends the wrong way, degrees, seen from the shin, because the foot sits on the shin (seen from the thigh even a filmed champion failed); not asked while the foot is stretched in line with the shin. knee, elbow: how far it bends. length: how much a bone changes its length inside one clip, percent; bones do not, so this is the recording's or our mistake. The limits in MAX are ours, wide on purpose: no open table of joint limits has been read yet. Fails when a clip outside KNOWN is over them."""
 import json, pathlib, sys, numpy as np
 P = json.loads((pathlib.Path(__file__).parent.parent / 'poses.json').read_text()); B = {b: i for i, b in enumerate(P['bones'])}; unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=-1, keepdims=True), 1e-6)
 clips = {**P['moves'], **{f'{s}: {k}': v for s, m in P.get('own', {}).items() for k, v in m.items()}, **{f'{k} ({w})': v[w] for k, v in P['duo'].items() for w in 'ab'}}
@@ -13,4 +13,6 @@ for n, c in clips.items():
     w = {k: round(float(v)) for k, v in r.items() if v > MAX[k]}
     if w: bad[n] = w
     if '-v' in sys.argv: print(n, {k: round(float(v)) for k, v in r.items()})
+KNOWN = {'armbar (a)', 'hip (b)', 'reap (b)'}      # a few degrees over, 26 December
 print(len(clips), 'clips,', len(bad), 'with something a body cannot do:'); [print(' ', n, w) for n, w in sorted(bad.items(), key=lambda x: -max(x[1].values()))]
+sys.exit(bool(set(bad) - KNOWN))
