@@ -10,7 +10,7 @@ const s = http.createServer((q, r) => { const p = path.join(D, q.url === '/' ? '
     await p.evaluate(async ([one, two, act]) => {
       const { load } = await import('/fighter.js'), { theatre } = await import('/shadow.js'), S = await load('/model.json'), get = async u => (await fetch(u)).json(), raw = await get('/model.json')
       if (!S.actions.includes(act)) throw Error('no such blow: ' + act + '. There are: ' + S.actions.join(' '))
-      const T = theatre(document.getElementById('c'), Object.assign(await get('/poses.json'), { stances: S.stances })), B = S.bout(S.style(one), S.style(two), 'q3'), st = B.step.bind(B); let n = 0, hit = 0; window.log = []
+      const T = theatre(document.getElementById('c'), Object.assign(await get('/poses.json'), { stances: S.stances, body: await get('/body.json') })), B = S.bout(S.style(one), S.style(two), 'q3'), st = B.step.bind(B); let n = 0, hit = 0; window.log = []
       B.step = () => { n++; const gap = B.fighters[1].x - B.fighters[0].x, m = hit ? (n < hit + 14 ? 'wait' : null) : gap > 1 ? 'in' : (hit = n, window.at = 1, act), e = st(m ? { 0: m, 1: 'wait' } : {}); log.push(...e.map(x => x.what + ':' + (x.move ?? ''))); return e }; T.play(B, raw.moves, { pace: .3 })
     }, [one, two, act]); await p.waitForFunction(() => window.at, null, { polling: 10, timeout: 30000 })
     for (let i = 0; i < 6; i++) { await p.screenshot({ path: `${out}-${i}.png` }); await p.waitForTimeout(190) } console.log((await p.evaluate(() => log.slice(0, 4))).join(' '))

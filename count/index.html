@@ -60,7 +60,7 @@ const kind = k => KINDS.find(x => x.k === k) ?? KINDS[8], kindOf = m => KINDS.fi
 const FINALS = [['2019, 12th World Open: Mikio Ueda and Aleksandr Eremenko', 'https://www.youtube.com/watch?v=q8TnNXEDdeA', ['Mikio Ueda', 'Aleksandr Eremenko']], ['2003, 8th World Open: Hitoshi Kiyama and Sergey Plekhanov', 'https://www.youtube.com/watch?v=sfEdmDvcnqM', ['Hitoshi Kiyama', 'Sergey Plekhanov']], ['1999, 7th World Open: Francisco Filho and Hajime Kazumi', 'https://www.youtube.com/watch?v=VmpC6Y1KR4E', ['Francisco Filho', 'Hajime Kazumi']]]
 // Our own fighter in 200 bouts against another like him, shares of all his blows (fighters/fights.mjs, 26 December)
 const OURS = { punch: 40, low: 13, middle: 0, high: 34, front: 11, spin: 3, knee: 0, other: 0 }
-const [S, book, raw] = await Promise.all([load('./model.json'), get('./poses.json'), get('./model.json')]), T = theatre($('stage'), Object.assign(book, { stances: S.stances }))
+const [S, book, raw, body] = await Promise.all([load('./model.json'), get('./poses.json'), get('./model.json'), get('./body.json')]), T = theatre($('stage'), Object.assign(book, { stances: S.stances, body }))
 
 // Pictures on the buttons: one moment of each recording
 const shadow = d => { const own = book.own.kumite, m = own[d.clip] ?? book.moves[d.clip], q = m[Math.min(d.f, m.length - 1)], I = Object.fromEntries(book.bones.map((b, i) => [b, i])), P = b => [q[I[b] * 3], -q[I[b] * 3 + 1]], L = (a, b, w) => { const [x, y] = P(a), [u, v] = P(b); return `<path d="M${x} ${y}L${u} ${v}" stroke-width="${w}"/>` }, xs = book.bones.map(b => P(b)[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2, h = P('Head'), n = P('neck_01')

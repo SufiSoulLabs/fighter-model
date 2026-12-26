@@ -1,6 +1,7 @@
 """Recorded moves as joint places, side view first (forward, up, sideways, in cm), for the shadows on the test page: python3 fighters/poses.py -> poses.json"""
 import json, pathlib, numpy as np
 from measure import book, places, B, I, CUTS, STRIKES, pair, strike
+from bones import mend
 out = {}
 for n, m in book['moves'].items():
     if n in ('swing', 'swung'): continue
@@ -13,6 +14,12 @@ for n, c, a, k in (('shin', 'w-check', None, 5), ('sprawl', 'd-sprawl', 9, 9)):
 duo = {}
 for n, (c, a, k, z) in dict(tackle=('w-legs', 12, 25, 51), throw=('w-down', 22, 30, 70), lift=('w-lift', 2, 8, 46), clinch=('w-tie', 8, 14, 50), waist=('w-waist', 0, 4, 28), pin=('w-top', 0, 2, 25),
     hip=('d-hip', 0, 9, 42), reap=('d-osoto', 6, 20, 60), shoulder=('d-seoi', 7, 20, 66), trip=('d-inside', 0, 14, 72), snap=('d-snap', 0, 2, 12), choke=('d-choke', 0, 6, 60), guillotine=('d-guillotine', 0, 6, 30), armbar=('d-armbar', 10, 26, 70), triangle=('d-triangle', 0, 14, 62), armlock=('d-kimura', 0, 9, 60), leglock=('d-kneebar', 0, 6, 40)).items():
-    out2 = [np.round(P).astype(int).reshape(len(P), -1).tolist() for P in pair(c, a, z + 1)]
+    fixed = [mend(P, B) for P in pair(c, a, z + 1)]; print(n, 'joints moved, cm: middle', *(f'{np.median(d):.1f}' for _, d in fixed), 'most', *(f'{d.max():.0f}' for _, d in fixed)); out2 = [np.round(P).astype(int).reshape(len(P), -1).tolist() for P, _ in fixed]
     duo[n] = dict(hold=k - a, a=out2[0], b=out2[1])
-f = pathlib.Path(__file__).parent / 'poses.json'; f.write_text(json.dumps({'bones': B, 'moves': out, 'duo': duo, 'own': {p.stem: json.loads(p.read_text()) for p in sorted((f.parent / 'own').glob('*.json'))}}, separators=(',', ':'))); print(f.stat().st_size // 1024, 'KB')
+f = pathlib.Path(__file__).parent / 'poses.json'; own = {p.stem: json.loads(p.read_text()) for p in sorted((f.parent / 'own').glob('*.json'))}
+def even(c): X = np.array(c, float).reshape(len(c), len(B), 3); return np.round(mend(X, B)[0]).astype(int).reshape(len(c), -1).tolist()      # single moves: only the few whose bones changed their length by more than a tenth
+def stretch(c): X = np.array(c, float).reshape(len(c), len(B), 3); return max(np.ptp(L := np.linalg.norm(X[:, B.index(f'{a}_{s}')] - X[:, B.index(f'{b}_{s}')], axis=1)) / np.median(L) for s in 'lr' for a, b in (('thigh', 'calf'), ('calf', 'foot'), ('upperarm', 'lowerarm'), ('lowerarm', 'hand')))
+for D in (out, *own.values()):
+    for n, c in D.items():
+        if stretch(c) > .1: print('evened', n); D[n] = even(c)
+f.write_text(json.dumps({'bones': B, 'moves': out, 'duo': duo, 'own': own}, separators=(',', ':'))); print(f.stat().st_size // 1024, 'KB')

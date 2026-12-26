@@ -1,0 +1,7 @@
+# How the people of a style are built. ONLY WHAT WAS MEASURED. body.py mixes a human body until height and weight fit. A style that is not here gets the judo body, and between it and the sumo body as heavy as its card says.
+# muscle: 0 average, 1 the most the shapes know. OURS where the source says nothing about it.
+# thigh: front to back in the middle, skin fat and muscle in front and behind added up and 28 mm for the bone (the bone is our estimate); 0: not measured.
+# name | height m | weight kg | muscle | thigh m | styles | where from
+judo | 1.725 | 79.0 | .75 | 0 | judo | 46 black belts, men, 19.7 years (Kubota and others, Budogaku Kenkyu 46-2, 2014, jstage.jst.go.jp/article/budo/46/2/46_99)
+taekwondo | 1.74 | 65.0 | .5 | 0 | taekwondo, olympic taekwondo | 18 male competitors, 20.7 years (Kinoshita and Fujii, Biomechanisms 23, 2016, jstage.jst.go.jp/article/biomechanisms/23/0/23_151)
+sumo | 1.802 | 125.4 | .75 | .21 | sumo | the 14 better ones of 26 university wrestlers, weighed under water: 90.6 kg without fat, 26.9% fat; arms and legs measured with ultrasound (Saito, Kuwamori and Kondo, Budogaku Kenkyu 35-1, 2002, jstage.jst.go.jp/article/budo1968/35/1/35_25)

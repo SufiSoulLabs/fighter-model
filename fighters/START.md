@@ -37,7 +37,8 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 | Recordings | their free homes, named in `book/clips.txt` | `book/recordings.py WORK` |
 | `book/clips.json`, `matched.json`: which move can be watched | the recordings, `clips.txt`, `match.txt`, `reject.txt` | `book/match.py WORK` |
 | `moves.json`: reach, height, speed of 47 moves | the recordings kept in the repository | `measure.py` |
-| `poses.json`: the bodies | the same, and `own/` | `poses.py` |
+| `poses.json`: how the bodies move | the same, and `own/`; bones and knees put right by `bones.py` | `poses.py` |
+| `body.json`: the bodies themselves, skin, hands, builds | MakeHuman's body (CC0, inside the free package anny), `builds.txt`, `hands.json` | `body.py` |
 | `styles.json`: 377 fighters | `styles.txt`, the book, `traits.txt`, `favourites.txt` | `styles.py` |
 | `stances.json` | `stances.txt`, `steps.txt` | `stances.py` |
 | `brain.npz` | the rules in `ring.py`, about an hour | `train.py` |
@@ -51,7 +52,7 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 **The three pages the owner uses** (private; ask for the live version before changing one, and change only what changed):
 | Page | Files |
 |---|---|
-| [Tell me a fighter](https://claude.ai/artifact/1zTaSZxVgY5mhaBC4CbyUn) | `index.html fighter.js shadow.js words.js model.json poses.json` out of `fighters/` |
+| [Tell me a fighter](https://claude.ai/artifact/1zTaSZxVgY5mhaBC4CbyUn) | `index.html fighter.js shadow.js words.js model.json poses.json flesh.js body.json` out of `fighters/` |
 | [Count a fight](https://claude.ai/artifact/Kimghx7Pb4CdrEjpcU7RU2) | `index.html` out of `count/`, the rest except `words.js` out of `fighters/`. Its red bars (`OURS`) are typed in |
 | [Book of fighting styles](https://claude.ai/artifact/PiATisxgkiVjem6Peern4X) | `index.html book.json clips.json` out of `fighters/book/` |
 
