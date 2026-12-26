@@ -1,4 +1,5 @@
-"""Real recorded moves, cut to the second that matters: python recordings.py WORK_FOLDER > writes fights.json and parkour.json beside this file.
+"""Copied from SufiSoulLabs/vesper; only fights.json came along, parkour.json did not.
+Real recorded moves, cut to the second that matters: python recordings.py WORK_FOLDER > writes fights.json and parkour.json beside this file.
 From the Carnegie Mellon motion capture database (mocap.cs.cmu.edu), as repacked on the same skeleton as our universal-2.glb: huggingface.co/datasets/codepawl/cmu-mocap-glb
 Parkour and flips (PARK) from the hhtools Parkour Mocap by YaojieShen (Roboparty), Apache-2.0: huggingface.co/datasets/codepawl/parkour-mocap-glb
 The takes nobody repacked (names with parc:) come from the original: huggingface.co/datasets/YaojieShen/hhtools_parkour_mocap, also Apache-2.0

@@ -38,7 +38,7 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 
 1. **In training since 26 December, 06:10 UTC:** 47 moves: the 22 first blows, elbow, knee, low kick, five open-hand blows (`chop hammer ridge spear push`), eight throws (`tackle throw lift hip reap shoulder trip snap`), three plain holds (`clinch waist pin`), six chokes and locks (`choke guillotine armbar triangle armlock leglock`), and two new defences: `shin` (stops kicks at the legs) and `sprawl` (stops takedowns that need the hips). In a choke or lock somebody with 18 health or less **gives up**. Until this line is gone, `model.json` on the branch is a **placeholder without fair odds**. The last good one is in commit `95cb2fe`.
 2. **After it:** `odds.py`, `pack.py`, then `balance.py`, `check.py` with several seeds, `words-check.mjs`, `serve-check.mjs`, `exam.mjs`; then the page "Tell me a fighter".
-3. **A repository of its own** (the owner, 26 December: "Main has something. We'll open a new repo"). The fighter model is **not** merged into Vesper's `main`. It moves to the new repository with `fighters/`, `moves/` and the few files it reads from `library/motion/`, with their licences. Until then it lives on the branch `claude/friendly-goldberg-ca1cbl`.
+3. **This repository** was opened by the owner on 26 December: "Main has something. We'll open a new repo." The fighter model lives here, on `main`, and came with its whole history from [Vesper](https://github.com/SufiSoulLabs/vesper), a game. Work on it here only; the copy on Vesper's branch `claude/friendly-goldberg-ca1cbl` is old and was never merged there.
 4. **Then:** the master test without weapons (ring 7). It shows what is still missing.
 5. **The way to the master (the owner asked "how long?", 26 December):**
    - *First master:* this training (about 3.3 s a round, 1,000 rounds, done about 07:05 UTC), then odds, checks and `master.py`. The same day.
@@ -172,7 +172,7 @@ Look here first for any other movement: [awesome-animation-datasets](https://git
 | Godot | [Sakuga Engine](https://github.com/NoisyChain/Sakuga-Engine), MIT; [Castagne](https://github.com/panthavma/castagne), own licence; [animation libraries](https://github.com/catprisbrey/Godot4-OpenAnimationLibraries), no licence; retargeting is built into Godot 4 |
 | Choosing the best next pose | Motion matching: [Unity](https://github.com/JLPM22/MotionMatching), [Godot](https://github.com/GuilhermeGSousa/godot-motion-matching), [the original](https://github.com/orangeduck/Motion-Matching), all MIT |
 
-All other projects that came up and touch this work, by name: [repos.md](repos.md). The longer notes: `toolbox.md` in the game-floor handbook, *Many fighters with styles of their own*.
+All other projects that came up and touch this work, by name: [repos.md](repos.md). The longer notes: [lessons.md](lessons.md), *Many fighters with styles of their own*.
 
 ## Mistakes already made
 
@@ -185,4 +185,4 @@ All other projects that came up and touch this work, by name: [repos.md](repos.m
 - The model was balanced with edges it had never practised with.
 - "Fingers are open, so it is a chop." The fingers in those files never move at all. **Check that a measurement can change before believing it.**
 - One test run said the game and the training agree. Five runs, with the edges on, found a rounding slip at exactly 0.6 seconds. **Test with several seeds, and with everything switched on.**
-- New moves were ignored in training, three times over, because the old ones already worked. **Look at how often each move is used after 100 rounds, not at the end** ([what fixed it](../.claude/skills/game-floor/references/lessons/fights.md)).
+- New moves were ignored in training, three times over, because the old ones already worked. **Look at how often each move is used after 100 rounds, not at the end** ([what fixed it](lessons.md)).
