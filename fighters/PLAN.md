@@ -33,6 +33,7 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 - **"Hand to hand" means the full body** (the owner, 26 December: "full body physical fighting"): fists, open hands, elbows, knees, legs, head, throws, holds, locks, chokes and the ground, with footwork and defence. Only weapons are outside.
 - **First one fighter from every style, healthy and sober.** "We don't need the drunk right now. We just need a fighter from every different fighting style." (26 December.) Drunk, angry, tired, beginner and the pasts stay in `words.js` as they are and get no more work until every style has its fighter.
 - **Free to try** (26 December). Whether and when somebody pays after that is not decided; the suggestion on the table is free for hobby games, paid once a game earns money. Before anything is sold: choose a licence and check the terms of every recording again.
+- **The handbook is the floor** (26 December): "any new agent would be able to create the same thing or better with just the reference of the handbook." Tested by following it in an empty folder, not by reading it again: *The floor* in [START.md](START.md).
 - Free tools only, unless the owner agrees to a cost. Nothing private in this repository.
 - The owner judges 20 finished sample moves before the rest are made.
 - Explain in plain, short words, pictures first. Twice the owner could not tell what was being done.

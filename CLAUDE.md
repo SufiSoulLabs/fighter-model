@@ -1,6 +1,7 @@
 # For Claude
 
 - Read `fighters/START.md` first: what paid off, what cost most, recipes, tools, where to look. Then `fighters/PLAN.md`: mission, decisions, to-do list, every link. Keep both true the same day something changes.
+- **The test of the handbook** (the owner): a new agent, with nothing but it, can make the same thing or better. Whatever you had to find out, ask or guess goes in the same day. A tool that lies only on your machine does not exist.
 - After every change: `bash fighters/tools/check.sh PYTHON`. Read every failing line. After a training save `fighters/brain.npz` too, not only `model.json`.
 - A test or measuring script used twice goes into `fighters/tools/` or `fighters/measure/` the same day: this machine gets wiped.
 - `fighters/lessons.md` holds what was already paid to learn. When the owner corrects something, write the rule there the same day; rewrite the older rule, do not stack a new one under it.

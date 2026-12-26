@@ -1,6 +1,6 @@
 # Start here: what we paid to learn, on one page
 
-Asked for by the owner on 26 December 2026: "I don't want to ever repeat and have to go through the lessons that we've that are so hard fought and won." Read this page first, then [PLAN.md](PLAN.md) (mission, decisions, to-do). Everything else is opened when needed:
+Asked for by the owner on 26 December 2026: "I don't want to ever repeat and have to go through the lessons that we've that are so hard fought and won." And what makes it good enough: "The criteria is that any new agent would be able to create the same thing or better with just the reference of the handbook. That all our hard earned and won efforts are accessible. So that this is the floor for newer conquests." How that is tested: *The floor*, below. Read this page first, then [PLAN.md](PLAN.md) (mission, decisions, to-do). Everything else is opened when needed:
 
 | You want to | Open |
 |---|---|
@@ -27,6 +27,35 @@ Highest first. "Again when" says when to reach for it next time.
 | 9 | **Tried the owner's own example first** | Found in a minute what every test had missed | The owner describes a fighter |
 
 **Gave little for the effort:** 48 GitHub searches (611 projects, about 30 worth opening; the list is in `repos.md`, so do not search again); more words for the condition of a fighter, before the styles themselves were real; stances made up from words, 27 of them, all thrown away; averages of fairness, which hid hopeless pairs.
+
+## The floor: from this handbook alone to where we are
+
+You start from the finished thing, not from zero: the brain, the bodies, the counts and every tool are in this repository. **Go up from here; do not build it again to see if it works.** If something is lost or doubted, this is how each part comes back:
+
+| Part | Made from | By |
+|---|---|---|
+| Recordings | their free homes, named in `book/clips.txt` | `book/recordings.py WORK` |
+| `book/clips.json`, `matched.json`: which move can be watched | the recordings, `clips.txt`, `match.txt`, `reject.txt` | `book/match.py WORK` |
+| `moves.json`: reach, height, speed of 47 moves | the recordings kept in the repository | `measure.py` |
+| `poses.json`: the bodies | the same, and `own/` | `poses.py` |
+| `styles.json`: 377 fighters | `styles.txt`, the book, `traits.txt`, `favourites.txt` | `styles.py` |
+| `stances.json` | `stances.txt`, `steps.txt` | `stances.py` |
+| `brain.npz` | the rules in `ring.py`, about an hour | `train.py` |
+| `odds.json`, `model.json` | the brain | `odds.py`, `pack.py` |
+| `habits.json`, `par.json` | `fights.txt`, `rules.txt`, the model | `habits.mjs`, `par.mjs` |
+
+**How we know that this is true:** on 26 December a fresh copy was followed with nothing else at hand. Moves, bodies, styles, stances and model came out the same to the last byte. It also showed what was missing: one script that ran only on our machine, and four tools we used every day and had never saved. All are in now. **Do it again before every big step, and whenever somebody says the handbook is complete:** `git clone` into an empty folder, `setup.sh`, the scripts above, `cmp` with the files that are here. Where you have to ask or guess, the handbook is wrong: mend it there and then.
+
+**What the floor is not yet.** To go higher, start here and not with what already works: [ten.txt](ten.txt) says box by box what the ten styles miss; *Known to fail today*, at the end, what is wrong; *Right now* in [PLAN.md](PLAN.md) what comes next.
+
+**The three pages the owner uses** (private; ask for the live version before changing one, and change only what changed):
+| Page | Files |
+|---|---|
+| [Tell me a fighter](https://claude.ai/artifact/1zTaSZxVgY5mhaBC4CbyUn) | `index.html fighter.js shadow.js words.js model.json poses.json` out of `fighters/` |
+| [Count a fight](https://claude.ai/artifact/Kimghx7Pb4CdrEjpcU7RU2) | `index.html` out of `count/`, the rest except `words.js` out of `fighters/`. Its red bars (`OURS`) are typed in |
+| [Book of fighting styles](https://claude.ai/artifact/PiATisxgkiVjem6Peern4X) | `index.html book.json clips.json` out of `fighters/book/` |
+
+**Working with the owner.** Short, plain words, the result first, a picture or a link before an explanation. Say what is weak and what was not checked without being asked. One question at the end at most, and only if the answer changes what you do. They correct the direction quickly and are usually right: write it down the same day, in their words.
 
 ## The ten rules that cost the most
 
@@ -100,7 +129,7 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 
 ## Tools
 
-**Ours** (what each file does: [README.md](README.md#files)). In `tools/`: `setup.sh` an empty machine, `check.sh` every check, `fair.mjs` who wins too often, `shot.cjs` pictures of one blow or the page, `paper.py` medical papers with their tables. In `../moves/`: readers for Harmony4D (`two.py`), GrappleMap (`drawn.py`), BVH (`bvh.py`).
+**Ours** (what each file does: [README.md](README.md#files)). In `tools/`: `setup.sh` an empty machine, `check.sh` every check, `fair.mjs` who wins too often, `shot.cjs` pictures of one blow or the page, `pages.cjs` both pages on phone and wide screen, `walk.cjs` a strip of somebody walking, `drawn-look.py` find and draw pieces of GrappleMap, `paper.py` medical papers with their tables. In `../moves/`: readers for Harmony4D (`two.py`), GrappleMap (`drawn.py`), BVH (`bvh.py`).
 
 | Others' tools | For | How far |
 |---|---|---|

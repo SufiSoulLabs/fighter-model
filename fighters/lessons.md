@@ -79,4 +79,5 @@ Lessons about how a fight should *look* (camera, falls, the last blow) stay in V
 - **Do not tighten the reach for everybody.** 16 cm less for all styles left boxers 4 hits in 100 and barely touched kickboxers. A rule for one style's number wrecks the others.
 - **Look for the number before writing the rule.** We had planned that a tired fighter strikes up to 80% slower, by feeling. Tired karate fighters answered 7 to 14% slower ([12 people, 2023](https://pubmed.ncbi.nlm.nih.gov/36743962/)), tired boxers lost 4 to 10% of their force ([2025](https://pubmed.ncbi.nlm.nih.gov/41463652/)). Five minutes of looking.
 - **Try rules in a copy of the folder,** with the brain we have, each rule alone and then together. Minutes instead of a training, and the project stays whole.
+- **A handbook is tested by following it, not by reading it.** Read, it looked complete. Followed in an empty folder, it failed at one script with our own machine's path in it, and four daily tools were nowhere.
 - **Read the table, not our own note of it.** Our note on boxers' defences could not be used any more; the table itself also gave parry against duck and winners against losers.

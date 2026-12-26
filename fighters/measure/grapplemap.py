@@ -1,5 +1,5 @@
-# needs kyokushin.py beside it as kyom.py and GrappleMap.txt in gm/ ; how low, how bent, where feet and hands are
-import sys; sys.path.insert(0,'/home/user/fighter-model/moves'); import drawn as D,numpy as np; from kyom import nums
+# needs GrappleMap.txt in gm/ (tools/drawn-look.py fetches it); run from the folder that holds gm: how low, how bent, where feet and hands are
+import sys; from pathlib import Path; H=Path(__file__).resolve().parent; sys.path[:0]=[str(H.parents[1]/'moves'),str(H)]; import drawn as D,numpy as np; from kyokushin import nums
 L=D.read(open('gm/GrappleMap.txt').read()); J=D.JOINTS; np.set_printoptions(precision=2,suppress=True,linewidth=170)
 j=lambda p,n:np.array([p[J.index(n)][0],p[J.index(n)][2],p[J.index(n)][1]])
 print('drop lean front back side handF handB kneeF kneeB leg')

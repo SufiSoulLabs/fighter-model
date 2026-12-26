@@ -1,0 +1,6 @@
+// Both pages, the test page and the book, on a phone and a wide screen: node fighters/tools/pages.cjs FOLDER   -> s-book-390.png and so on; says when a page is wider than the screen, and every error. Look at the pictures
+const { chromium } = require('playwright'), http=require('http'),fs=require('fs'),path=require('path')
+const R=path.join(__dirname,'../..')+'/'; const T={'.html':'text/html','.js':'text/javascript','.json':'application/json'}
+const s=http.createServer((q,r)=>{let f=path.join(R,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0,async()=>{const p=s.address().port,b=await chromium.launch()
+await Promise.all([['book','fighters/book/'],['test','fighters/']].flatMap(([n,u])=>[390,1200].map(async w=>{const g=await b.newPage({viewport:{width:w,height:800}}),er=[];g.on('pageerror',e=>er.push(e.message));g.on('console',m=>m.type()==='error'&&er.push(m.text()));await g.goto(`http://localhost:${p}/${u}`);await g.waitForTimeout(5000);await g.screenshot({path:`${process.argv[2]}/s-${n}-${w}.png`});console.log(n,w,'wider than screen:',await g.evaluate(()=>document.documentElement.scrollWidth>innerWidth),er)})))
+await b.close();s.close()})
