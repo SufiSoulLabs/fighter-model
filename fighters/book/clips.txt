@@ -109,3 +109,6 @@ d-suplex | holds him round the waist and falls back with him | map:1751 2 | 0 42
 ky-punch | punch with the back hand to the chest, the front hand first | ky:punch | 0 99 | 0
 ky-low | round kick to the thigh; the other one lifts the shin | ky:low | 0 99 | 0
 ky-high | round kick to the head; the other one covers | ky:high | 0 99 | 0
+d-getup | gets up from his back with a man on him: a hand behind him, hips back, stands | map:1476 2 | 0 42 | 0
+d-bail | rolls backwards over the shoulder out from under him and stands | map:1449 2 | 0 48 | 0
+d-turn | from below: lifts him with the legs, turns him over and sits on him | map:1359 2 | 0 78 | 0

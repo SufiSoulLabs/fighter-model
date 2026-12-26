@@ -16,7 +16,7 @@ const school = await load('./model.json')
 const marrow = school.card('Old Marrow')                                  // a name gives a fighter, always the same one
 const heron  = school.card({ name: 'The Heron', distance: 1, trick: .8, favourites: ['side', 'crescent', 'boot'] })
 const bout   = school.bout(marrow, heron, 'any seed')
-const events = bout.step()                                                // every 0.1 s: start, feint, hit, blocked, ducked, miss, over
+const events = bout.step()                                                // every 0.1 s: start, feint, hit, blocked, ducked, miss, throw, hold, release, turn, tap, over
 const events2 = bout.step({ 0: 'cross' })                                 // a person plays side 0; leave it out and the model does
 ```
 
@@ -69,6 +69,8 @@ It sees the other fighter 0.2 seconds late, as a person does.
 **Two more defences.** `shin` raises the shin and stops kicks at the legs, which a block does not. `sprawl` throws the legs back and stops `tackle lift waist hip shoulder trip`; whoever does it can be struck hard meanwhile.
 
 `chop`, `ridge`, `hammer` and `spear` come from karate recordings (G1 Moves), `push` from tai chi, four times faster than it was done there. `elbow`, `knee` and `legkick` come from the same recordings. They only touched each other lightly, so the harm these do is chosen by us too (`HARM`). A low kick goes under a block.
+
+**Turned over** (event `turn`). Who is held on the ground, struggles to the end and has more breath left turns the other one over and is on top for a second. After a throw or a hold on the ground everybody gets up (three quarters of a second in the pictures). Nobody lies there longer than about four seconds: that is wanted.
 
 A block does not stop a grab. Who is held can struggle (`out`): out sooner, but it costs breath. Nobody can be struck while on the ground, only pinned, choked or locked. The bodies of `tackle throw lift clinch waist pin` come from two people really wrestling (Harmony4D). The others were **drawn by hand** after teachers (GrappleMap, public domain), so their speed is a guess; how strong and how long each one is was chosen by us (`GRABS` in `measure.py`), not measured. In the events: `throw`, `hold`, `release`; `poses.json` has both bodies for each under `duo`.
 
