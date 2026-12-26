@@ -18,6 +18,14 @@ So two things, kept apart: the **style** starts even with every other style; the
 
 **Adding a new kind of move to a trained fighter (26 December 2026).** The new moves were ignored: old ones already worked, so the fighter had no reason to try. Three things together fixed it, none alone did: pay a little for landing its own new favourite, charge a little for leaving any favourite unused, and give the net a ready-made wire from "this is my favourite" to the new move. Look at how often each move is used after 100 rounds, not after the whole training.
 
+- **Nothing made up. Look for real material first, and leave a gap when there is none.** The owner, 26 December, about 27 stances we had made up from words: "maybe you look for repos and material that can help you better with what you're lacking instead of making it up", then "i don't want you making stuff up". Order: a recording, a free photo or film measured, a drawing after somebody who does it, published numbers. Every stance or move names its source. No source: it is not there, and the page says it cannot show it yet.
+- **Found 26 December for stances and real moves:**
+  - [Karate Stances Dataset](https://doi.org/10.6084/m9.figshare.32288943), Porto, CC0: 12 karateka (7 Shotokan, 5 Goju-ryu, 11 black belts), three stances and the reverse punch, 180 recordings. **Used** for stances; the reverse punches are not used yet and would be Shotokan's and Goju-ryu's own.
+  - [Kyokushin](https://doi.org/10.6084/m9.figshare.12315629), CC0: 37 people, 1,411 recordings, punch, front kick, round kicks, spinning back kick, some against an opponent. One 9.9 GB zip, but single files can be taken out of it from afar (`remotezip`). **Used** for the stance; the kicks are not used yet.
+  - [Capoeira movements](https://zenodo.org/records/23737930), CC BY 4.0: 199 ginga clips as flat points, camera side unknown, so no stance could be taken. A ginga clip lasts about 1.3 s.
+  - [mocapr](https://github.com/steenharsted/mocapr): 25 s of real capoeira by Archi Montanez in 3D. The package is GPL-3: **not used**, ask first.
+  - [KungfuAthleteBot](https://huggingface.co/datasets/LuluCao/KungfuAthleteBot), says Apache 2.0, but made from the video posts of a training hall, small children among them, nothing said about their consent: **not used**.
+  - Krakow GDL karate library (cci.up.krakow.pl/gdl2), 2,886 files: gave no answer on 26 December, terms not seen.
 - **Finish the list of moves first, then train once.** A training was thrown away because the list grew while it ran.
 - **When a job comes back a third time, build the tool.**
 

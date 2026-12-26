@@ -3,7 +3,7 @@ import json, pathlib
 h = pathlib.Path(__file__).parent; S = json.loads((h / 'styles.json').read_text()); B = json.loads((h / 'book/styles-book.json').read_text()); alias = {a: n for n, s in S.items() for a in (n, *s.get('aka', []))}; out, seen, odd = {}, {}, []
 for l in (h / 'stances.txt').read_text().splitlines():
     if not l or l[0] == '#': continue
-    n, v, say, who = [x.strip() for x in l.split('|')]; v = [float(x) for x in v.split()]; assert len(v) == 14, l; out[n] = dict(v=v, say=say)
+    n, v, say, who, src = [x.strip() for x in l.split('|')]; v = [float(x) for x in v.split()]; assert len(v) == 14, l; out[n] = dict(v=v, say=say, src=src)
     for w in who.split(', '):
         k = alias.get(w)
         if not k: odd.append(w); continue

@@ -54,5 +54,6 @@ export function describe(text, name = 'fighter', styles = {}) {
   for (const x of styles[style]?.lacks ?? []) missing.push(x === 'throws' && card.favourites?.some(f => GRABS.includes(f)) || card.favourites?.includes(x.slice(0, -1)) ? `some ${x} of ${style}` : x === 'holds' ? `some locks and holds of ${style}` : `the ${x} of ${style}`)
   if (add.length) { const own = card.favourites ?? ['cross', 'round', 'hook'], more = [...new Set(add)].filter(x => !own.includes(x)); card.favourites = [...more.slice(0, 2), ...own].slice(0, 3) }
   if (level) card.level = +Math.max(-5, Math.min(5, level)).toFixed(2); if (slip) card.slip = slip
+  if (style && styles[style].lacks && !card.stance) missing.push(`how ${style} stands`)
   return { card, heard: [...new Set(heard)], missing: [...new Set(missing)] }
 }
