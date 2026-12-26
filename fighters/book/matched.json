@@ -396,6 +396,10 @@
 ]
 },
 "muay chaiya": {
+"4": [
+"d-lock",
+"like"
+],
 "5": [
 "d-scarf",
 "like"
@@ -577,6 +581,14 @@
 "4": [
 "d-choke",
 "like"
+],
+"5": [
+"d-lock",
+"drawn"
+],
+"6": [
+"d-lock",
+"like"
 ]
 },
 "yaw-yan": {
@@ -680,6 +692,10 @@
 "w-low",
 "same"
 ],
+"6": [
+"d-lock",
+"drawn"
+],
 "7": [
 "w-down",
 "like"
@@ -697,6 +713,10 @@
 "3": [
 "d-hip",
 "like"
+],
+"4": [
+"d-lock",
+"drawn"
 ]
 },
 "shito-ryu": {
@@ -836,6 +856,10 @@
 "front",
 "same"
 ],
+"3": [
+"d-lock",
+"drawn"
+],
 "4": [
 "d-hip",
 "like"
@@ -888,8 +912,12 @@
 "k-shuto",
 "same"
 ],
+"5": [
+"d-lock",
+"drawn"
+],
 "6": [
-"w-down",
+"d-lockthrow",
 "like"
 ]
 },
@@ -935,6 +963,10 @@
 "4": [
 "d-hip",
 "like"
+],
+"5": [
+"d-lock",
+"drawn"
 ]
 },
 "shorinji kempo": {
@@ -949,6 +981,14 @@
 "4": [
 "slip",
 "like"
+],
+"6": [
+"d-lock",
+"drawn"
+],
+"7": [
+"d-lockthrow",
+"drawn"
 ],
 "8": [
 "d-scarf",
@@ -1030,6 +1070,10 @@
 "d-osoto",
 "like"
 ],
+"3": [
+"d-lock",
+"drawn"
+],
 "4": [
 "d-choke",
 "like"
@@ -1044,15 +1088,53 @@
 ]
 },
 "daito-ryu": {
+"0": [
+"d-lock",
+"drawn"
+],
+"1": [
+"d-lock",
+"like"
+],
 "4": [
 "d-scarf",
 "like"
 ]
 },
 "aikido": {
+"3": [
+"d-lock",
+"like"
+],
+"4": [
+"d-lock",
+"like"
+],
+"5": [
+"d-lock",
+"like"
+],
+"6": [
+"d-lockthrow",
+"like"
+],
+"7": [
+"d-lockthrow",
+"like"
+],
 "10": [
 "d-hip",
 "drawn"
+]
+},
+"yoshinkan aikido": {
+"1": [
+"d-lock",
+"like"
+],
+"2": [
+"d-lockthrow",
+"like"
 ]
 },
 "sumo": {
@@ -1089,6 +1171,10 @@
 "1": [
 "w-down",
 "like"
+],
+"2": [
+"d-lock",
+"drawn"
 ],
 "3": [
 "d-choke",
@@ -1139,8 +1225,8 @@
 "like"
 ],
 "2": [
-"d-lift",
-"like"
+"d-suplex",
+"drawn"
 ],
 "3": [
 "w-legs",
@@ -1292,12 +1378,26 @@
 ]
 },
 "hapkido": {
+"0": [
+"d-lock",
+"drawn"
+],
+"1": [
+"d-lockthrow",
+"drawn"
+],
 "3": [
 "d-choke",
 "like"
 ],
 "4": [
 "jumpkick",
+"like"
+]
+},
+"hankido": {
+"1": [
+"d-lock",
 "like"
 ]
 },
@@ -1309,6 +1409,14 @@
 "1": [
 "blockmid",
 "like"
+],
+"2": [
+"d-lock",
+"drawn"
+],
+"3": [
+"d-lockthrow",
+"drawn"
 ],
 "4": [
 "w-low",
@@ -1327,6 +1435,10 @@
 "1": [
 "roundbody",
 "like"
+],
+"2": [
+"d-lock",
+"drawn"
 ],
 "4": [
 "d-osoto",
@@ -1370,6 +1482,10 @@
 "blockmid",
 "like"
 ],
+"6": [
+"d-lock",
+"drawn"
+],
 "7": [
 "d-hip",
 "like"
@@ -1391,6 +1507,10 @@
 "5": [
 "cross",
 "like"
+],
+"6": [
+"d-lock",
+"drawn"
 ]
 },
 "northern shaolin": {
@@ -1586,8 +1706,12 @@
 ]
 },
 "eagle claw": {
+"1": [
+"d-lock",
+"drawn"
+],
 "2": [
-"w-down",
+"d-lockthrow",
 "like"
 ]
 },
@@ -1704,6 +1828,10 @@
 "g-spear",
 "like"
 ],
+"4": [
+"d-lock",
+"drawn"
+],
 "6": [
 "w-low",
 "like"
@@ -1721,6 +1849,10 @@
 "5": [
 "d-osoto",
 "like"
+],
+"8": [
+"d-lock",
+"drawn"
 ]
 },
 "tongbeiquan": {
@@ -1768,6 +1900,10 @@
 ]
 },
 "huaquan": {
+"0": [
+"d-lock",
+"drawn"
+],
 "1": [
 "s-palm",
 "built"
@@ -1785,6 +1921,10 @@
 "2": [
 "w-elbow",
 "like"
+],
+"4": [
+"d-lock",
+"drawn"
 ]
 },
 "shuai jiao": {
@@ -1798,6 +1938,20 @@
 ],
 "4": [
 "d-osoto",
+"like"
+],
+"5": [
+"d-lock",
+"like"
+]
+},
+"chin na": {
+"0": [
+"d-lock",
+"drawn"
+],
+"2": [
+"d-lock",
 "like"
 ]
 },
@@ -1843,6 +1997,10 @@
 "6": [
 "front",
 "like"
+],
+"8": [
+"d-lock",
+"drawn"
 ]
 },
 "silat melayu": {
@@ -1878,6 +2036,10 @@
 "blockmid",
 "like"
 ],
+"4": [
+"d-lock",
+"like"
+],
 "5": [
 "w-down",
 "like"
@@ -1891,6 +2053,10 @@
 "4": [
 "s-palm",
 "like"
+],
+"5": [
+"d-lock",
+"drawn"
 ]
 },
 "tarung derajat": {
@@ -1919,12 +2085,26 @@
 "7": [
 "cross",
 "like"
+],
+"8": [
+"d-lock",
+"like"
 ]
 },
 "balintawak": {
 "0": [
 "swordside",
 "like"
+]
+},
+"modern arnis": {
+"4": [
+"d-lock",
+"drawn"
+],
+"5": [
+"d-lockthrow",
+"drawn"
 ]
 },
 "doce pares": {
@@ -2003,6 +2183,12 @@
 "4": [
 "w-check",
 "like"
+]
+},
+"krabi-krabong": {
+"5": [
+"d-lock",
+"drawn"
 ]
 },
 "bando": {
@@ -2114,6 +2300,10 @@
 ]
 },
 "malla-yuddha": {
+"1": [
+"d-lock",
+"like"
+],
 "2": [
 "d-choke",
 "like"
@@ -2174,6 +2364,12 @@
 "paika akhada": {
 "2": [
 "roll",
+"like"
+]
+},
+"angampora": {
+"0": [
+"d-lock",
 "like"
 ]
 },
@@ -2254,6 +2450,10 @@
 ],
 "1": [
 "d-hip",
+"like"
+],
+"2": [
+"d-lock",
 "like"
 ]
 },
@@ -2347,8 +2547,8 @@
 },
 "greco-roman wrestling": {
 "1": [
-"d-lift",
-"like"
+"d-suplex",
+"drawn"
 ],
 "2": [
 "w-waist",
@@ -2369,8 +2569,8 @@
 "like"
 ],
 "2": [
-"d-lift",
-"like"
+"d-suplex",
+"drawn"
 ],
 "4": [
 "d-sprawl",
@@ -2564,6 +2764,10 @@
 ]
 },
 "ringen": {
+"0": [
+"d-lock",
+"drawn"
+],
 "1": [
 "d-osoto",
 "like"
@@ -2700,6 +2904,10 @@
 ],
 "4": [
 "d-choke",
+"like"
+],
+"5": [
+"d-lock",
 "like"
 ],
 "6": [
@@ -3015,8 +3223,8 @@
 },
 "professional wrestling": {
 "0": [
-"d-lift",
-"like"
+"d-suplex",
+"drawn"
 ],
 "1": [
 "w-lift",
@@ -3063,6 +3271,10 @@
 "5": [
 "cross",
 "like"
+],
+"6": [
+"d-lock",
+"drawn"
 ]
 },
 "kajukenbo": {
@@ -3073,6 +3285,10 @@
 "2": [
 "d-hip",
 "like"
+],
+"3": [
+"d-lock",
+"drawn"
 ],
 "4": [
 "w-down",
@@ -3164,6 +3380,14 @@
 ]
 },
 "kapu kuialua": {
+"1": [
+"d-lock",
+"drawn"
+],
+"2": [
+"d-lockthrow",
+"drawn"
+],
 "4": [
 "g-chop",
 "like"

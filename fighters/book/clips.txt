@@ -92,3 +92,6 @@ g-spear | straight thrust with a flat, straight hand | g1:M_Move6 R | 562 602 | 
 # s- = not recorded. Built by us on a recorded body from what research measured, see ../science.md
 s-head | forehead into the face, trunk and neck fold together | osu:Male2_E8_Bounce | 100 190 | 70
 s-palm | straight blow with the heel of the hand | osu:Male2_E4_CrossRight | 24 88 | 65
+d-lock | catches the wrist and twists the arm, standing | map:1733+1783 2 | 0 30 | 0
+d-lockthrow | throws him by the twisted arm | map:1733+1783 2 | 0 54 | 0
+d-suplex | holds him round the waist and falls back with him | map:1751 2 | 0 42 | 0

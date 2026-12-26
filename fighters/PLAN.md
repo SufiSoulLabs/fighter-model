@@ -28,6 +28,7 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 - **Later, not now:** mix and match styles; let styles evolve; work out how two styles would fight each other, and why one wins.
 - **From inside to outside.** "Prioritize what forms first." The to-do list follows that: nothing outer is polished while something inside it is missing.
 - Search widely before building: repositories, best practices, materials.
+- **The core is to master every hand-to-hand style, and nothing else until that is done.** Every style counts the same, boxing too. Said twice on 26 December.
 - **First one fighter from every style, healthy and sober.** "We don't need the drunk right now. We just need a fighter from every different fighting style." (26 December.) Drunk, angry, tired, beginner and the pasts stay in `words.js` as they are and get no more work until every style has its fighter.
 - **Free to try** (26 December). Whether and when somebody pays after that is not decided; the suggestion on the table is free for hobby games, paid once a game earns money. Before anything is sold: choose a licence and check the terms of every recording again.
 - Free tools only, unless the owner agrees to a cost. Nothing private in this repository.
@@ -48,14 +49,14 @@ Working on **hand to hand**. Read this first if a chat was cut off.
    - *A master who passes the three checks:* a guess of three to six more rounds of "see what he lacks, add it, train again", about an hour of training each.
    - *A master who holds every hand-to-hand move:* no date. It waits for recordings nobody has given away yet (headbutts, palms, wrist locks), and for people who practise a style to say whether it is right.
 7. **Next round, from [science.md](science.md):** headbutt and palm strike into the ring; harm by measured force; (tired and drunk wait, see the decision above). One round kick becomes three (Muay Thai, karate, taekwondo) from measured numbers. Then build the foot sweep and the first wrist lock (shihonage, nikyo, sankyo have recipes).
-8. **Still nothing to watch for:** claws, wrist locks (aikido, hapkido, chin na), foot sweeps, suplex backwards. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
+8. **Still nothing to watch for:** claws, the small wrist locks of aikido (nikyo, sankyo, kotegaeshi), foot sweeps. **Found after all in GrappleMap on 26 December, by listing every piece where both stand:** a standing double wrist lock (`d-lock`, 29 styles), the throw from it (`d-lockthrow`), the backwards suplex (`d-suplex`). Next round they need a move of their own in the ring: `twist`, `twistthrow`, `suplex`. Not looked at closely yet: 1664 whizzer sweep, 1589 trip from an arm grip, 1596 foot block with knee pick. The karate files (Harmony4D 9 to 11) hold many good kicks not yet cut, such as high side kicks.
 
 ## Where it stands
 
 | Part | State |
 |---|---|
 | Moves | Begun. Tools find and fetch them; **no move is ready for a game yet** |
-| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **696 of the moves can be watched**: 11 by a person of that style (Shotokan, tai chi), 144 the same move by somebody else, 48 the same move **drawn by hand after a teacher, not recorded**, 26 **built by us from research, because nobody recorded them** (headbutt, palm strike), 467 only an example |
+| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **749 of the moves can be watched**: 11 by a person of that style (Shotokan, tai chi), 144 the same move by somebody else, 86 the same move **drawn by hand after a teacher, not recorded**, 26 **built by us from research, because nobody recorded them** (headbutt, palm strike), 482 only an example |
 | Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **70 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
 | Model | Before throws and holds: in three bouts the right one of 377 came first 52% of the time, among the first five 80%. To be measured again |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
@@ -87,7 +88,7 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 - [x] Knees, elbows and low kicks, from real sparring (Harmony4D, MMA files 12 to 15).
 - [x] Chokes and arm, leg and shoulder locks (GrappleMap); knife-hand, ridge hand, falling arm (G1 Moves); tai chi push and press (Carnegie Mellon 12).
 - [x] **Science where there is no recording** ([science.md](science.md)). The owner: "Even if we cannot watch live videos in some stuff, the science applies and we can get closer." The headbutt and the palm strike are built that way, on a recorded body, and marked *built*.
-- [ ] Build the same way: foot sweep, wrist locks, claw, suplex backwards. Somebody who knows them has to look at them.
+- [ ] Build the same way: foot sweep, small wrist locks, claw. Somebody who knows them has to look at them.
 - [ ] **Only after hand to hand is mastered:** weapons. The largest job: the sword recordings do not show the sword, and no free nunchuck recording has been found.
 
 **3. The styles.** Which techniques belong together.
