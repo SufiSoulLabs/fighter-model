@@ -23,5 +23,5 @@ def main(name):
     print('heat, wins against the six, as many styles as used equally; one single style alone:'); print('  alone', {SIX[j]: round(float(judge(.1, int(i))[0].mean()), 2) for j, i in enumerate(I6)}, flush=True)
     for h in (.02, .1, .2, .4, .8, 1e3): W, U, e = judge(h); print(f'  {h:g}: {W.mean():.0%} ({", ".join(f"{x} {w:.0%}" for x, w in zip(SIX, W))}) {e:.1f} styles', flush=True); h == .2 and print(np.round(100 * U).astype(int))
     g = np.array(T.run(q[1], M.B[I6])); L = lambda l: [[np.round(np.array(x), 5).tolist() for x in k] for k in l]
-    (M.here / 'mma.json').write_text(json.dumps(dict(styles=SIX, every=1.5, heat=.05, stay=.2, calm=dict(down=-3, body=4, high=4, head=-2, legs=2.5), sees=np.array(M.SEES).tolist(), net=L(q[0]), each=np.round(g, 5).tolist()), separators=(',', ':')))
+    (M.here / 'mma.json').write_text(json.dumps(dict(styles=SIX, every=1.5, heat=.05, stay=.2, calm=dict(down=-3, body=4, high=4, head=-2, legs=2.5), pace=json.loads((M.here / 'mma.json').read_text()).get('pace'), sees=np.array(M.SEES).tolist(), net=L(q[0]), each=np.round(g, 5).tolist()), separators=(',', ':')))
 if __name__ == '__main__': main(sys.argv[1])

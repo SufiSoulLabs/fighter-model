@@ -168,9 +168,9 @@ A site that refuses or asks for proof that no robot reads is left alone, and the
 
 Anything else that fails is new.
 
-- `fights.mjs`: 17 of 90 lines, and freestyle wrestling and jiu-jitsu still defend against nothing 56 times of 100 (run it to see which). `fair.mjs`: nobody.
+- `fights.mjs`: 12 to 15 of 90 lines, changing a little with the bouts (run it to see which). `fair.mjs`: nobody.
 - `words-check.mjs`: one odd between conditions, 22% instead of at least 25. It waits with the conditions.
-- The master hides in one style; `choke` and `rise` are never used.
+- The master is only even with boxers; `choke` and `rise` are never used.
 
 ## Working with the owner
 
