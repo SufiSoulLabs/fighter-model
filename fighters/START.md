@@ -44,7 +44,7 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 | `odds.json`, `model.json` | the brain | `odds.py`, `pack.py` |
 | `habits.json`, `par.json` | `fights.txt`, `rules.txt`, the model | `habits.mjs`, `par.mjs` |
 
-**How we know that this is true:** on 26 December a fresh copy was followed with nothing else at hand. Moves, bodies, styles, stances and model came out the same to the last byte. It also showed what was missing: one script that ran only on our machine, and four tools we used every day and had never saved. All are in now. **Do it again before every big step, and whenever somebody says the handbook is complete:** `git clone` into an empty folder, `setup.sh`, the scripts above, `cmp` with the files that are here. Where you have to ask or guess, the handbook is wrong: mend it there and then.
+**How we know that this is true:** on 26 December a fresh copy was followed with nothing else at hand. Moves, bodies, styles, stances and model came out the same to the last byte. It also showed what was missing: one script that ran only on our machine, and four tools we used every day and had never saved. All are in now. The recordings came last and failed: the script did not know where the Kyokushin ones live. Mended, and then `clips.json` and `matched.json` came out the same too. **Do it again before every big step, and whenever somebody says the handbook is complete:** `bash fighters/tools/rebuild.sh WORK PYTHON` does all of it and says `same` or `BAD` for each file. Where you have to ask or guess, the handbook is wrong: mend it there and then.
 
 **What the floor is not yet.** To go higher, start here and not with what already works: [ten.txt](ten.txt) says box by box what the ten styles miss; *Known to fail today*, at the end, what is wrong; *Right now* in [PLAN.md](PLAN.md) what comes next.
 
@@ -153,6 +153,7 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 | Zenodo, figshare | raw recordings and counts | open to us; both can be searched by machine |
 | Hugging Face | recordings, models | open to us |
 | PubMed Central | counts, forces, speeds | `tools/paper.py`. Its web page and Europe PMC often refuse or break |
+| **J-STAGE**, jstage.jst.go.jp | sumo, judo, karate, kendo, taekwondo, back to 1968. Gave the first sumo stance and the first measured bounce | **search in Japanese** (相撲 動作分析), add `/_pdf` to the article's address, read with pymupdf (pdftotext loses the Japanese). Look at the figures: the numbers we need are often only drawn there |
 | federations' and small journals' sites | Muay Thai, sumo, judo, wrestling, which medicine does not count | plain web search, then ask the owner to open the site |
 | dvidshub.net | films in the public domain | its own search gives machines nothing: use a web search limited to the site |
 | Wikimedia Commons | photos, films | slowly: one request every 4 seconds, 500 px photos, obey `Retry-After`. A quick list got 429 |

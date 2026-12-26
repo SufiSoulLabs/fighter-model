@@ -19,8 +19,8 @@ muay thai | stands | no | nothing read gives it | a Thai boxer measured standing
 muay thai | moves | no | nothing | the same
 muay thai | defends | partly | lifted shin recorded; 56 defences a bout | which ones; the shared cover is not a Thai one
 muay thai | thinks | partly | one good count, 16 Thai champions | a second count
-taekwondo | stands | no | nothing read gives numbers | a competitor measured standing ready
-taekwondo | moves | partly | finals of the world championships 2025: they stand still 1370 times for .8 s, bounce 1052 times for .8 s (PMC13438380). Not used by the ring yet | distances
+taekwondo | stands | yes | one of 18 competitors, measured with 53 markers while he waits to kick (Kinoshita and Fujii 2016) | more than one person
+taekwondo | moves | partly | finals of the world championships 2025: they stand still 1370 times for .8 s, bounce 1052 times for .8 s (PMC13438380). The bounce: 6 cm, 2.5 to 3 times a second (48 people, Kinoshita and Fujii 2016), drawn that way. The ring does not know it | distances
 taekwondo | defends | partly | 2.9 to 3.4 a minute counted | its own blocks: ours are shared ones
 taekwondo | thinks | partly | speed, feints, kinds of kicks, one study each; punches two | a second count of the kicks
 shotokan | stands | yes | 7 karateka measured | 
@@ -43,7 +43,7 @@ brazilian jiu-jitsu | stands | yes | drawn by a grappler |
 brazilian jiu-jitsu | moves | partly | 422 observations of women, by phase: on the feet about 10 s, guard about 85 s, side control 45 s, mount 35 s, attacking 35 s (PMC9969123, medians by weight, rounded by us). Not used by the ring yet | going from one hold to the next: the ring knows no positions
 brazilian jiu-jitsu | defends | no | about 3 defences a bout counted (the same) | what they are; nothing to watch
 brazilian jiu-jitsu | thinks | partly | one count, of what finished | a count of tries
-sumo | stands | no | no measured crouch found | shikiri measured on a rikishi
-sumo | moves | no | nothing | the same
+sumo | stands | yes | drawn from film of one professional at the end of a pushing exercise (Shibayama 1982) | the crouch before the charge, and a bout instead of an exercise
+sumo | moves | no | one 1 s pushing walk on film: feet slide, elbows stay tight, he rises slowly (Shibayama 1982); not in the ring. 440 bouts of university wrestlers in the normal ring last 8.6 s (Saito 2012) | the charge measured on grown men
 sumo | defends | no | nothing | the same
-sumo | thinks | partly | how 2131 bouts were won. Wins are not tries | a second count
+sumo | thinks | partly | how 2131 bouts were won. Wins are not tries | a second count: Saito 2012 counted 880 bouts but prints only how many different wins, not which
