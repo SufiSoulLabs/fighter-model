@@ -1,4 +1,4 @@
-"""A piece of film -> 3D bodies, drawn beside the film so that a person can judge: python film.py HMR FILM START SECONDS PICTURES OUT     (only draw again what is saved: python film.py HMR FILM draw OUT)
+"""A piece of film -> 3D bodies, drawn beside the film so that a person can judge: python film.py HMR FILM START SECONDS PICTURES OUT [HOW MANY PEOPLE, tallest first, 3]     (only draw again what is saved: python film.py HMR FILM draw OUT)
 HMR holds: code/ (git clone github.com/Naturalpad-studio/InstantHMR), instanthmr-medium-commercial-fit2.onnx and mhr-body.onnx (huggingface.co/momolesang/InstantHMR; ONLY the medium-commercial file may go into a product, SAM License), det.onnx (onnx-community/rfdetr_medium-ONNX, onnx/model.onnx). Needs onnxruntime and opencv.
 Slow: about 8 seconds for each person in each picture on 4 processors. Saved after each picture. Films: public domain or CC BY, adults, whole bodies in view from head to foot, nobody in front. What it cannot see it guesses, and does not say so."""
 import sys, time, os, glob, cv2, numpy as np; T = time.time(); hmr, film = sys.argv[1:3]; sys.path.insert(0, hmr + '/code')
@@ -24,12 +24,12 @@ if sys.argv[3] == 'draw':
     for n, f in pictures(float(next(iter(D.values()))['t0']), set(D)): draw(f, D[n]['j2'], D[n]['j3'], f'{sys.argv[4]}/{n:03d}.jpg')
     sys.exit()
 import onnxruntime as ort; from instanthmr.inference import InstantHMR
-t0, sec, N, out = float(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]), sys.argv[6]; os.makedirs(out, exist_ok=True); fps = cv2.VideoCapture(film).get(5)
+MOST = int(sys.argv[7]) if len(sys.argv) > 7 else 3; t0, sec, N, out = float(sys.argv[3]), float(sys.argv[4]), int(sys.argv[5]), sys.argv[6]; os.makedirs(out, exist_ok=True); fps = cv2.VideoCapture(film).get(5)
 D = ort.InferenceSession(hmr + '/det.onnx', providers=['CPUExecutionProvider']); H = InstantHMR(hmr + '/instanthmr-medium-commercial-fit2.onnx', hmr + '/mhr-body.onnx', device='cpu'); say('models loaded')
 M, SD = np.array([.485, .456, .406], np.float32), np.array([.229, .224, .225], np.float32)
 def people(im):      # the up to three tallest, at least .42 of the picture high
     b, l = D.run(['pred_boxes', 'logits'], {'pixel_values': ((cv2.resize(im, (576, 576)).astype(np.float32) / 255 - M) / SD).transpose(2, 0, 1)[None]}); p = 1 / (1 + np.exp(-l[0, :, 1])); k = p > .5; b, p = b[0][k], p[k]; h, w = im.shape[:2]
-    b = np.stack([(b[:, 0] - b[:, 2] / 2) * w, (b[:, 1] - b[:, 3] / 2) * h, (b[:, 0] + b[:, 2] / 2) * w, (b[:, 1] + b[:, 3] / 2) * h], 1); a = b[:, 3] - b[:, 1]; k = a > .42 * h; o = np.argsort(-a[k])[:3]; return b[k][o], p[k][o]
+    b = np.stack([(b[:, 0] - b[:, 2] / 2) * w, (b[:, 1] - b[:, 3] / 2) * h, (b[:, 0] + b[:, 2] / 2) * w, (b[:, 1] + b[:, 3] / 2) * h], 1); a = b[:, 3] - b[:, 1]; k = a > .42 * h; o = np.argsort(-a[k])[:MOST]; return b[k][o], p[k][o]
 for n, f in pictures(t0, set(np.linspace(0, sec * fps - 1, N).astype(int).tolist())):
     im = f[:, :, ::-1].copy(); b, p = people(im); R = H.predict(im, b, p) if len(b) else []; say('picture', n, 'bodies', len(R))
     np.savez(f'{out}/{n:03d}.npz', box=[q.bbox for q in R], j2=[q.joints_2d for q in R], j3=[q.joints_3d_local for q in R], cam=[q.cam_trans for q in R], fps=fps, t0=t0)

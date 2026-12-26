@@ -40,6 +40,16 @@ Highest first. "Again when" says when to reach for it next time.
 9. **Look at what a group holds before quoting its number,** and at the year: taekwondo of 2005 is another sport than that of 2025.
 10. **What is used twice goes into the repository the same day.** The trained brain itself was found only on a machine that gets wiped. It is `brain.npz` now.
 
+## Is the material itself right?
+
+The owner, 26 December: "The material you refer matters also doesn't it. What if you refer to something messed up or inaccurate". A source is not proof. Before anything goes in, answer all five, and write the answers beside it:
+
+1. **Who is it?** A named grade or a known fighter of that style. A learner, a soldier in a demonstration or "somebody in a film" can test a tool, never teach the model.
+2. **What was he doing?** A fight, practice, or a show? They look different.
+3. **Does a second, independent source agree?** If not, mark it *one source*. If two disagree, use neither until we know why.
+4. **Is it whole?** Hidden or guessed parts are left out, not filled in.
+5. **Has a person looked?** We look at every picture; somebody who trains the style has the last word. That has not happened for any style yet.
+
 ## Recipes
 
 **From nothing to working:** `bash fighters/tools/setup.sh WORK`, then `bash fighters/tools/check.sh WORK/py/bin/python`. Tried on an empty folder on 26 December.
@@ -68,7 +78,8 @@ Highest first. "Again when" says when to reach for it next time.
 - [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR), files from `momolesang/InstantHMR` on Hugging Face: only `instanthmr-medium-commercial-fit2.onnx` with `mhr-body.onnx`. People in the picture are found with `onnx-community/rfdetr_medium-ONNX` (Apache 2.0), as the usual way needs PyTorch, whose server is closed to us.
 - **Tried 26 December** (`measure/film.py`), 8 pictures out of 2 seconds of the army's boxing film 963592. It runs, slowly: about 8 seconds for each person in each picture, so 30 pictures of two people take about 8 minutes. An earlier try with 70 pictures was cut off at 100 seconds with nothing saved.
 - **Not good enough for a fighter's body from that film.** It finds everybody, trunk and direction look right, bones keep their length within 2 to 9%. But the fists come out lower than they are, one at the belly instead of the chin, and the whole body sits a little low. The legs were out of the picture or behind the referee: it guessed them, a knee jumping from 20 to 85 degrees and back, **and it does not say what it guessed**.
-- So choose the film first: whole body from head to foot, seen from the side, nobody in front, no big gloves, camera still. Not tried yet on such a film; only then do we know if this road works. The script was tidied after the run; its drawing part was tested again, the finding part not.
+- **Tried again the same day on the army's Muay Thai film 914119**, whole bodies, bright light. A slow knee lift (second 103.2 to 105.4, 33 pictures) followed the man well: guard at the chin, bones within 6%, one picture in 33 with a jumping knee. **Fast kicks (709.4 to 710.6) failed at the moment that matters:** with the leg high and partly behind an arm, it drew the leg standing on the floor in several pictures.
+- So: useful for stances, guards and slow steps, looked at picture by picture. **Not for kicks.** Nothing from these films is in the model: the kicker is a learner, and nobody knows how good the soldier is.
 - Fetch a film with `curl` first: ffmpeg does not get through the network here.
 
 ## Tools
@@ -81,7 +92,7 @@ Highest first. "Again when" says when to reach for it next time.
 | c3d | reading Vicon recordings | in use |
 | remotezip | single files out of a far zip | in use |
 | Playwright with Chromium | pictures and tests of the page | in use |
-| InstantHMR, RF-DETR | film to body | runs; arms not good enough on the one film tried |
+| InstantHMR, RF-DETR | film to body | good on a slow move in a clear film, wrong on fast kicks |
 | MediaPipe | body from a photo, for stances | planned, not tried on fights |
 | pyribs | evolving styles, later | top of its page read |
 | NightSkyEngine, Sakuga, BVH Motion Retargeter | into Unreal, Godot, other skeletons, later | tops of pages read |
