@@ -95,8 +95,8 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 | Part | State |
 |---|---|
 | Moves | Begun. Tools find and fetch them; **no move is ready for a game yet** |
-| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **749 of the moves can be watched**: 11 by a person of that style (Shotokan, tai chi), 144 the same move by somebody else, 86 the same move **drawn by hand after a teacher, not recorded**, 26 **built by us from research, because nobody recorded them** (headbutt, palm strike), 482 only an example |
-| Fight cards | All 272 styles of the book, and 105 characters. Written from general knowledge, not measured. **70 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
+| **Book of styles** | [272 real styles with 1,547 named moves](book/README.md), 97% of the names found on a source page. **635 of the moves can be watched** (749 before every example was checked one by one, 26 December): 14 by a person of that style (Shotokan, tai chi, kyokushin), 127 the same move by somebody else, 54 the same move **drawn by hand after a teacher, not recorded**, 26 **built by us from research, because nobody recorded them** (headbutt, palm strike), 414 only an example |
+| Fight cards | All 272 styles of the book, and 105 characters. **How a real style thinks comes only from counts ([fights.txt](fights.txt)) or a quoted page ([traits.txt](traits.txt)); no source = the middle** (26 December). `python3 tools/known.py` counts how far we are: of 222 bare-hand styles 4 stand by a source, 11 were counted in real fights, 79 have a page that says something of how they think, 126 have nothing; of their 666 favourite blows 95 are the same move, 368 a close one, 203 our choice. **70 of the styles have no favourite move of their own yet**, most of them weapon styles; they fight with stand-ins and the model says so |
 | Model | In three bouts the right one of 377 comes first 83% of the time, among the first five 95%. The master wins 74% but hides in one style: **not passed** |
 | Describing a character | Works in layers: style, past, nature, condition (`words.js`). Says what it understood and what it cannot show yet, such as nunchucks. A list of words, so unusual sentences are missed |
 | Odds | Follow from the condition (`odds.py`). `words-check.mjs` tests them: drunk against calm, champion against rookie, and more |
@@ -230,3 +230,7 @@ The dearest ones, and what paid off, are in [START.md](START.md). Smaller ones, 
 - The model was balanced with edges it had never practised with.
 - "Fingers are open, so it is a chop." The fingers in those files never move at all. **Check that a measurement can change before believing it.**
 - One test run said the game and the training agree. Five runs, with the edges on, found a rounding slip at exactly 0.6 seconds. **Several seeds, everything switched on.**
+
+## Video games as a source (owner's question, 26 December)
+
+Not for how a style fights: games bend it to look good and to be fair, and their figures and animations belong to their makers. Good games may guide how clearly a player *sees* it: how long a blow is announced, how a hit is felt, how a miss is punished. That comes after the styles are right.

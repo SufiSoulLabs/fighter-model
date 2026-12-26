@@ -33,6 +33,7 @@ const GRABS = ['tackle', 'throw', 'lift', 'hip', 'reap', 'shoulder', 'trip', 'sn
 const SOFT = /^(champion|veteran|grandmaster|prodigy|rookie|coward|bodybuilder|heavyweight|featherweight|flyweight|showman|giant|soldier|marine|thief|pirate|bandit|gangster|hooligan|bully|assassin|monk|dancer|acrobat|gymnast|clown|striker|duelist|southpaw)$/   // who somebody is, more than how they fight: gives way to a real style
 // The style somebody means, by any of its names, with or without hyphens and accents: [name, the words that said it]. A weapon's name gives way to a real way of fighting: a boxer who likes nunchaku is a boxer
 const bare = s => s.normalize('NFD').replace(/\p{M}/gu, ''), books = new WeakMap()
+const MIND = { aggression: 'boldness', distance: 'distance', combos: 'series of blows', counter: 'answering of attacks', guard: 'defence', trick: 'tricks', temper: 'calm or temper', weight: 'weight', size: 'size' }
 const names = styles => { if (!books.has(styles)) books.set(styles, Object.entries(styles).flatMap(([n, s]) => [n, ...(s.aka ?? [])].map(a => ({ n, long: a.length, late: SOFT.test(a) + !!(s.lacks?.includes('weapons') && !/ /.test(a) && !Object.keys(s.names ?? {}).length), re: new RegExp(`\\b${bare(a).toLowerCase().replace(/[^a-z0-9]+/g, '[ -]?')}\\b`) }))).sort((a, b) => a.late - b.late || b.long - a.long)); return books.get(styles) }
 const find = (t, styles) => { t = bare(t); for (const { n, re } of names(styles)) { const m = re.exec(t); if (m) return [n, m[0], m.index] } }
 export function describe(text, name = 'fighter', styles = {}) {
@@ -40,7 +41,7 @@ export function describe(text, name = 'fighter', styles = {}) {
   // the past is one piece of the sentence: from "history of" to the next comma or "and"
   const cut = BEFORE.exec(t); let past = ''; if (cut) { const rest = t.slice(cut.index), end = /[,.;!?\n]| but | and |(?<=\w{3} )who | with /.exec(rest.slice(cut[0].length)); past = rest.slice(0, end ? cut[0].length + end.index : undefined); t = t.replace(past, ' , ') }
   t = bare(t); const found = find(t, styles), style = found?.[0]
-  if (style) { const { names: _, stand, lacks, aka, edge, ...own } = styles[style]; Object.assign(card, own); heard.push(style); t = t.slice(0, found[2]) + ' ' + t.slice(found[2] + found[1].length) }
+  if (style) { const { names: _, stand, said, lacks, aka, edge, ...own } = styles[style]; Object.assign(card, own); heard.push(style); t = t.slice(0, found[2]) + ' ' + t.slice(found[2] + found[1].length) }
   t = t.replace(ARMS, w => { missing.push(w); return ' ' }).replace(/\b(likes? to |loves? to )?(uses?|fights? with|carries|with) +(a |an |two |his |her |their )?(?=[,.;]| and |$)/g, ' ')
   for (const part of t.split(/[,.;!?\n]| but | and (?=(?:he|she|they|it|when|if|once|goes|gets|then)\b)/)) {
     if (HURT.test(part)) { const w = WILD.exec(part), q = QUIET.exec(part); if (w && !NOT.test(part.slice(0, w.index))) { card.temper = 1; heard.push('wild when badly hurt') } else if (q || w) { card.temper = -1; heard.push('quiet when badly hurt') } continue }
@@ -56,5 +57,9 @@ export function describe(text, name = 'fighter', styles = {}) {
   if (add.length) { const own = card.favourites ?? ['cross', 'round', 'hook'], more = [...new Set(add)].filter(x => !own.includes(x)); card.favourites = [...more.slice(0, 2), ...own].slice(0, 3); if (card.lean) { card.lean = { ...card.lean }; for (const x of add) delete card.lean[x] } }
   if (level) card.level = +Math.max(-5, Math.min(5, level)).toFixed(2); if (slip) card.slip = slip
   if (style && styles[style].lacks && !card.stance) missing.push(`how ${style} stands`)
-  return { card, heard: [...new Set(heard)], missing: [...new Set(missing)] }
+  // What we do not know for sure about this style, in words a player can read
+  const st = styles[style], unsure = []; if (st?.said) { const near = st.stand.map(x => st.names?.[x]).filter(Boolean), no = st.stand.filter(x => !st.names?.[x]).length
+    if (!st.lean) unsure.push(st.said.length ? `Pages speak of the ${st.said.map(x => MIND[x]).join(', ')} of ${style}. The rest of how it thinks is left in the middle.` : `No page we read says how ${style} thinks, so that is left in the middle.`)
+    if (near.length) unsure.push(`Only a close move, not its own: ${near.join(', ')}.`); if (no) unsure.push(`${['', 'One blow', 'Two blows', 'Three blows'][no]} here ${no > 1 ? 'are' : 'is'} our choice: the book does not name ${no > 1 ? 'them' : 'it'}.`) }
+  return { card, heard: [...new Set(heard)], missing: [...new Set(missing)], unsure }
 }

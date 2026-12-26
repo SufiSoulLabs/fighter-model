@@ -10,13 +10,16 @@ C = {c[0]: c for c in ([x.strip() for x in l.split('|')] for l in rows('clips.tx
 for l in rows('match.txt'):
     a, to = l.rsplit(' > ', 1); kind, pat = a.split(': ', 1); to = to.strip(); assert to == '-' or to.strip('~') in C, l; R.append([kind, re.compile(pat), to, l, 0])
 OWN = {'shotokan': 'k-', 'taijiquan': 't-', 'kyokushin': 'ky-'}      # who really is of the style. Nobody else says so of himself
+NOT = {tuple(x.strip() for x in l.split('|')[:3]) for l in rows('reject.txt')}; used = set()      # looked at one by one and found to be another movement
 M, say = {}, collections.defaultdict(list)
 for s, b in B.items():
     for i, m in enumerate(b['moves']):
         t = f"{m['name']}: {m['what']}"; r = next((r for r in R if r[0] == m['kind'] and r[1].search(t)), None)
         if r: r[4] += 1
         if not r or r[2] == '-': say['none ' + m['kind']].append(f'{s}>{t}'); continue
+        if r[2][0] == '~' and (s, m['name'], r[2].strip('~')) in NOT: used.add((s, m['name'], r[2].strip('~'))); say['rejected'].append(f'{s}>{t}'); continue
         c = r[2].strip('~'); how = 'own' if c.startswith(OWN.get(s, '?')) else 'like' if r[2][0] == '~' else 'drawn' if C[c][2].startswith('map:') else 'built' if c.startswith('s-') else 'same'; M.setdefault(s, {})[i] = [c, how]; say[f'{c} {how}'].append(f'{s}>{t}')
+for x in NOT - used: print('rejected, but not found:', x)
 for r in R:
     if not r[4]: print('fits nothing:', r[3])
 n = sum(len(b['moves']) for b in B.values()); H = collections.Counter(h for v in M.values() for _, h in v.values()); print(dict(H), 'of', n, 'moves;', len(M), 'of', len(B), 'styles have at least one; recordings unused:', set(C) - {c for v in M.values() for c, _ in v.values()})

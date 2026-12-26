@@ -17,7 +17,7 @@ Highest first. "Again when" says when to reach for it next time.
 | | What we did | What it gave | Again when |
 |---|---|---|---|
 | 1 | **Compared our fighters with counted real bouts** (`fights.mjs`) | Showed in a minute that our taekwondo struck 38 times a minute (real: 14 to 15) and that boxers kicked, while our own exam said 83% | Before believing any score of our own |
-| 2 | **Shifted habits without training** (`habits.mjs`, then `par.mjs`) | From 4 of 19 real numbers right to 65 of 75. About a minute for a few styles; a training takes an hour | A style does the right things too often or too seldom |
+| 2 | **Shifted habits without training** (`habits.mjs`, then `par.mjs`) | From 4 of 19 real numbers right to 66 of 75. About a minute for a few styles; a training takes an hour | A style does the right things too often or too seldom |
 | 3 | **Looked for raw data, not only papers** (Zenodo, figshare) | Kyokushin, Shotokan and Goju-ryu bodies (CC0), 20 karate bouts written down action by action | A style has no body or no counts |
 | 4 | **Took only the few MB we needed** out of huge sets | Two-person fights out of 350 GB; single karate files out of a 9.9 GB zip | Any set over 1 GB |
 | 5 | **GrappleMap**, drawn by hand, public domain | All locks and chokes on the ground and most throws, in one go | A throw, lock or hold is missing. List *every* piece first: we missed the standing wrist lock and the suplex at first |
@@ -40,6 +40,8 @@ Highest first. "Again when" says when to reach for it next time.
 9. **Look at what a group holds before quoting its number,** and at the year: taekwondo of 2005 is another sport than that of 2025.
 10. **What is used twice goes into the repository the same day.** The trained brain itself was found only on a machine that gets wiped. It is `brain.npz` now.
 
+**How far are we?** `python3 tools/known.py`, not a feeling.
+
 ## Is the material itself right?
 
 The owner, 26 December: "The material you refer matters also doesn't it. What if you refer to something messed up or inaccurate". A source is not proof. Before anything goes in, answer all five, and write the answers beside it:
@@ -49,6 +51,19 @@ The owner, 26 December: "The material you refer matters also doesn't it. What if
 3. **Does a second, independent source agree?** If not, mark it *one source*. If two disagree, use neither until we know why.
 4. **Is it whole?** Hidden or guessed parts are left out, not filled in.
 5. **Has a person looked?** We look at every picture; somebody who trains the style has the last word. That has not happened for any style yet.
+
+**The model was put through these questions on 26 December, weakest first.** Do not do it again; go on from here:
+
+| What | Found | Done |
+|---|---|---|
+| How each style thinks (9 numbers for 272 styles) | All of them our own idea | Out. 134 numbers of 88 styles have a quoted sentence ([traits.txt](traits.txt), checked by `tools/quotes.py`), the rest is the middle |
+| 480 pictures "only an example" | 114 were another movement | Out, each with its reason ([reject.txt](book/reject.txt)) |
+| 230 pictures "the same move" | 48 were only alike | Now called an example |
+| Favourite blows of the bare-hand styles (666) | 95 the same move, 368 close, 203 our choice | Kept, and the page says so |
+| Counts from real fights (75) | Nearly all one source | Marked in fights.txt, a second source still to be found |
+| Punches of Shotokan and Goju-ryu | One person each | Known, more people still to be found |
+
+It cost nothing in the ring: 66 of 75 real counts match (65 before), all 17 fitted styles win 45 to 59%. **A picture and a move are two questions:** when a bad picture went, Muay Thai lost its round kick at first. The move stays if the book names it; only the picture goes.
 
 ## Recipes
 
@@ -64,7 +79,7 @@ The owner, 26 December: "The material you refer matters also doesn't it. What if
 **Make a style think like real ones**
 1. Find counts: `python3 fighters/tools/paper.py find 'judo[ti] AND "time-motion"[tiab]'`, then `paper.py PMC... word`. Nothing there: one plain web search with the name of the federation, then Zenodo and figshare for raw lists.
 2. Lines in `fights.txt` (every number with whose fights and where), rules in `rules.txt`.
-3. In this order: `styles.py`, `habits.mjs STYLE`, `stances.py`, `par.mjs --only STYLE`, `stances.py`, `fights.mjs`.
+3. In this order: `styles.py`, `stances.py` (habits reads the fighters out of model.json, so without this it fits the old ones), `habits.mjs STYLE`, `stances.py`, `par.mjs --only STYLE`, `stances.py`, `fights.mjs`.
 4. A blow that is used more must also be in reach: more hooks alone only meant more air; stepping in brought the hits from 10 to 50%.
 
 **Train again** (not before the list in PLAN.md is done)
@@ -119,8 +134,8 @@ A site that refuses or asks for proof that no robot reads is left alone, and the
 
 Anything else that fails is new.
 
-- `fights.mjs`: 10 of 75 numbers, named in PLAN.md.
-- `words-check.mjs`: three odds between conditions. Two failed before; fitting boxing to real bouts moved them. They wait with the conditions, but have to be right before those come back: one of them is 0%, and nobody may be without a chance.
+- `fights.mjs`: 9 of 75 numbers (run it to see which).
+- `words-check.mjs`: five odds between conditions (very drunk, slightly drunk, drunk karate, angry against calm boxer 10% instead of 15, champion against rookie 98%, just over the edge). Three failed before the made-up numbers went out; the last two are new since then. They wait with the conditions, but have to be right before those come back: one of them is 0%, and nobody may be without a chance.
 - The master hides in one style; `choke` and `rise` are never used.
 
 ## Working with the owner

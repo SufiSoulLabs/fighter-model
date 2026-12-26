@@ -20,14 +20,16 @@ On the page, a move with an arrow can be watched: 90 movements, tied to 749 of t
 
 | | Moves | What it means |
 |---|---|---|
-| own | 11 | done by a person who practises that style (Shotokan karate, tai chi) |
-| same | 144 | the same move, by another fighter |
-| drawn | 86 | the same move, drawn by hand after a teacher; the speed is a guess |
+| own | 14 | done by a person who practises that style (Shotokan karate, tai chi, kyokushin) |
+| same | 127 | the same move, by another fighter |
+| drawn | 54 | the same move, drawn by hand after a teacher; the speed is a guess |
 | built | 26 | nobody recorded it: a recorded body, moved by us the way [research](../science.md) measured it (headbutt, palm strike) |
-| like | 482 | only an example: the book's entry is general, or the move is close |
-| none | 798 | nothing to watch |
+| like | 414 | only an example: the book's entry is general, or the move is close |
+| none | 912 | nothing to watch |
 
-**What is missing:** holds (83 of 158, mostly wrist and joint locks), throws (87 of 215), hand blows (98 of 254), most kinds of elbow (one is there), headbutt (19) and weapon thrust (32), most weapons (194 of 222). Claws have none. Whether a hand is open was never recorded, so finger blows are only examples. Best covered: knees 37 of 43, kicks 129 of 178.
+**Checked one by one on 26 December 2026:** all 480 examples were read against what the book says. 114 showed another movement and are out ([reject.txt](reject.txt), each with its reason; `match.py` keeps them out). 48 more had been called the same or drawn move and are now only examples (general joint locks, general low kicks, Thai shin kicks). Judged by us, not by anybody who trains.
+
+**What is missing:** most throws and holds, most kinds of elbow, headbutts by a real person, weapons. Whether a hand is open was never recorded, so finger blows are only examples.
 
 | File | What |
 |---|---|

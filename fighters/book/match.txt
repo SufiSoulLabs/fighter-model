@@ -1,6 +1,6 @@
 # Which recording goes with which move. The first line that fits wins. kind : pattern on "name: what it is" > recording, or - when we have none.
 # A ~ before the recording: only an example, because the book's entry is a general heading ("Kicks: low") or the move is close but not the same.
-hold: ^(Joint locks?: (after the block|from jujutsu|from jujitsu|from a grab|from the turn|arm lock|wrist, elbow|wrist and elbow|elbow and shoulder|any joint|close)|Joint-locking: from|Joint locking: (controls|wrist and arm|five)|Joint-locks: arm|Joint manipulations: wrist|Joint: arm lock|Kansetsu-gyakutori|Ude-dori|Armlocks: standing|Kuncian|Lock: (seize|folds)|Qin na: seize|Chin na: seize|Locking: wrist and elbow) > d-lock
+hold: ^(Joint locks?: (after the block|from jujutsu|from jujitsu|from a grab|from the turn|arm lock|wrist, elbow|wrist and elbow|elbow and shoulder|any joint|close)|Joint-locking: from|Joint locking: (controls|wrist and arm|five)|Joint-locks: arm|Joint manipulations: wrist|Joint: arm lock|Kansetsu-gyakutori|Ude-dori|Armlocks: standing|Kuncian|Lock: (seize|folds)|Qin na: seize|Chin na: seize|Locking: wrist and elbow) > ~d-lock
 hold: ^(Wristlocks|Joint locks: wrist$|Nikyo|Sankyo|Ikkyo|Ikkajo|Break|Seizing: joints|Joint-breaking|Self-defense techniques: twelve|Qin-na|Gataputtu|Jujutsu: locks|Dumog: pushes) > ~d-lock
 throw: ^(Throws: from (a wrist|the) lock|Throwing: from the lock) > d-lockthrow
 throw: ^(Shihonage|Kotegaeshi|Takedowns: from the lock|Take-downs: after the lock) > ~d-lockthrow
@@ -64,7 +64,8 @@ knee: jump|spring knee|legs$|seven star|side knee > -
 knee: trong|straight up|dot|^Hiza-geri|^Dengkul|to body|into the body > knee
 knee: . > ~knee
 kick: ^Low kicks: turn > -
-kick: ^(Low kicks?:|Low kicking|Kicks?: low$|Kicking: low|Below-the-groin|Foot strikes: to the legs) > w-low
+kick: ^(Low kicks?: short|Low kicks?: to the knee|Low kicking|Kicks?: low$|Kicking: low|Below-the-groin|Foot strikes: to the legs) > ~w-low
+kick: ^Low kicks?: > w-low
 kick: ^(Low-line|Kicks: (low and quick|at the shins|hidden and low|hard, to leg|spinning and low)|Savate: low|Defensive kicking|Three low|Kick: Inner Mongolia|Coup de pied bas|Shin: |Inner and outer) > ~w-low
 kick: ^(Flying|Jumping back|Whirlwind|Tengkong|Đòn|Dō mawashi|Biakid|Hook kick|Ura mawashi|Revers|Bō geri|Soccer|Stomp|Upkick|Stop kick|No-shadow|Snapping|Kick catches|Khonglon|Savate|Sokusen|Shin: |Three low|Tantui|Untai|Sentai|Hentai|Groin|Below|Leg:|Low-line|Low kicks|Coup de pied|Espada) > -
 kick: ^(High jump|Jumping kicks|Jumps: kicks|Kick: out of the jump|Leaping|Acrobatic kicks) > ~jumpkick
@@ -73,7 +74,7 @@ kick: ^(Okusanena|Inverted)|upside down > handkick
 kick: ^(Rabo|Meia lua de compasso) > ~wheel
 kick: ^Armada > spincrescent
 kick: ^(Queixada|Meia lua de frente) > ~crescent
-kick: ^Crescent > crescent
+kick: ^Crescent: round > ~crescent
 kick: ^Axe > axe
 kick: ^Downward-cutting > ~axe
 kick: ^Back kick: turn > spinback
@@ -83,6 +84,7 @@ kick: ^(Front kick|Front snap.*): low > ~front
 kick: geri: (front|ball)|^Choku-geri > k-front
 kick: ^(Front kicks?|Front snap) > front
 kick: ^Mawashi.geri > k-round
+kick: ^Roundhouse.*(shin kick|shin lands) > ~round
 kick: ^(Martelo|Roundhouse|Head: high|Fouetté) > round
 kick: ^(Low kick:|Low kicking|Inner and outer|Te chiang|Shin kicks: round) > ~roundbody
 kick: ^(Yoko-geri: edge|Sokutō) > k-side
@@ -122,8 +124,9 @@ throw: ^Sacrifice throws > d-spin
 throw: ^Tomoe > ~d-spin
 throw: ^Tesoura > d-scissor
 throw: ^Single leg > d-single
-throw: ^Hatakikomi > d-snap
-hold: ^(Rear naked choke|Hadaka jime|Choke: from behind|Sleeper hold|Sleeper|Chokeholds: from behind) > d-choke
+throw: ^Hatakikomi > ~d-snap
+hold: ^(Rear naked choke|Hadaka jime|Choke: from behind|Chokeholds: from behind) > d-choke
+hold: ^Sleeper > ~d-choke
 hold: ^(Chokeholds?: (standing|arm)|Choking: (arm|neck)|Chokes: (arm|close|legal|blood)|Strangling|Chokeholds: neck) > ~d-choke
 hold: ^Chokeholds: on the ground > ~d-ground
 hold: ^Back mount > ~d-ground

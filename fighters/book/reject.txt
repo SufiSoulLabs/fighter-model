@@ -1,0 +1,116 @@
+# Examples taken out again. On 26 December 2026 all 480 "only an example" links were read one by one against what the book says of the move. These were another movement, not a close one, so the move now has nothing to watch.
+# Judged from words and from the recording, by us; nobody who practises the styles has looked. style | move | the recording it had | why it is wrong
+motobu-ryu | Choku-zuki | cross | the recording is the back hand, this one is the front hand
+wing chun | Chain punch | cross | a chain of many quick blows, the recording is one long punch
+fanziquan | Two fists are fast | cross | a chain of many quick blows, the recording is one long punch
+american kenpo | Punches | cross | a chain of many quick blows, the recording is one long punch
+dirty boxing | Punch | cross | a short punch, the recording is a long one
+muay boran | Straight | cross | a short punch, the recording is a long one
+goju-ryu | Close hand punches | cross | a short punch, the recording is a long one
+li gar | Siu sup kuen | cross | a short punch, the recording is a long one
+fut gar | Punches | cross | a short punch, the recording is a long one
+bajiquan | Punches | cross | a short punch, the recording is a long one
+tibetan white crane | Punches | cross | a short punch, the recording is a long one
+wado-ryu | Tsuki | cross | other timing or both arms at work, the recording is a plain punch
+xingyiquan | Pao | cross | other timing or both arms at work, the recording is a plain punch
+jeet kune do | Stop hits | cross | other timing or both arms at work, the recording is a plain punch
+shaolin kung fu | Fist | cross | starts at the hip, the recording at the chin
+tonfa | Punches | cross | struck with a weapon in the hand
+arnis | Mano mano | cross | a whole art, not a punch or a lock
+arnis | Dumog | d-lock | a whole art, not a punch or a lock
+doce pares | Mano-mano | cross | a whole art, not a punch or a lock
+judo | Tai otoshi | d-osoto | drops or trips with the foot, the recording reaps with the whole leg
+bartitsu | Trips | d-osoto | drops or trips with the foot, the recording reaps with the whole leg
+sikaran | Leg sweeps | d-osoto | drops or trips with the foot, the recording reaps with the whole leg
+enshin karate | Sweeps | d-osoto | drops or trips with the foot, the recording reaps with the whole leg
+taekkyon | Trip | d-osoto | drops or trips with the foot, the recording reaps with the whole leg
+silat melayu | Sweeps | d-osoto | drops or trips with the foot, the recording reaps with the whole leg
+panantukan | Tripping | d-osoto | drops or trips with the foot, the recording reaps with the whole leg
+devon wrestling | Trips | d-osoto | drops or trips with the foot, the recording reaps with the whole leg
+collar-and-elbow | Trip | d-osoto | drops or trips with the foot, the recording reaps with the whole leg
+kendo | Do | swordside | cut with both hands, the recording uses one
+battojutsu | Slash | swordside | cut with both hands, the recording uses one
+sojutsu | Slash | swordside | cut with both hands, the recording uses one
+baton francais | Slashes | swordside | cut with both hands, the recording uses one
+boxing | Parry | blockmid | turned aside with the hand, the recording uses the forearm
+out-boxing | Parry | blockmid | turned aside with the hand, the recording uses the forearm
+kuk sool won | Parrying | blockmid | turned aside with the hand, the recording uses the forearm
+pehlwani | Parries | blockmid | turned aside with the hand, the recording uses the forearm
+muay thai | Te chiang | roundbody | hits with the shin; measured to be another movement (science.md), and the recorded man is no Thai boxer
+lethwei | Kicks | roundbody | hits with the shin; measured to be another movement (science.md), and the recorded man is no Thai boxer
+bokator | Shin kicks | roundbody | hits with the shin; measured to be another movement (science.md), and the recorded man is no Thai boxer
+bakti negara | Kick | roundbody | kicks from the ground, the recording stands
+aikido | Ikkyo | d-lock | its own wrist or elbow lock, turned another way (science.md); the recording twists the shoulder
+aikido | Nikyo | d-lock | its own wrist or elbow lock, turned another way (science.md); the recording twists the shoulder
+aikido | Sankyo | d-lock | its own wrist or elbow lock, turned another way (science.md); the recording twists the shoulder
+daito-ryu | Ikkajo | d-lock | its own wrist or elbow lock, turned another way (science.md); the recording twists the shoulder
+yoshinkan aikido | Ikkajo | d-lock | its own wrist or elbow lock, turned another way (science.md); the recording twists the shoulder
+shootboxing | Wristlocks | d-lock | its own wrist or elbow lock, turned another way (science.md); the recording twists the shoulder
+marine martial arts | Joint locks | d-lock | its own wrist or elbow lock, turned another way (science.md); the recording twists the shoulder
+hankido | Self-defense techniques | d-lock | its own wrist or elbow lock, turned another way (science.md); the recording twists the shoulder
+aikido | Shihonage | d-lockthrow | its own throw by its own lock; the recording twists the shoulder
+aikido | Kotegaeshi | d-lockthrow | its own throw by its own lock; the recording twists the shoulder
+yoshinkan aikido | Shihonage | d-lockthrow | its own throw by its own lock; the recording twists the shoulder
+savate | Coup de pied bas | w-low | its own low kick, with the edge of the shoe or while holding the jacket, or no kick at all
+shin-kicking | Shin | w-low | its own low kick, with the edge of the shoe or while holding the jacket, or no kick at all
+lerdrit | Shin | w-low | its own low kick, with the edge of the shoe or while holding the jacket, or no kick at all
+sumo | Harite | g-chop | slapped with the open hand, the recording strikes with the edge
+shoot wrestling | Strikes | g-chop | slapped with the open hand, the recording strikes with the edge
+kuk sool won | Hand strikes | g-chop | slapped with the open hand, the recording strikes with the edge
+laamb | Avec frappe | g-chop | slapped with the open hand, the recording strikes with the edge
+capoeira carioca | Open hand blows | g-chop | slapped with the open hand, the recording strikes with the edge
+professional wrestling | Chop | g-chop | slapped with the open hand, the recording strikes with the edge
+mongolian wrestling | Throws | d-hip | the book does not say which throw
+muay thai | Chap kho | w-tie | both hands behind the neck, the recording holds neck and shoulder
+tomoi | Clinch | w-tie | both hands behind the neck, the recording holds neck and shoulder
+jailhouse rock | Front kick | front | a low kick, the recording goes to the belly or higher
+wing chun | Front kick | front | a low kick, the recording goes to the belly or higher
+wing chun | Sidekick | side | a low kick, the recording goes to the belly or higher
+tantui | Front snap kick | front | a low kick, the recording goes to the belly or higher
+jeet kune do | Side kick | side | a low kick, the recording goes to the belly or higher
+isshin-ryu | Yoko-geri | k-side | a low kick, the recording goes to the belly or higher
+chuojiao | Kicks | front | with heel and toe, one after another
+shorinji kempo | Katame | d-scarf | holds down another way, face down or chest on chest
+daito-ryu | Pinning | d-scarf | holds down another way, face down or chest on chest
+brazilian jiu-jitsu | Side control | d-scarf | holds down another way, face down or chest on chest
+muay boran | Wide angle strikes | hook | a wide swing from far, the recording is a short hook
+yaw-yan | Bolo | hook | a wide swing from far, the recording is a short hook
+shito-ryu | Furi tsuki | hook | a wide swing from far, the recording is a short hook
+combat sambo | Punches | hook | a wide swing from far, the recording is a short hook
+tinku | Fists | hook | a wide swing from far, the recording is a short hook
+sumo | Tsuridashi | w-lift | lifts from the front, the recording from behind
+inbuan | Lift | w-lift | lifts from the front, the recording from behind
+laamb | Lifting | w-lift | lifts from the front, the recording from behind
+professional wrestling | Bodyslam | w-lift | lifts from the front, the recording from behind
+naginatajutsu | Descending cuts | swordlong | a long pole, the recording is a sword
+fu jow pai | Tiger claw | s-palm | bent fingers or a slap, the recording is the heel of the hand
+monkey kung fu | Slaps | s-palm | bent fingers or a slap, the recording is the heel of the hand
+bakti negara | Slap | s-palm | bent fingers or a slap, the recording is the heel of the hand
+judo | Harai goshi | d-uchi | over the outside or the outer leg, the recording lifts between the legs
+glima | Sniðglíma | d-uchi | over the outside or the outer leg, the recording lifts between the legs
+schwingen | Übersprung | d-uchi | over the outside or the outer leg, the recording lifts between the legs
+sanda | Side kick | push | a side kick, the recording is a front one
+wado-ryu | Evaded | slip | turns off the line or into a kick, the recording only leans
+engolo | Dodges | slip | turns off the line or into a kick, the recording only leans
+trânta | Grip | w-waist | holds from the front or the side, the recording from behind
+greco-roman wrestling | Body lock | w-waist | holds from the front or the side, the recording from behind
+cumberland wrestling | Grip | w-waist | holds from the front or the side, the recording from behind
+lancashire wrestling | Body lock | w-waist | holds from the front or the side, the recording from behind
+out-boxing | Upright | guard | a stance of its own; no stand-ins for stances
+slugging | Upright | guard | a stance of its own; no stand-ins for stances
+pankration | Stance | guard | a stance of its own; no stand-ins for stances
+muay boran | Stance | k-horse | a stance of its own; no stand-ins for stances
+black tiger kung fu | Low, wide stances | k-horse | a stance of its own; no stand-ins for stances
+sumo | Tsuppari | t-push | many quick thrusts or one palm, the recording is one slow push with both
+taekkyon | Palm | t-push | many quick thrusts or one palm, the recording is one slow push with both
+huka-huka | Lift | d-lift | by the leg or up on the shoulders, the recording lifts the body
+professional wrestling | Powerbomb | d-lift | by the leg or up on the shoulders, the recording lifts the body
+capoeira | Meia lua de frente | crescent | swings from outside to inside, the recording the other way (measured)
+capoeira | Meia lua de compasso | wheel | the heel swings round flat, the recording is a cartwheel
+capoeira angola | Rabo de arraia | wheel | the heel swings round flat, the recording is a cartwheel
+capoeira regional | Meia lua de compasso | wheel | the heel swings round flat, the recording is a cartwheel
+kickboxing | Spinning back fist | backfist | turns once round, the recording does not
+philly shell | Jab | jab | comes up from a low hand
+muay lao | Cross-arm defense | blockhigh | done while kicking
+judo | Tomoe nage | d-spin | with a foot in the belly
+professional wrestling | Headlock | d-guillotine | head under the arm at the side, the recording holds from the front

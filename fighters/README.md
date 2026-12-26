@@ -32,7 +32,7 @@ const { card, heard } = describe('an old sumo who fakes a lot', 'Bo', school.sty
 const viking = school.style('viking')                                                  // or straight from the style book
 ```
 
-It is a list of words, not a language model: it says what it understood and ignores the rest. `styles.txt` holds every style of the [book](book/README.md) with its other names (272), and 105 characters such as `golem`. The numbers are general knowledge, not measured. Blows the book names for a style come first; `school.styles[name].stand` lists the blows that only stand in, `lacks` what the ring cannot show (throws, holds, weapons, elbows, knees). After changing it: `python3 fighters/styles.py`, then `pack.py`.
+It is a list of words, not a language model: it says what it understood and ignores the rest. `styles.txt` holds every style of the [book](book/README.md) with its other names (272), and 105 characters such as `golem`. How a real style thinks comes from counted fights (`fights.txt`) or a quoted page (`traits.txt`); with no source it stays in the middle. The numbers in `styles.txt` count for the characters only. Blows the book names for a style come first; `said` lists the traits a page speaks of, `school.styles[name].stand` lists the blows that only stand in, `lacks` what the ring cannot show (throws, holds, weapons, elbows, knees). After changing it: `python3 fighters/styles.py`, then `pack.py`.
 
 ## The card
 

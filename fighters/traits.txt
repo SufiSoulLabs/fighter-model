@@ -1,0 +1,138 @@
+# How the people of a style think, ONLY where a page says so. style | trait and which way (++ very high, + high, - low) | page | the words on it, exactly
+# Everything not in this list stands in the middle: nobody told us, so we do not say. The words give only the direction; how far it goes (6 or 2 of 8, ++ is 8) is our one step for all.
+# Read on 26 December 2026 in the pages the book was made from (book/fetch.py). Left out: words about one branch, one variant or a legend, words about philosophy, and pages that say both.
+# A page is one source, written by volunteers. Where fights.txt has counts, those come first. tools/quotes.py checks that every quote stands on its page.
+out-boxing | distance + | Boxing styles and technique | seeks to stay well outside of their opponent's punching range
+out-boxing | trick + | Boxing styles and technique | reduce possible responses of their opponent using feints and footwork
+swarming | aggression ++ | Boxing styles and technique | fights very aggressively and in close-quarters
+swarming | distance - | Boxing styles and technique | fights very aggressively and in close-quarters
+swarming | combos + | Boxing styles and technique | rely on large volumes of punches
+swarming | trick + | Boxing styles and technique | using a combination of footwork, feints and straight punches or uppercuts
+slugging | combos - | Boxing | predictable punching pattern (single punches with obvious leads)
+slugging | trick - | Boxing | tend to be more predictable and easy to hit
+slugging | guard - | Boxing | tend to be more predictable and easy to hit
+counter punching | counter ++ | Counterpunch (boxing) | relying on opponent mistakes or their own ability to provoke an opponent's mistakes
+counter punching | trick + | Counterpunch (boxing) | their own ability to provoke an opponent's mistakes
+peek-a-boo | distance - | Peek-a-boo (boxing style) | aimed to close the distance, crowd the opponent
+peek-a-boo | combos + | Peek-a-boo (boxing style) | able to punch by rapid combinations
+peek-a-boo | guard + | Peek-a-boo (boxing style) | defensive hand position
+philly shell | guard ++ | Crab Defense (boxing style) | some of the greatest defensive boxers of all time
+bartitsu | aggression + | Bartitsu | mount an aggressive defence
+jailhouse rock | distance - | Jailhouse rock (fighting style) | JHR is for close quarters combat
+jailhouse rock | guard + | Jailhouse rock (fighting style) | constant improvisation, blocks and effectiveness
+dirty boxing | distance - | Clinch fighting | The short distance in the clinch
+panantukan | distance - | Suntukan | creates opportunities for close quarter striking
+panantukan | guard + | Suntukan | evasive maneuvers, and parrying stances
+dumog | distance - | Dumog | creates opportunities for close quarter striking
+muay chaiya | counter + | Muay boran | the attacks are not decisive and require counterattacks
+lerdrit | distance - | Lerdrit | places great emphasis on close range striking
+yaw-yan | distance + | Kickboxing | strong emphasis on delivering attacks from long range
+shotokan | aggression + | Wadō-ryū | forgoes with Shotokan's aggressive approach
+wado-ryu | aggression - | Wadō-ryū | forgoes with Shotokan's aggressive approach
+shito-ryu | counter + | Shitō-ryū | only to immediately unwind and counterattack
+shorin-ryu | guard + | Shōrin-ryū | moving quickly to evade violence with fluid movements
+enshin karate | counter + | Enshin kaikan | to counterattack from a more advantageous position
+enshin karate | combos + | Enshin kaikan | often employed in combination with each other
+kudo | aggression + | Kūdō | aims to achieve safety, aggression and practicality
+nippon kempo | guard + | Nippon Kempo | is a defensive art
+jujutsu | counter + | Jujutsu | Manipulating an opponent's attack using his force and direction
+daito-ryu | counter + | Daitō-ryū Aiki-jūjutsu | use the force of the attacker's movement against him
+aikido | aggression - | Aikido | instead of cultivating violence or aggressiveness
+aikido | temper - | Aikido | ability to relax the mind and body even under the stress
+yoshinkan aikido | aggression - | Aikido | instead of cultivating violence or aggressiveness
+yoshinkan aikido | temper - | Aikido | ability to relax the mind and body even under the stress
+sumo | weight ++ | Sumo | the average weight of top division wrestlers continued to increase
+ninjutsu | trick + | Bujinkan | methods such as pain compliance and deception
+kendo | temper - | Kumdo | patiently waiting for the right moment to deliver a decisive attack
+kendo | combos - | Kumdo | emphasize the perfect single strike
+kumdo | aggression + | Kumdo | employing fast, aggressive, and effective small-motion strikes
+niten ichi-ryu | aggression + | Niten Ichi-ryū | taking the offensive and controlling the fight from the outset
+taekkyon | trick + | Taekkyon | deceptive arm and leg movements
+taekkyon | counter + | Taekkyon | use the opponent's own power to counterattack
+changquan | distance + | Changquan | would be considered a long-range fighting system
+northern shaolin | distance + | Northern Shaolin kung fu | generally emphasize long range techniques
+northern shaolin | aggression + | Northern Shaolin kung fu | quickness, agility, and aggressive attacks
+hung ga | guard + | Hung Ga | many blocks and also the work of internal energy
+wing chun | distance - | Wing Chun | focus on close-quarters hand-to-hand combat
+wing chun | combos + | Wing Chun | rapid-fire punches
+wing chun | counter + | Wing Chun | using simultaneous attack and defense
+wing chun | temper - | Wing Chun | in a relaxed and controlled manner
+white crane | distance - | Fujian White Crane | It is a short-ranged fighting style
+white crane | guard + | Fujian White Crane | to emphasize evasion and attack an opponent's vulnerabilities
+southern praying mantis | distance - | Southern Praying Mantis | places a heavy emphasis on close-range fighting
+northern praying mantis | combos + | Northern Praying Mantis | especially known for its speed and continuous attacks
+chow gar | aggression + | Chow Gar | It is an aggressive style of kung fu
+chow gar | distance - | Chow Gar | with an emphasis on close-range fighting
+bak mei | aggression + | Bak Mei | an emphasis on aggressive forward pressure
+bak mei | distance - | Bak Mei | powerful, short-range striking
+bak mei | counter + | Bak Mei | used to intercept, jam, and counter an opponent at close range
+dragon kung fu | guard + | Southern Dragon kung fu | evasion becoming the Dragon's key defense
+dragon kung fu | trick + | Southern Dragon kung fu | this dragon-like smoothness helps disguise the attack
+leopard kung fu | aggression + | Leopard kung fu | derives from its aggressive speed
+leopard kung fu | temper - | Leopard kung fu | Teaching patience so as to attack when the moment calls for it
+leopard kung fu | counter + | Leopard kung fu | the ability to simultaneously block and strike the opponent
+zui quan | trick + | Drunken boxing | Hitting, grappling, locking, dodging, feinting
+eagle claw | distance + | Eagle Claw | the style took on long range strikes
+fut gar | guard + | Fut Gar | characterized by evasive footwork, circular blocks
+tibetan white crane | aggression - | Tibetan White Crane | a practitioner never attacks first
+tibetan white crane | counter ++ | Tibetan White Crane | relying on footwork to evade and then counterattacking
+tibetan white crane | guard + | Tibetan White Crane | with a defensive approach, evasive footwork
+tibetan white crane | trick + | Tibetan White Crane | just as often a trick to lure the opponent in
+bajiquan | distance - | Bajiquan | explosive, short-range power in close combat
+bajiquan | combos - | Bajiquan | utilize a one-hit push-strike method
+piguaquan | distance + | Piguaquan | features explosive, long-range power
+xingyiquan | aggression + | Xingyiquan | features aggressive shocking attacks and direct footwork
+xingyiquan | distance - | Xingyiquan | most often applied from a short range
+xingyiquan | counter + | Xingyiquan | simultaneously attacking and defending
+baguazhang | guard + | Baguazhang | distinctively evasive circular footwork
+taijiquan | temper - | Pushing hands | defend themselves calmly and competently if attacked
+chen taijiquan | temper - | Pushing hands | defend themselves calmly and competently if attacked
+yang taijiquan | temper - | Pushing hands | defend themselves calmly and competently if attacked
+mizongyi | trick + | Mizongyi | based on deception and mobility
+chuojiao | trick + | Chuojiao | incorporate a variety of subtle feet tricks
+cha quan | distance + | Chaquan | It emphasizes long range movements
+huaquan | distance + | Huaquan | "classical" long-arm style
+luohan quan | trick + | Luohanquan | are highly advanced and deceptive
+jeet kune do | counter ++ | Jeet Kune Do | centers on the principle of counterattacking an opponent
+bakti negara | trick + | Bakti Negara | The basis of Bakti Negara is tipuan or deception
+bakti negara | counter + | Bakti Negara | before launching their own counterattack
+balintawak | distance - | Arnis | focuses on the short-range
+doce pares | distance - | Doce Pares | focused almost heavily on close-range combat technique
+pekiti tirsia | distance - | Pekiti-Tirsia Kali | special attention is given to closing in
+pekiti tirsia | guard - | Pekiti-Tirsia Kali | less emphasis on purely defensive techniques
+bokator | distance - | Bokator | was the close-quarter combat system used by the ancient Cambodian armies
+bando | aggression - | Bando | leaving the initiative to the opponent
+bando | guard + | Bando | is a defensive unarmed martial art from Myanmar
+bando | counter + | Bando | will first withdraw before beginning the counter-strike
+bando | distance - | Bando | Close-quarter combat is favoured
+pehlwani | trick + | Pehlwani | many different kinds of feints and parries
+krav maga | aggression + | Krav Maga | a philosophy emphasizing aggression
+krav maga | counter + | Krav Maga | Simultaneous defense and attack
+kapap | distance - | Kapap | is a close-quarter battle system
+engolo | guard + | Engolo | must gracefully evade attacks
+engolo | counter + | Engolo | using dodges and blending techniques to counterattack smoothly
+moraingy | distance + | Moraingy | considered a half-distance or long-range fighting sport
+moringue | distance + | Moraingy | considered a half-distance or long-range fighting sport
+collar-and-elbow | combos + | Collar-and-elbow | rapid-fire combinations of trips, taps, kicks, and sweeps
+lancashire wrestling | aggression + | Lancashire wrestling | most aggressive style in England
+defendu | distance - | Defendu | Close Quarters Combat System
+marine martial arts | distance - | Marine Corps Martial Arts Program | hand-to-hand and close quarters combat techniques
+longsword | aggression + | German school of fencing | the importance of taking the offensive
+foil and epee | counter + | Épée | immediate counterattacks are a common feature
+foil and epee | trick + | Fencing | A false attack with the purpose of provoking a reaction
+navaja | trick + | Navaja | concept of deception, distraction, and counterstrike
+navaja | counter + | Navaja | concept of deception, distraction, and counterstrike
+capoeira | trick + | Capoeira | to mislead, fool or trick the opponent, leaving them open to attack
+capoeira | guard + | List of capoeira techniques | the interaction between kicks and evasions
+capoeira angola | trick + | Capoeira Angola | deceptive movements, and the traditions of
+capoeira angola | guard + | List of capoeira techniques | the interaction between kicks and evasions
+capoeira regional | trick + | Capoeira Regional | to mislead, fool or trick the opponent, leaving them open to attack
+capoeira regional | counter + | Capoeira Regional | Training focuses mainly on attack, dodging and counter-attack
+capoeira carioca | guard + | Capoeira carioca | relied on their defensive agility to wear down the staff-wielder
+luta livre | temper - | Luta Livre | it is important to calmly strategize and execute moves
+batuque | trick + | Batuque (Brazil) | after feinting, made one decisive attempt to knock down
+ladja | trick + | Danmyé | the use of cunning to deceive the opponent
+ladja | counter + | Danmyé | waiting for the opponent to attack before counterattacking
+lucha libre | combos + | Lucha libre | using intricate combinations in rapid-fire succession
+sprawl and brawl | guard + | Mixed martial arts | use defensive wrestling to defend takedowns
+kajukenbo | counter + | Kajukenbo | feature counter-attacks to punches, kicks, grabs

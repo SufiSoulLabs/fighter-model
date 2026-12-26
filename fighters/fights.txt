@@ -1,4 +1,5 @@
 # What real fighters did in real bouts, counted by somebody else. ONLY COUNTED NUMBERS, each with its source: how a style thinks is judged against these, not against our own idea of it.
+# ONE SOURCE each, so not yet sure (START.md, question 3), except: boxing blows and defends (two studies, same author), kickboxing hand, taekwondo hand (two studies), point karate hand and lands (an older count disagrees on hand).
 # style | what | number, or from-to | whose fights | source
 #   what: blows = blows a minute for one fighter, defends = blocks and evasions a minute, feints = blows begun and taken back, a minute (they are not counted as blows), hand = % of blows that are punches, lands = % of blows that land, takedowns = tries a minute
 #         grab X+Y = % of the grabs that are ours X or Y; lock X = % of the chokes and joint locks; only X+Y = % of the punches, or of the kicks and knees, that are our moves X or Y; two kinds joined by + are taken together
