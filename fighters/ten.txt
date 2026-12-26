@@ -5,6 +5,7 @@
 #   does    = every blow, throw and hold on its page can be seen as that very move (recorded or drawn after a teacher, not "a close one"), and the three used most come from a count. tools/known.py works this one out by itself
 #   defends = the same for its defences, and how often they are used is counted
 #   thinks  = how often he attacks and with what, from two sources that do not contradict each other, and our fighter fits them
+# SUMO IS OUT (the owner, 26 December: "take sumo out"): nine are left; its lines below stay only as research.
 # partly = something real is there. no = nothing; then we do not guess.
 # style | what | yes, partly, no | what we have | what is missing
 boxing | stands | no | nobody published it: five papers with filmed boxers read, none gives the width of the feet or the guard | three boxers filmed or measured standing ready

@@ -28,7 +28,7 @@ For a game in another language: `node fighters/serve.mjs`, then the four address
 
 ```js
 import { describe } from './words.js'
-const { card, heard } = describe('an old sumo who fakes a lot', 'Bo', school.styles)   // heard: what it understood
+const { card, heard } = describe('an old boxer who fakes a lot', 'Bo', school.styles)   // heard: what it understood
 const viking = school.style('viking')                                                  // or straight from the style book
 ```
 
