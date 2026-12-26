@@ -3,21 +3,27 @@
 # DONE when: (1) his numbers below fit, played by tools of the repo; (2) he wins more than half against each of the six pure styles and loses some to each; (3) against each of them he really uses another mix, looked up, not believed; (4) somebody who trains MMA has watched him.
 # order: finish what the six lack (ten.txt) | positions on the ground | getting up | changing style inside a fight | train once | test
 # what | number | what it is | where from
-strikes tried, a round of 5 minutes | 41 (half of the rounds between 24.5 and 62) | 845 UFC rounds of 45 men, aged 34 to 44 | pubmed.ncbi.nlm.nih.gov/30160583 (abstract)
-strikes landed, a round | 22 (13 to 34) | the same | the same
-strikes at the head from a distance, tried, a round | 13 (6 to 25) and 9 (4 to 18) | 990 rounds that ended by concussion, 627 that ended by a hold; so rounds that ENDED a fight, often short | pmc.ncbi.nlm.nih.gov/articles/PMC9473287
-strikes at the head in the clinch, tried | 1 (0 to 4) | the same | the same
-strikes at the head on the ground, tried | 1 to 2 (0 to 10) | the same: most rounds none, some many | the same
-takedowns tried, a round | 1.0 to 1.9 | UFC men, by how the fight ended; in a third of the rounds nobody tried | pmc.ncbi.nlm.nih.gov/articles/PMC6714373 (CC BY-NC-ND: numbers with credit only)
-takedowns landed | in 41% of the rounds at least one | the same | the same
-what kind of takedown, rounds with at least one try | shooting at the legs 47%, lower body 37%, upper body 8% | the same (their words: shots, L.B., U.B.) | the same
-control after a takedown | 100 s winners, 79 s losers (medians, for each takedown) | 8,461 UFC fights, 1997 to 2025 | pmc.ncbi.nlm.nih.gov/articles/PMC13523191
-takedowns that work | 50% winners, 20% losers (medians) | the same | the same
+# FIRST SOURCE for everything below: 6,026 UFC fights of men since 2010, 22,594 rounds of 5 minutes, each man by himself, counted by measure/ufc.py (table: github.com/Yahlawat/UFC_Data_WEBSCRAPING, MIT, from ufcstats.com). middle (half of the rounds between)
+all blows tried, a round | 45 (31 to 61) | with the light ones in the clinch and on the ground; 52% land | measure/ufc.py. A second count, older men: 41 (24.5 to 62), pubmed.ncbi.nlm.nih.gov/30160583
+hard blows tried, a round | 36 (21 to 53) | 44% land; winners 42, losers 36 | measure/ufc.py
+where he aims | head 77%, body 14%, legs 9% of the tries | of these land 35%, 68%, 81% | measure/ufc.py
+from where he hits | distance 86%, clinch 8%, ground 6% of the tries | land 40%, 70%, 69% | measure/ufc.py
+blows on the ground | in 36% of the rounds at least one, 2.5 a round on average | winners 3.8, losers 1.2 | measure/ufc.py
+takedowns tried, a round | 1 (0 to 2), 1.3 on average | in 57% of the rounds at least one; 36% work; winners 1.5, losers 1.2 | measure/ufc.py. Second count: 1.0 to 1.9, pmc.ncbi.nlm.nih.gov/articles/PMC6714373 (CC BY-NC-ND: numbers with credit only)
+one man holds the other down or on the fence | 107 s of a round (27 to 200), both men together | in 89% of the rounds | measure/ufc.py
+his control in a round with a takedown | 76 s for each one (42 to 130) | the same | measure/ufc.py. Second count: 100 s winners, 79 s losers (PMC13523191)
+the one below turns it round (reversal) | in 5% of a man's rounds | the same | measure/ufc.py
+knocked down | in 4% of a man's rounds | the same | measure/ufc.py
+what kind of takedown, rounds with at least one try | shooting at the legs 47%, lower body 37%, upper body 8% | UFC men (their words: shots, L.B., U.B.) | pmc.ncbi.nlm.nih.gov/articles/PMC6714373
+takedowns that work | 50% winners, 20% losers (medians) | 8,461 UFC fights, 1997 to 2025 | pmc.ncbi.nlm.nih.gov/articles/PMC13523191
 holds tried, rounds with at least one | chokes 12%, joint locks 3%; guillotine 6.5%, choke from the back 4.2%, armbar 1.3%, arm triangle 1%, triangle .6% | UFC men | pmc.ncbi.nlm.nih.gov/articles/PMC6714373
 passing to a better position, a round | in 30% of the rounds at least once | the same | the same
-time standing against time on the ground | 2:28 against 50 s a round | 74 fights of professional WOMEN; the men's paper (pubmed 26670995) gives 2:07 to 2:37 standing and calm, its ground times were not in the abstract | pmc.ncbi.nlm.nih.gov/articles/PMC7879976
 from standing to unconscious in a choke | 9 s | 81 real MMA chokes | science.md
 # WHAT WE HAVE for the ground, and no recording has more: GrappleMap (public domain, drawn after teachers): positions tagged full guard 52, half guard 55, side control 46, back 28, turtle 30, mount 15, and the ways between them (stand up 26, butterfly sweep 26, knee slice 29, ...). Drawn, not recorded: say so.
 # THE MAP, worked out 26 December (python measure/ground.py FOLDER): 601 positions, 1,246 of 1,485 ways found again. Six places on the ground: guard, half guard, side control, mount, back, turtle. Most drawn: standing to guard 32, to side control 24, to half guard 13; guard to standing 18; guard and half guard to side control 17 each; turtle to back 11; side control to turtle 10; guard to mount 9.
 # How often teachers draw a way is NOT how often it happens in a fight; the counts above are for that. Not done yet: who is on top at the end of a way, and the ring knowing any of it.
-# MISSING, no source yet: how he stands (no paper gives an MMA stance), how often he gets up and how, how often he changes the front foot, what makes him choose to wrestle or box.
+# HOW ONE POSITION LEADS TO THE NEXT, really counted: measure/grapplers.py, 169 matches of no-gi jiu-jitsu, 3,277 actions of two years (Halverson and others 2026, arxiv.org/abs/2610.31787; their file names 2021 and 2022, their text 2019). After a guard pass he passes on 28%, goes for the back 19%, tries a hold 16%; with the back taken he finishes 35% and tries again 28%; after a sweep the other one pulls guard 37%. Of all marked tries work: pass 28%, sweep 24%, back 20%, hold 13%. Jiu-jitsu without blows: a first shape, not MMA.
+# WHICH TECHNIQUES lead where, with teachers named: github.com/Zari-g/simroll, MIT, 20 positions and 65 ways, each with its source (GrappleMap, Gracie University). Good to check our own map against; its chances are not counted.
+# HOW TO TEACH ONE BRAIN SEVERAL STYLES IT CHANGES BETWEEN: Rho and others 2026 (arxiv.org/abs/2609.40137, boxing robots among the tests): a slow part picks one of a few styles and holds it for a while (10 steps), a fast part fights in it; both learn by fighting their own older selves. Keeps from hiding in one style by paying a little for using them all (entropy). Our master hid in one style: this is the cure to try.
+# LOOKED AT AND NOT USED: ViCoS jiu-jitsu positions, 120,000 pictures (CC BY-NC-SA: not for something that may be sold); Itbanque/bjj (no licence); MMA-82 (small gestures, not fighting); JesterLabs rounds (no licence, the same numbers); ufcstats.com itself (refuses programs); msuiche/bjj-simulator (no licence; 19 positions, 160 techniques, playable: bjj.msuiche.com, good to look at); thefightalgorithm.pages.dev (sells betting tips; says 27% of blows on the ground land, the table says 69%); SLMP two hours of fighting recorded (not out yet). SOMEBODY HAS IT: play by play of 487 UFC fights, who does what after what (company Fightgeek, named in a student's project on rpubs, 1288698; not public); Holmes, McHale, Zychaluk 2022, chances to change position in MMA (thesis, livrepository.liverpool.ac.uk/id/eprint/3166169; allowed by the owner on 26 December, but their server cuts the connection: a person could open it). yezooz/pro-grappling-results, CC BY 4.0: how 4,675 grappling matches ended, for jiu-jitsu's "thinks".
+# MISSING, no source yet: how he stands (no paper gives an MMA stance), how often he gets up and how (only from the control times), how often he changes the front foot, what makes him choose to wrestle or box.

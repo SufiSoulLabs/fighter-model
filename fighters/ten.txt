@@ -42,7 +42,7 @@ freestyle wrestling | thinks | partly | what scores, one report. Points are not 
 brazilian jiu-jitsu | stands | yes | drawn by a grappler | 
 brazilian jiu-jitsu | moves | partly | 422 observations of women, by phase: on the feet about 10 s, guard about 85 s, side control 45 s, mount 35 s, attacking 35 s (PMC9969123, medians by weight, rounded by us). Not used by the ring yet | going from one hold to the next: the ring knows no positions
 brazilian jiu-jitsu | defends | no | about 3 defences a bout counted (the same) | what they are; nothing to watch
-brazilian jiu-jitsu | thinks | partly | one count, of what finished | a count of tries
+brazilian jiu-jitsu | thinks | partly | one count, of what finished. A second for no-gi, men and women, 1998 to 2026: of 785 holds with a name 170 were a choke from the back, 133 an armbar, 213 a leg lock (huggingface.co/datasets/yezooz/pro-grappling-results, CC BY 4.0). 3,277 actions of 169 no-gi matches: measure/grapplers.py. Not used by the ring yet | a count of tries
 sumo | stands | yes | drawn from film of one professional at the end of a pushing exercise (Shibayama 1982) | the crouch before the charge, and a bout instead of an exercise
 sumo | moves | no | one 1 s pushing walk on film: feet slide, elbows stay tight, he rises slowly (Shibayama 1982); not in the ring. 440 bouts of university wrestlers in the normal ring last 8.6 s (Saito 2012) | the charge measured on grown men
 sumo | defends | no | nothing | the same
