@@ -5,3 +5,10 @@
 judo | 1.725 | 79.0 | .75 | 0 | judo | 46 black belts, men, 19.7 years (Kubota and others, Budogaku Kenkyu 46-2, 2014, jstage.jst.go.jp/article/budo/46/2/46_99)
 taekwondo | 1.74 | 65.0 | .5 | 0 | taekwondo, olympic taekwondo | 18 male competitors, 20.7 years (Kinoshita and Fujii, Biomechanisms 23, 2016, jstage.jst.go.jp/article/biomechanisms/23/0/23_151)
 sumo | 1.802 | 125.4 | .75 | .21 | sumo | the 14 better ones of 26 university wrestlers, weighed under water: 90.6 kg without fat, 26.9% fat; arms and legs measured with ultrasound (Saito, Kuwamori and Kondo, Budogaku Kenkyu 35-1, 2002, jstage.jst.go.jp/article/budo1968/35/1/35_25)
+boxing | 1.72 | 65.9 | .75 | 0 | boxing | 34 professional boxers, men, 24.2 years, all weight classes, 50 to 94 kg (pmc.ncbi.nlm.nih.gov/articles/PMC13797714, 2026)
+kickboxing | 1.771 | 79.1 | .75 | 0 | kickboxing | elite kickboxers at international K1 competitions, 23.9 years, table 1 (pmc.ncbi.nlm.nih.gov/articles/PMC8322614, 2021)
+muaythai | 1.771 | 74.7 | .75 | 0 | muay thai | 13 men who fight Muay Thai, 26.5 years, 11.5% fat, weighed before they made weight (pmc.ncbi.nlm.nih.gov/articles/PMC7602705, 2020)
+kyokushin | 1.8 | 81.9 | .6 | 0 | kyokushin | 28 men of Kyokushin, 6th kyu to 3rd dan, 27.6 years (pmc.ncbi.nlm.nih.gov/articles/PMC12941440, 2026)
+freestyle | 1.754 | 71.1 | .85 | 0 | freestyle wrestling | 16 male freestyle wrestlers, 20.2 years, 11.2% fat, before they lost weight for a competition (pmc.ncbi.nlm.nih.gov/articles/PMC11518747, 2024)
+bjj | 1.785 | 74.8 | .6 | 0 | brazilian jiu-jitsu | 10 men, purple to black belt, 24.7 years (pmc.ncbi.nlm.nih.gov/articles/PMC8589206, 2021)
+pointkarate | 1.813 | 77.6 | .5 | 0 | point karate | 19 elite kumite competitors, 21 years (pmc.ncbi.nlm.nih.gov/articles/PMC3588641, 2011). Not Shotokan: the study does not say which school they come from, so Shotokan has no build yet
