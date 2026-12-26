@@ -5,10 +5,15 @@ kyokushin | cross straight hook upper rise lash chop hammer ridge spear elbow gr
 boxing | kicks knees elbows grabs lash chop hammer ridge spear push | "prohibited from kicking, head-butting, or hitting with any part of the arm other than the knuckles of a closed fist", "holding, tripping, pushing" | en.wikipedia.org/wiki/Boxing
 greco-roman wrestling | hands elbows knees kicks tackle reap trip leglock | striking the opponent is penalised; "forbids holds below the waist" and the use of the legs | en.wikipedia.org/wiki/Greco-Roman_wrestling
 freestyle wrestling | hands elbows knees kicks | "striking the opponent" is penalised | en.wikipedia.org/wiki/Freestyle_wrestling
-taekwondo | cross straight hook upper rise lash chop hammer ridge spear low grabs | World Taekwondo and Olympic rules: "punches to the head are not allowed", "a kick below the waist" is not permitted. ITF rules allow the hand to the head: the style itf taekwondo | en.wikipedia.org/wiki/Taekwondo
-olympic taekwondo | cross straight hook upper rise lash chop hammer ridge spear low grabs | the same | en.wikipedia.org/wiki/Taekwondo
+taekwondo | cross straight hook upper rise lash chop hammer ridge spear low sweep grabs | World Taekwondo and Olympic rules: "punches to the head are not allowed", "a kick below the waist" is not permitted. ITF rules allow the hand to the head: the style itf taekwondo | en.wikipedia.org/wiki/Taekwondo
+olympic taekwondo | cross straight hook upper rise lash chop hammer ridge spear low sweep grabs | the same | en.wikipedia.org/wiki/Taekwondo
 kickboxing | elbows grabs | K-1 rules, the ones the counts come from: "elbow strikes are forbidden", "throws and headbutts are not allowed", very little or no clinch | en.wikipedia.org/wiki/Kickboxing
 american kickboxing | elbows knees low grabs | "punches and kicks, striking above the waist. Elbows and knees are forbidden. Clinch fighting and grappling are forbidden" | en.wikipedia.org/wiki/American_kickboxing
 judo | hands elbows knees kicks leglock | strikes "are illegal in judo competition or free practice"; ankle locks prohibited | en.wikipedia.org/wiki/Judo
 savate | knees grabs | "kicking exclusively with one's feet"; "disallowing head butting, eye gouging, grappling" | en.wikipedia.org/wiki/Savate
 sumo | cross straight hook upper rise body kicks knees choke guillotine triangle | "strangulation ... kicking, poking eyes, punching" are illegal | en.wikipedia.org/wiki/Sumo
+dutch kickboxing | elbows grabs | "the prohibition of elbow strikes and the limited knees strikes (only to the body)"; clinch as in kickboxing | en.wikipedia.org/wiki/Kickboxing
+sanda | elbows choke guillotine triangle armbar armlock leglock | "elbow strikes, chokes, and joint locks, are not allowed during tournaments" | en.wikipedia.org/wiki/Sanda_(sport)
+sambo | hands elbows knees kicks choke guillotine triangle | "various types of leg locks while not allowing chokeholds"; striking belongs to combat sambo only | en.wikipedia.org/wiki/Sambo_(martial_art)
+ssireum | hands elbows knees kicks | "Physical hits such as slaps and blows are not permitted" | en.wikipedia.org/wiki/Ssireum
+brazilian jiu-jitsu | hands elbows knees kicks lift | "matches do not allow striking"; "prohibiting techniques such as slams" | en.wikipedia.org/wiki/Point_fighting ; en.wikipedia.org/wiki/Brazilian_jiu-jitsu

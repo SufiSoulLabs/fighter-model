@@ -2,7 +2,7 @@
 # style | what | number, or from-to | whose fights | source
 #   what: blows = blows a minute for one fighter, defends = blocks and evasions a minute, hand = % of blows that are punches, lands = % of blows that land, takedowns = tries a minute
 #         top = the blows used most, when nobody says how often (single moves; + between the first and the second)
-#         low, middle, high, front, knee, spin = % of the kicks and knees; straight, hook, upper = % of the punches
+#         low (at the leg), middle (ribs and belly), high, front, knee, spin, sweep = % of the kicks and knees; straight, hook, upper = % of the punches
 boxing | blows | 20-21 | 79 bouts, elite amateur men | Davis 2015 pubmed.ncbi.nlm.nih.gov/24912199, 2018 pubmed.ncbi.nlm.nih.gov/30480653
 boxing | defends | 2.5-3.6 | the same | the same
 boxing | lands | 23-33 | elite amateur, losers and winners | pubmed.ncbi.nlm.nih.gov/29287064
@@ -15,6 +15,7 @@ kickboxing | upper | 4.5 | the same | Gencoglu 2026
 kickboxing | low | 68 | the same | Gencoglu 2026
 kickboxing | middle | 10 | the same | Gencoglu 2026
 kickboxing | high | 3 | the same | Gencoglu 2026
+kickboxing | sweep | .5 | the same: the six kinds counted already make 100, so hardly any | Gencoglu 2026
 kickboxing | front | 10 | the same | Gencoglu 2026
 kickboxing | knee | 9 | the same | Gencoglu 2026
 kickboxing | spin | 1 | the same | Gencoglu 2026

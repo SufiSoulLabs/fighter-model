@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Count a fight</title>
+<meta name="claude:search" content="Watch a karate final and tap a button for every punch, kick, knee and block one fighter makes. A warm-up with a shadow fighter shows how sharp your eye is. Afterwards: how often he struck, with what, and when he waited. Fight tally, tap counter, sports notation, match analysis.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#2b0f22;--plum:#421630;--paper:#ffd08a;--ink:#21091c;--text:#ffe9cd;--soft:#e0b3a0;--red:#c8203f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:var(--night);color:var(--text);font:400 16px/1.5 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:auto;padding:20px max(16px,4vw) 64px}h1,h2{font:400 clamp(32px,6vw,44px)/1.05 "Yuji Boku",Georgia,serif;margin:0 0 8px;text-wrap:balance}h2{font-size:clamp(26px,5vw,34px)}p{margin:0 0 16px;max-width:62ch;color:var(--soft)}
+button,.link{font:500 16px/1.2 "Zen Kaku Gothic New",system-ui,sans-serif;color:var(--text);background:var(--plum);border:0;border-radius:6px;min-height:44px;padding:12px 18px;cursor:pointer;text-decoration:none;display:inline-block;touch-action:manipulation}button:hover,.link:hover{background:#5a1f41}button[aria-selected=true],button[aria-pressed=true]{background:var(--paper);color:var(--ink)}button.go{background:var(--red);color:#fff}button.go:hover{background:#dd2b4c}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}nav{margin:16px 0 28px}nav button{flex:1 1 90px;padding:12px 8px}
+canvas#stage{display:block;width:100%;height:clamp(220px,36vh,340px);border-radius:8px 8px 0 0}
+#pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;user-select:none;-webkit-user-select:none}#pad button{padding:6px 4px 10px;background:var(--paper);color:var(--ink);font-weight:700;display:grid;justify-items:center;align-content:end;gap:2px;min-height:104px;transition:background .3s}#pad button.hit{background:#fff6e0;transition:none}#pad svg{height:66px;width:100%;max-width:110px}#pad small{font-weight:400;font-size:13px;line-height:1.2}
+#clock{font:400 56px/1 "Yuji Boku",Georgia,serif;font-variant-numeric:tabular-nums}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}#last{min-height:1.5em;color:var(--text);margin:10px 0}
+label{display:grid;gap:4px;font-weight:500;margin:0 0 16px}select,input{font:inherit;font-size:16px;color:var(--text);background:var(--plum);border:1px solid #7a3557;border-radius:6px;min-height:44px;padding:8px 12px;width:100%}label span{font-weight:400;color:var(--soft)}fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:500;padding:0;margin-bottom:6px}
+.strip{position:relative;height:40px;background:var(--plum);border-radius:4px;margin:8px 0 4px;overflow:hidden}.strip i{position:absolute;top:6px;bottom:6px;width:3px;margin-left:-1px;background:var(--paper)}.strip i.def{background:#e2748a;top:20px}.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:20px}
+.bar{display:grid;grid-template-columns:112px minmax(0,1fr) 76px;gap:10px;align-items:center;margin:8px 0}.bar div{height:12px;background:var(--plum);border-radius:2px}.bar b{display:block;height:100%;background:var(--paper);border-radius:2px}.bar em{display:block;height:4px;margin-top:-4px;background:var(--red);font-style:normal}.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}.figs b{display:block;font:400 clamp(28px,7.6vw,52px)/1 "Yuji Boku",Georgia,serif;color:var(--paper);white-space:nowrap}.figs span{font-size:14px;color:var(--soft)}
+#list button{display:block;width:100%;text-align:start;margin:0 0 6px}#list small{display:block;font-size:14px;color:var(--soft)}#saved{font-size:14px;color:var(--soft);min-height:1.5em}
+.key{font-size:14px}.key i{display:inline-block;width:12px;height:12px;margin:0 6px -1px 0;background:var(--paper)}.key i+i,.key .r{background:var(--red);height:4px;margin-bottom:3px}
+.busy h1,.busy h1+p,.busy #warm p{display:none}.busy nav{margin:0 0 10px}.busy main{padding-top:10px}.busy #warm .top{margin:8px 0!important;justify-content:flex-end}.busy #w-go{padding:8px 14px}
+@media(max-width:640px){.busy canvas#stage{height:clamp(170px,30vh,260px)}#pad button{min-height:88px;padding:4px 2px 7px}#pad svg{height:46px}}
+</style></head><body><main>
+<h1>Count a fight</h1><p>Follow one fighter. Tap a button each time they strike or block. That teaches our Kyokushin fighter how a real one fights.</p>
+<nav class="row" role="tablist" aria-label="Steps"><button role="tab" id="t-warm" data-v="warm">Warm-up</button><button role="tab" id="t-real" data-v="real">Real final</button><button role="tab" id="t-done" data-v="done">My counts</button></nav>
+
+<section id="warm"><canvas id="stage" role="img" aria-label="Two shadow fighters. Follow the one with the red sash"></canvas>
+<div class="top" style="margin-top:12px"><p style="margin:0;flex:1 1 220px">Follow the one with the <b>red sash</b>. The fight runs at half speed.</p><button class="go" id="w-go">Start the warm-up</button></div></section>
+
+<section id="real"><form id="setup"><h2>Pick a final</h2><p>Play the video on one screen and tap here on another, or put the two windows side by side. One minute of fighting is already useful.</p>
+<label for="video">Video<select id="video"></select></label><label for="other" id="other-l" hidden>Which fight is it?<input id="other" maxlength="200" autocomplete="off" placeholder="Names and year, or the link"></label>
+<p><a class="link" id="open" target="_blank" rel="noopener">Open the video</a></p>
+<label for="follow">Who will you follow?<input id="follow" maxlength="80" list="names" autocomplete="off"><datalist id="names"></datalist></label>
+<fieldset><legend>Video speed</legend><div class="row" id="speed"><button type="button" data-s="1">Normal</button><button type="button" data-s="0.5">Half</button><button type="button" data-s="0.25">Quarter</button></div></fieldset>
+<p>Set the same speed in the video. In YouTube it is under the gear.</p>
+<label for="from">Where does the fight begin in the video? <input id="from" inputmode="text" value="0:00" maxlength="7" autocomplete="off"><span>Minutes and seconds, such as 1:25</span></label>
+<button class="go">I'm ready</button><p id="oops" role="alert" style="margin-top:12px;color:#ffb3a6"></p></form>
+<div id="run" hidden><div class="top"><div><div id="clock" aria-live="off">0:00</div><span id="who" style="color:var(--soft)"></span></div><div class="row"><button class="go" id="play">Start with the video</button><button id="finish">Finish</button></div></div>
+<label for="fix" id="fix-l" hidden>If the video shows another time, put it here<input id="fix" maxlength="7" autocomplete="off"></label></div></section>
+
+<div id="tap" hidden><div id="pad"></div><div class="row" style="justify-content:space-between"><p id="last" role="status"></p><button id="undo">Undo</button></div><p id="saved"></p></div>
+<section id="result" hidden></section>
+<section id="done"><h2>My counts</h2><div id="list"></div></section>
+</main>
+<script type="module">
+import { load } from './fighter.js'; import { theatre } from './shadow.js'
+const $ = i => document.getElementById(i), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e }, get = async u => (await fetch(u)).json(), clock = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') }, secs = t => { const m = /^\s*(?:(\d{1,3}):)?(\d{1,4})\s*$/.exec(t); return m ? (+m[1] || 0) * 60 + +m[2] : null }
+// What can be tapped. moves: which of our fighter's moves belong to it; clip: the recording the picture is taken from
+const KINDS = [
+  { k: 'punch', name: 'Punch', hint: 'any hand', clip: 'body', f: 3, moves: ['straight', 'cross', 'body', 'hook', 'upper', 'rise', 'lash', 'chop', 'hammer', 'ridge', 'spear', 'push', 'elbow'] },
+  { k: 'low', name: 'Low kick', hint: 'at the leg', clip: 'legkick', f: 3, moves: ['legkick', 'sweep'] },
+  { k: 'middle', name: 'Middle kick', hint: 'ribs, belly', clip: 'low', f: 3, moves: ['low', 'side'] },
+  { k: 'high', name: 'High kick', hint: 'at the head', clip: 'round', f: 3, moves: ['round', 'high', 'arc', 'crescent', 'axe'] },
+  { k: 'front', name: 'Straight kick', hint: 'foot forward', clip: 'boot', f: 3, moves: ['boot', 'kick'] },
+  { k: 'spin', name: 'Spinning kick', hint: 'turns the back', clip: 'spun', f: 3, moves: ['spun', 'wheel', 'whirl', 'heel', 'scythe'] },
+  { k: 'knee', name: 'Knee', hint: '', clip: 'knee', f: 3, moves: ['knee'] },
+  { k: 'block', name: 'Block', hint: 'or dodge', clip: 'block', f: 6, def: true, moves: [] },
+  { k: 'other', name: 'Not sure', hint: 'something else', moves: [] }]
+const kind = k => KINDS.find(x => x.k === k) ?? KINDS[8], kindOf = m => KINDS.find(x => x.moves.includes(m))?.k ?? 'other'
+const FINALS = [['2019, 12th World Open: Mikio Ueda and Aleksandr Eremenko', 'https://www.youtube.com/watch?v=q8TnNXEDdeA', ['Mikio Ueda', 'Aleksandr Eremenko']], ['2003, 8th World Open: Hitoshi Kiyama and Sergey Plekhanov', 'https://www.youtube.com/watch?v=sfEdmDvcnqM', ['Hitoshi Kiyama', 'Sergey Plekhanov']], ['1999, 7th World Open: Francisco Filho and Hajime Kazumi', 'https://www.youtube.com/watch?v=VmpC6Y1KR4E', ['Francisco Filho', 'Hajime Kazumi']]]
+// Our own fighter in 200 bouts against another like him, shares of all his blows (fighters/fights.mjs, 26 December)
+const OURS = { punch: 40, low: 13, middle: 0, high: 34, front: 11, spin: 3, knee: 0, other: 0 }
+const [S, book, raw] = await Promise.all([load('./model.json'), get('./poses.json'), get('./model.json')]), T = theatre($('stage'), Object.assign(book, { stances: S.stances }))
+
+// Pictures on the buttons: one moment of each recording
+const shadow = d => { const own = book.own.kumite, m = own[d.clip] ?? book.moves[d.clip], q = m[Math.min(d.f, m.length - 1)], I = Object.fromEntries(book.bones.map((b, i) => [b, i])), P = b => [q[I[b] * 3], -q[I[b] * 3 + 1]], L = (a, b, w) => { const [x, y] = P(a), [u, v] = P(b); return `<path d="M${x} ${y}L${u} ${v}" stroke-width="${w}"/>` }, xs = book.bones.map(b => P(b)[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2, h = P('Head'), n = P('neck_01')
+  return `<svg viewBox="${mid - 100} -205 200 210" aria-hidden="true"><g stroke="#21091c" stroke-linecap="round" fill="none">${['_l', '_r'].map(s => L('upperarm' + s, 'lowerarm' + s, 10) + L('lowerarm' + s, 'hand' + s, 9) + L('thigh' + s, 'calf' + s, 15) + L('calf' + s, 'foot' + s, 11) + L('foot' + s, 'ball' + s, 8)).join('')}${L('pelvis', 'spine_03', 27)}${L('spine_03', 'neck_01', 18)}${L('upperarm_l', 'upperarm_r', 14)}${L('neck_01', 'Head', 10)}</g><circle cx="${h[0] + (h[0] - n[0]) * .5}" cy="${h[1] + (h[1] - n[1]) * .5 - 2}" r="11" fill="#21091c"/></svg>` }
+KINDS.forEach((d, i) => { const b = el('button', { type: 'button' }); b.dataset.k = d.k; if (d.clip) b.innerHTML = shadow(d); b.append(el('span', { textContent: d.name })); if (d.hint) b.append(el('small', { textContent: d.hint })); b.setAttribute('aria-keyshortcuts', i + 1); $('pad').append(b) })
+
+// Keeping it: on this device at once, and in the page's store where Claude reads it
+let db = null, dirty = null, busy = false, kept = [], bout = null, view = 'warm'
+const draft = () => { try { localStorage.setItem('count-draft', JSON.stringify(bout?.kind === 'final' ? { ...bout, t0: undefined, on: false } : null)) } catch {} }
+const pack = b => ({ kind: b.kind, video: b.video, link: b.link, follow: b.follow, speed: b.speed, from: b.from, to: Math.round(b.at * 100) / 100, events: b.events.map(e => ({ t: Math.round(e.t * 100) / 100, k: e.k })), fixes: b.fixes ?? [], done: !!b.done, made: b.made, ...(b.score ? { score: b.score } : {}) })
+async function flush() { if (busy || !dirty) return; if (!db) { $('saved').textContent = 'Kept on this device only for now.'; return } busy = true; const b = dirty; dirty = null; try { await db.doc('counts/' + b.id).set(pack(b)); $('saved').textContent = 'Saved.' } catch { dirty ??= b; $('saved').textContent = 'Not saved yet. Trying again.'; setTimeout(flush, 8000) } busy = false; if (dirty && dirty !== b) flush() }
+const save = b => { dirty = b; draft(); flush() }
+;(async () => { db = await window.claude?.use?.('db') ?? null; if (db) { db.collection('counts').onSnapshot(s => { kept = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.made).localeCompare(String(a.made))); list() }, () => {}); flush() } else list() })()
+
+// One count, a warm-up or a final
+const now = () => bout.on ? bout.at + (performance.now() - bout.t0) / 1000 * bout.speed : bout.at
+function tap(k) { if (!bout?.on) { $('last').textContent = bout?.kind === 'final' ? 'Press start first.' : ''; return } bout.events.push({ t: now(), k }); const b = $('pad').querySelector(`[data-k="${k}"]`); b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 90); told(); if (bout.kind === 'final') draft() }
+const told = () => { const e = bout.events.at(-1); $('last').textContent = e ? `${bout.events.length} counted. Last: ${kind(e.k).name.toLowerCase()} at ${clock(e.t)}` : 'Nothing counted yet.' }
+$('pad').onpointerdown = e => { const b = e.target.closest('button'); if (b) tap(b.dataset.k) }; $('pad').onclick = e => { if (e.detail === 0) { const b = e.target.closest('button'); if (b) tap(b.dataset.k) } }
+$('undo').onclick = () => { if (bout?.events.length) { bout.events.pop(); told(); draft() } }
+addEventListener('keydown', e => { if (!bout || $('tap').hidden || /INPUT|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey) return; const n = +e.key; if (n >= 1 && n <= 9) { if (!e.repeat) tap(KINDS[n - 1].k) } else if (e.key === 'Backspace') { e.preventDefault(); $('undo').click() } else if (e.key === ' ' && bout.kind === 'final' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('play').click() } })
+setInterval(() => { if (bout?.kind === 'final') { $('clock').textContent = clock(now()) } }, 200); setInterval(() => { if (bout?.kind === 'final' && bout.on) { bout.at = now(); bout.t0 = performance.now(); save(bout) } }, 6000)
+
+// Warm-up: our fighter, whose blows we know
+const PACE = .5; let seed = 0
+$('w-go').onclick = () => { const run = bout = { id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: 'warmup', video: 'our own fighter', link: '', follow: 'red sash', speed: PACE, from: 0, at: 0, on: true, t0: performance.now(), events: [], made: new Date().toISOString() }, truth = []; $('result').hidden = true; $('tap').hidden = false; document.body.classList.add('busy'); $('w-go').textContent = 'Start again'; $('saved').textContent = ''; told()
+  T.play(S.bout(S.style('kyokushin'), S.style('kyokushin'), 'warm' + seed++), raw.moves, { pace: PACE, onTick: (_, ev) => { if (bout !== run) return; for (const e of ev) if (e.who === 0) { if (e.what === 'start') truth.push({ t: now(), k: kindOf(e.move) }); else if (['block', 'duck', 'shin', 'sprawl'].includes(e.what)) truth.push({ t: now(), k: 'block' }) } }, onOver: () => { if (bout !== run) return; run.at = now(); run.on = false; run.done = true; run.score = match(truth, run.events); $('tap').hidden = true; document.body.classList.remove('busy'); save(run); show(run, truth) } }) }
+/** Every blow finds the nearest tap from just before it began to 1.6 s after, the right kind first */
+function match(truth, taps) { const free = new Set(taps), take = (e, same) => { const c = [...free].filter(x => x.t > e.t - .1 && x.t < e.t + 1.6 && (!same || x.k === e.k)).sort((a, b) => a.t - b.t)[0]; if (c) free.delete(c); return c }; let right = 0, seen = 0; const left = truth.filter(e => { if (take(e, true)) { right++; seen++; return false } return true }); for (const e of left) if (take(e, false)) seen++; return { real: truth.length, seen, right, extra: free.size } }
+
+// A real final
+$('video').append(...FINALS.map(([n], i) => el('option', { value: i, textContent: n })), el('option', { value: 'x', textContent: 'Another fight' })); let speed = .5
+const pick = () => { const f = FINALS[$('video').value]; $('other-l').hidden = !!f; $('open').hidden = !f; if (f) $('open').href = f[1]; $('names').replaceChildren(...(f?.[2] ?? []).map(n => el('option', { value: n }))); $('follow').placeholder = f ? f[2].join(' or ') : 'Name, or how you recognise them' }, press = () => { for (const b of $('speed').children) b.setAttribute('aria-pressed', +b.dataset.s === speed) }
+$('video').onchange = pick; $('speed').onclick = e => { const b = e.target.closest('button'); if (b) { speed = +b.dataset.s; press() } }; pick(); press()
+$('setup').onsubmit = e => { e.preventDefault(); const f = FINALS[$('video').value], from = secs($('from').value), why = !f && !$('other').value.trim() ? 'Say which fight it is.' : !$('follow').value.trim() ? 'Say who you will follow.' : from === null ? 'Write the time like 1:25.' : ''; $('oops').textContent = why; if (why) return
+  bout = { id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: 'final', video: f ? f[0] : $('other').value.trim(), link: f ? f[1] : '', follow: $('follow').value.trim(), speed, from, at: from, on: false, events: [], fixes: [], made: new Date().toISOString() }; $('result').hidden = true; tabs(); $('play').focus() }
+$('play').onclick = () => { if (bout.on) { bout.at = now(); bout.on = false; save(bout) } else { bout.t0 = performance.now(); bout.on = true } run() }
+$('fix').onchange = () => { const s = secs($('fix').value); if (s !== null && bout && !bout.on) { bout.fixes.push([Math.round(bout.at * 100) / 100, s]); bout.at = s; save(bout) } $('fix').value = '' }
+$('finish').onclick = () => { if (bout.on) bout.at = now(); bout.on = false; const b = bout; if (b.events.length) { b.done = true; save(b); bout = null; draft(); tabs(); $('setup').hidden = true; show(b) } else { bout = null; draft(); tabs() } }
+function run() { $('play').textContent = bout.on ? 'Pause' : bout.events.length || bout.at > bout.from ? 'Go on' : 'Start with the video'; $('fix-l').hidden = bout.on || bout.at === bout.from; $('who').textContent = `${bout.follow}, ${{ 1: 'normal', .5: 'half', .25: 'quarter' }[bout.speed]} speed`; $('clock').textContent = clock(now()); told() }
+
+// What the count says
+const shares = ev => { const b = ev.filter(e => !kind(e.k).def), n = b.length || 1; return Object.fromEntries(KINDS.filter(d => !d.def).map(d => [d.k, 100 * b.filter(e => e.k === d.k).length / n])) }
+function show(b, truth) { const R = $('result'); R.hidden = false; R.replaceChildren(); const ev = b.events, blows = ev.filter(e => !kind(e.k).def), defs = ev.length - blows.length, len = Math.max(1, (b.to ?? b.at) - b.from)
+  if (b.score) { const s = b.score; R.append(el('h2', { textContent: s.seen >= s.real * .85 && s.right >= s.real * .7 ? 'You have a sharp eye' : s.seen >= s.real * .6 ? 'Good. One more round helps' : 'They are quick. Try again' }), figs([[`${s.seen} of ${s.real}`, 'moves you saw'], [s.right, 'with the right name'], [s.extra, 'taps too many']])); if (truth) R.append(el('p', { textContent: 'What really happened: ' + truth.map(e => kind(e.k).name.toLowerCase()).join(', ') + '.' })); R.append(el('div', { className: 'row' }, act('Another round', () => $('w-go').click()), act('Go to the real final', () => { view = 'real'; tabs() }))) }
+  else { R.append(el('h2', { textContent: 'What you counted' }), el('p', { textContent: `${b.follow}. ${b.video}.` }), figs([[blows.length, 'blows'], [(blows.length / len * 60).toFixed(0), 'blows a minute'], [defs, 'blocks and dodges']]))
+    const st = el('div', { className: 'strip', role: 'img', ariaLabel: 'When they struck and when they blocked' }); for (const e of ev) { const i = el('i', { className: kind(e.k).def ? 'def' : '' }); i.style.left = Math.min(100, Math.max(0, (e.t - b.from) / len * 100)) + '%'; st.append(i) } R.append(st, el('div', { className: 'ends' }, el('span', { textContent: clock(b.from) }), el('span', { textContent: 'tall lines strike, short ones block' }), el('span', { textContent: clock(b.from + len) })))
+    const mine = shares(ev); for (const d of KINDS.filter(d => !d.def)) { const bar = el('div'), w = el('b'), o = el('em'); w.style.width = mine[d.k] + '%'; o.style.width = (OURS?.[d.k] ?? 0) + '%'; bar.append(w, o); R.append(el('div', { className: 'bar' }, el('span', { textContent: d.name }), bar, el('span', { textContent: mine[d.k].toFixed(0) + '%' }))) }
+    R.append(el('p', { className: 'key' }, el('i'), 'the real fighter, of all blows'), el('p', { className: 'key' }, el('i', { className: 'r' }), 'our Kyokushin fighter today'), el('div', { className: 'row' }, act('Count another', () => { $('setup').hidden = false; view = 'real'; tabs() }))) }
+  R.scrollIntoView({ block: 'nearest' }) }
+const figs = l => el('div', { className: 'figs' }, ...l.map(([n, t]) => el('div', {}, el('b', { textContent: n }), el('span', { textContent: t })))), act = (t, f) => { const b = el('button', { type: 'button', textContent: t }); b.onclick = f; return b }
+function list() { const L = $('list'), rows = kept.filter(b => b.id !== bout?.id && Array.isArray(b.events)); L.replaceChildren(...rows.map(b => { const x = act('', () => show(b)); x.append(b.kind === 'warmup' ? 'Warm-up' : String(b.follow), el('small', { textContent: b.kind === 'warmup' ? `saw ${b.score?.seen} of ${b.score?.real}, named ${b.score?.right} right` : `${b.video}. ${b.events.length} counted, ${clock(b.from)} to ${clock(b.to)}${b.done ? '' : ', not finished'}` })); return x })); if (!rows.length) L.append(el('p', { textContent: 'Nothing here yet. Your counts appear as soon as you finish one.' })) }
+function tabs() { const b = bout?.kind === 'final' && view === 'real'; for (const v of ['warm', 'real', 'done']) { $(v).hidden = v !== view; $('t-' + v).setAttribute('aria-selected', v === view) } $('result').hidden = true; $('setup').hidden = b; $('run').hidden = !b; $('tap').hidden = !(b || view === 'warm' && bout?.kind === 'warmup' && bout.on); document.body.classList.toggle('busy', !$('tap').hidden); if (b) run() }
+document.querySelector('nav').onclick = e => { const v = e.target.closest('button')?.dataset.v; if (!v) return; if (bout?.kind === 'warmup' && v !== 'warm') bout = null; if (bout?.kind === 'final' && bout.on) $('play').click(); view = v; tabs(); if (v === 'done') list() }
+const back = d => { let b = d?.bout; if (!b) try { b = JSON.parse(localStorage.getItem('count-draft')) } catch {} if (b?.kind === 'final' && Array.isArray(b.events) && !b.done) { bout = { ...b, on: false }; view = 'real' } else if (d?.view) view = d.view; if (d?.form) for (const i in d.form) if ($(i)) $(i).value = d.form[i]; pick(); tabs(); if (bout) $('last').textContent = 'Your last count is still here. Go on, or finish it.' }
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ view, bout: bout?.kind === 'final' ? { ...bout, at: now(), on: false } : null, form: Object.fromEntries(['video', 'other', 'follow', 'from'].map(i => [i, $(i).value])) })); if (hot?.ready) hot.ready(back); else back(hot?.data)
+window.test = { match, get bout() { return bout } }
+</script></body></html>

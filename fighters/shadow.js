@@ -68,10 +68,10 @@ export function theatre(canvas, book) {
       this.at = J
     }
   }
-  function play(bout, moves, { onTick, onOver } = {}) {
+  function play(bout, moves, { onTick, onOver, pace = 1 } = {}) {
     moves_ = moves
     const bodies = bout.fighters.map((f, i) => new Body(i, f.card, i === 0)), X = bout.fighters.map(f => f.x), Y = [...X]; let clock = 0, hold = 0, last = 0, rest = 1, end = 0, told = false
-    show = { bodies, frame(now) { let dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (hold > 0) { hold -= dt; dt = 0 } 
+    show = { bodies, frame(now) { let dt = Math.min(.05, (now - last) / 1000 || .016) * pace; last = now; if (hold > 0) { hold -= dt; dt = 0 } 
       if (rest > 0) rest -= dt; else if (!bout.over) { clock += dt; while (clock >= .1) { clock -= .1; bout.fighters.forEach((f, i) => { X[i] = f.x }); const ev = bout.step(); bout.fighters.forEach((f, i) => { Y[i] = f.x }); const gap = Y[1] - Y[0]
         for (const e of ev) { const b = bodies[e.who], o = bodies[1 - e.who]; if (e.what === 'start' && book.duo[e.move]) b.grab(e.move, e.lands, gap); else if (e.what === 'throw' || e.what === 'hold') { const held = e.what === 'hold', t = held ? e.lasts : e.down; if (!held || bout.fighters[1 - e.who].hp > 0) { b.both(e.move, 0, t, held); o.both(e.move, 1, t, held); hold = still ? 0 : .04 } } else if (e.what === 'tap') { for (const q of bodies) if (q.duo) { q.duo.lasts = 1e9; q.duo.gave = true } } else if (e.what === 'release') { if (!ev.some(x => x.what === 'tap')) for (const q of bodies) if (q.duo) { q.play('guard'); q.slow = .25 } } else if (e.what === 'start') { const n = Math.ceil(e.lands / .1 - 1e-3), far = moves[e.move].reach; b.play(e.move, Math.max(.1, (n - 1) * .1), .62, clamp(gap - .16 - far * b.tall, -.45, .28)) } else if (e.what === 'feint') b.play('guard'); else if (e.what === 'block') b.play(b.own['block-' + o.clip] ? 'block-' + o.clip : 'block', .07, .3); else if (e.what === 'duck') b.play('duck', .09, .3); else if (e.what === 'shin') b.play('shin', .1, .25); else if (e.what === 'sprawl') b.play('sprawl', .12, .4)
           else if (e.what === 'hit' || e.what === 'blocked') { const hard = e.what === 'hit' ? e.damage : 2.5; o.leanV -= hard * .75; if (e.what === 'hit') { if (e.down) { o.play('felled'); o.down = e.down } else if (o.clip !== 'guard') o.play('guard'); hold = still ? 0 : .035 + hard * .004 } const l = moves[e.move].limb, p = b.at?.(b.own[e.move] ? l.slice(0, -1) + 'l' : l); if (p) glow = { x: p[0], y: p[1], k: Math.min(1, hard / 12) } }
@@ -82,5 +82,5 @@ export function theatre(canvas, book) {
   }
   function draw(dt) { g.drawImage(paper, 0, 0, W, H); if (glow.k > .02 && !still) { const q = g.createRadialGradient(glow.x, glow.y, 0, glow.x, glow.y, u * .75); q.addColorStop(0, `rgba(255,250,225,${.85 * glow.k})`); q.addColorStop(1, 'rgba(255,240,200,0)'); g.fillStyle = q; g.fillRect(0, 0, W, ground); glow.k *= Math.exp(-dt * 9) }
     for (const b of show.bodies) { g.fillStyle = 'rgba(20,5,18,.5)'; g.beginPath(); g.ellipse(W / 2 + (b.x - cam) * u, ground + 5, .42 * u, .05 * u, 0, 0, 7); g.fill() } for (const b of [...show.bodies].reverse()) { if (b.duo && b.i === 0) b.draw(0, 3); b.draw(dt || .001) } }
-  const loop = now => { raf = requestAnimationFrame(loop); if (now && show) show.frame(now) }; const size = new ResizeObserver(paint); size.observe(canvas); paint(); return { play }
+  const loop = now => { raf = requestAnimationFrame(loop); if (now && show && W && H) show.frame(now) }; const size = new ResizeObserver(paint); size.observe(canvas); paint(); return { play }
 }

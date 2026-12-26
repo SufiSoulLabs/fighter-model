@@ -2,7 +2,7 @@
 import { readFileSync } from 'fs'; import { open } from './fighter.js'; import { pathToFileURL } from 'url'
 const at = f => readFileSync(new URL(f, import.meta.url), 'utf8')
 export const PACE = 1.5     // a bout for a game is quicker than a real one: every style's real tempo times this, so that the quick styles stay quicker than the slow ones
-export const KIND = { straight: 'straight', cross: 'straight', body: 'straight', hook: 'hook', upper: 'upper', rise: 'upper', legkick: 'low', low: 'low', sweep: 'low', round: 'high', high: 'high', arc: 'high', crescent: 'high', axe: 'high', kick: 'front', boot: 'front', side: 'middle', spun: 'spin', wheel: 'spin', whirl: 'spin', heel: 'spin', scythe: 'spin', knee: 'knee' }
+export const KIND = { straight: 'straight', cross: 'straight', body: 'straight', hook: 'hook', upper: 'upper', rise: 'upper', legkick: 'low', low: 'middle', sweep: 'sweep', round: 'high', high: 'high', arc: 'high', crescent: 'high', axe: 'high', kick: 'front', boot: 'front', side: 'middle', spun: 'spin', wheel: 'spin', whirl: 'spin', heel: 'spin', scythe: 'spin', knee: 'knee' }
 export const limbs = m => Object.fromEntries(Object.entries(m.moves).map(([k, v]) => [k, v.limb])), kindOf = m => KIND[m], table = f => at(f).split('\n').filter(l => l && l[0] !== '#').map(l => l.split('|').map(x => x.trim()))
 /** Counts one style against its own kind; gives back a question: count(...)('blows') */
 export function count(S, limb, card, bouts, tag) { const n = { t: 0, all: 0, hand: 0, foot: 0, grab: 0, land: 0, def: 0, len: 0 }, k = {}, moves = {}
