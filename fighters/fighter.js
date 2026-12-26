@@ -6,7 +6,7 @@
 // The rules are those of ring.py. check.mjs proves it.
 const DT = .1, WALL = 3, FREE = 0, WIND = 1, REST = 2, STUN = 3, GUARD = 4, UNDER = 5, RAISED = 6, BACK = 7, DOWN = 8, HOLD = 9, HELD = 10, HITS = 8, TAP = 18
 export const PHASES = ['free', 'windup', 'recover', 'hurt', 'block', 'duck', 'shin', 'sprawl', 'down', 'holding', 'held'], BASIC = ['wait', 'in', 'out', 'block', 'duck', 'pull', 'shin', 'sprawl']
-const NEAR = .25, FAR = 4, TIRED = .14, MISS = .25, CALM = 4, INSIDE = 5, UP = .4, TURN = 1, EXTRA = ['away', 'counter', 'close', 'reach']
+const NEAR = .25, FAR = 4, TIRED = .14, MISS = .25, CALM = 6, REACHES = .35, INSIDE = 5, UP = .4, TURN = 1, EXTRA = ['away', 'counter', 'close', 'reach']
 export const TRAITS = ['aggression', 'distance', 'combos', 'counter', 'guard', 'trick', 'temper', 'weight', 'size']
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 export function random(seed) { let a = 2166136261; for (const c of String(seed)) a = Math.imul(a ^ c.charCodeAt(0), 16777619); return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
@@ -14,6 +14,8 @@ export async function load(url) { const r = await fetch(url); if (!r.ok) throw n
 export function open(model) {
   const names = Object.keys(model.moves), moves = names.map(n => { const m = model.moves[n], leg = m.limb.startsWith('foot'); return { ...m, name: n, tell: .12 + m.windup, grab: m.limb === 'grab', dmg: m.dmg ?? 2 + .7 * m.speed * (leg ? 1 : .8), cost: m.cost ?? 5 + 1.5 * m.speed, down: m.down ?? 0, hold: m.hold ?? 0, leg, floor: !!m.floor, lock: !!m.lock, hips: !!m.hips, shoves: n === 'boot' || n === 'push', low: m.height < 1, high: m.height >= 1.45 } })
   const kinds = moves.map(m => [m.reach, m.height / 1.8, m.speed / 10, m.tell * 2, +m.low, +m.high, +m.grab, +m.floor, +m.lock, +m.hips]), none = kinds[0].map(() => 0), ACTS = [...BASIC, ...names], NONE = [...ACTS, ...EXTRA].map(() => 0)
+  // what each defence can stop: of the moves there are, and of what he sees coming (kinds: low 4, high 5, grab 6, hips 9)
+  const STOPS = { 3: m => !m.low && !m.grab, 4: m => m.high, 6: m => m.low && m.leg, 7: m => m.hips }, SEES = { 3: k => !k[4] && !k[6], 4: k => k[5], 6: k => k[4] && !k[6], 7: k => k[9] }
   const net = model.layers.map(l => { const bin = Uint8Array.from(atob(l.data), c => c.charCodeAt(0)), q = new Int16Array(bin.buffer); return { a: l.in, b: l.out, w: Float32Array.from(q, v => v * l.scale), bias: l.bias } })
   function think(x) { const first = x; net.forEach((l, k) => { const y = Float64Array.from(l.bias); for (let i = 0; i < l.a; i++) { const v = x[i]; if (v) for (let j = 0, o = i * l.b; j < l.b; j++) y[j] += v * l.w[o + j] } if (k < net.length - 1) for (let j = 0; j < l.b; j++) y[j] = Math.tanh(y[j]); x = y }); if (model.own) for (let j = 0, o = net[0].a - 1 - names.length; j < names.length; j++) x[HITS + j] += model.own[j] * first[o + j]; return x }
   function card(from = {}) {
@@ -49,9 +51,9 @@ export function open(model) {
       // What the habits add, right now. More often, but only where it makes sense: a favourite blow where it can reach, a block when he sees a blow coming.
       // away: a step back when he sees one coming. counter: a grab when he sees the other one's try has failed. close: in to arm's length, and stay. reach: from how much further away he dares to strike
       // For everybody: whose longest move is shorter than the other one's (a boxer against a kicker) goes in, INSIDE more wished for, until he can reach, and does not strike from outside
-      // For everybody: nobody blocks the air. A defence is CALM less wished for while he sees no blow coming and none came in the last half second
-      ways(i) { const w = F[i].lean ?? NONE, n = ACTS.length, g = F[1].x - F[0].x, late = F[1 - i].late[0], comes = late[WIND], over = late[REST], on = w.some(v => v) ? FAR : 0, short = F[i].long < F[1 - i].long - .1, dare = short ? Math.min(w[n + 3], 0) : w[n + 3]
-        return ACTS.map((k, j) => { if (j >= HITS) { const m = moves[j - HITS], v = w[j] + (m.grab ? w[n + 1] * over : 0); return g > m.reach + NEAR + dare ? Math.min(v, 0) - on : v } const v = j > 2 && j !== PULLED && !comes ? Math.min(w[j], 0) : w[j]; return v - (T && !T.burst ? (j >= HITS ? 30 : j > 2 ? 9 : j === 1 ? (g < 1.9 ? 9 : 1) : j === 2 ? (g < 1.7 ? -7 : 2) : 0) : T && j === 1 && g > 1.2 ? -3 : 0) - (j > 2 && j !== PULLED && !comes && F[i].danger > .55 ? CALM : 0) + (j === 2 ? w[n] * comes - w[n + 2] : j === 1 ? (g > .8 ? w[n + 2] : 0) + (short && g > F[i].long + NEAR ? INSIDE : 0) : 0) }) },
+      // For everybody: nobody blocks the air. A defence is CALM less wished for while he sees no blow coming and none came in the last half second, and also against a blow it cannot stop or that cannot reach him (REACHES from further away than its own reach). What the style of the other one never does, he does not defend against at all. Our own rule
+      ways(i) { const w = F[i].lean ?? NONE, n = ACTS.length, g = F[1].x - F[0].x, late = F[1 - i].late[0], kind = late.slice(11), comes = +(late[WIND] && g <= kind[0] + REACHES), over = late[REST], on = w.some(v => v) ? FAR : 0, short = F[i].long < F[1 - i].long - .1, dare = short ? Math.min(w[n + 3], 0) : w[n + 3]
+        return ACTS.map((k, j) => { if (j >= HITS) { const m = moves[j - HITS], v = w[j] + (m.grab ? w[n + 1] * over : 0); return g > m.reach + NEAR + dare ? Math.min(v, 0) - on : v } const D = STOPS[j], fits = D && comes && SEES[j](kind), foe = F[1 - i].lean, v = D && !fits ? Math.min(w[j], 0) : w[j]; return v - (D && foe && !moves.some((m, k) => !m.floor && D(m) && foe[HITS + k] > -20) ? 20 : 0) - (T && !T.burst ? (j >= HITS ? 30 : j > 2 ? 9 : j === 1 ? (g < 1.9 ? 9 : 1) : j === 2 ? (g < 1.7 ? -7 : 2) : 0) : T && j === 1 && g > 1.2 ? -3 : 0) - (D && !fits && (comes || F[i].danger > .55) ? CALM : 0) + (j === 2 ? w[n] * comes - w[n + 2] : j === 1 ? (g > .8 ? w[n + 2] : 0) + (short && g > F[i].long + NEAR ? INSIDE : 0) : 0) }) },
       choose(i) { const l = think(B.look(i)), ok = B.can(i), way = F[i].lean; if (way) for (let j = HITS; j < ACTS.length; j++) if (way[j] <= -20) ok[j] = false      // forbidden is never
         B.ways(i).forEach((v, j) => { l[j] += v }); let top = -Infinity; ok.forEach((k, j) => { if (k) top = Math.max(top, l[j]) }); const p = ok.map((k, j) => k ? Math.exp(l[j] - top) : 0); let u = r() * p.reduce((s, v) => s + v, 0); for (let j = 0; j < p.length; j++) if (p[j] && (u -= p[j]) <= 0) return j; return 0 },
       step(by = {}) {
@@ -88,6 +90,6 @@ export function open(model) {
   const style = n => { const k = String(n).toLowerCase(), S = model.styles ?? {}, f = S[k] ? k : Object.keys(S).find(x => S[x].aka?.includes(k)); if (!f) throw new Error(`no style called ${n}`); return card({ ...S[f], name: f }) }
   /** the fighter of six styles: school.bout(school.master(), school.style('judo')) */
   const master = (name = 'mma master') => card({ name, master: true, weight: 0, size: 0 })
-  return { master, styles: model.styles ?? {}, stances: model.stances ?? {}, style, moves: names, actions: ACTS, card, bout, wants }
+  return { master, styles: model.styles ?? {}, stances: model.stances ?? {}, style, moves: names, about: Object.fromEntries(moves.map(m => [m.name, m])), actions: ACTS, card, bout, wants }
 }
 const PULLED = 5
