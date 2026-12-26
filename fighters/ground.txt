@@ -1,0 +1,27 @@
+# THE WAYS ON THE GROUND for the ring, one line each: from > to | who does it | piece of GrappleMap | after whom | seen by eye 26 December 2026 (python measure/ground-look.py FOLDER OUT.png 1476 1449 ...)
+# Public domain, DRAWN after the teacher named, five pictures a second: the shapes are his, the timing is a guess. Not recorded. Not built into the ring yet: the plan is in mma.txt.
+# "mma" = the teacher teaches it for MMA, where blows are allowed. Take those first.
+guard > standing | below | 1476 | mma: BJ Penn, Mixed Martial Arts: The Book of Knowledge, Getting Up 101, p185 | clear: hand behind him, hip back, stands
+guard > standing | below | 1449 | mma: Greg Jackson, Jackson's Mixed Martial Arts: The Ground Game, Bail Out, p148 | clear: rolls backwards over the shoulder and stands
+back > standing | below | 1962 | Pablo Popovitch, NoGi Exposed 3, vol 14, Two Legs Up Counter | clear: stands with the other one still behind him
+guard > standing, only the one above | above | 1355 | Marcelo Garcia, Winning Techniques III-3, 6 and 9 | clear: stands up in the guard, the other stays down
+guard > half guard | above | 1436 | mma: Greg Jackson, The Ground Game, Leg Lace, p92 | clear
+guard > half guard | above | 1450 | mma: Karo Parisyan, Judo for MMA 6, section 10 | steps through; the end is hard to tell from the side
+guard > side control | above | 1694 | Saulo Ribeiro, Jiu Jitsu University, Break and Pass 34-2, p287 | clear
+half guard > side control | above | 1462 | mma: Greg Jackson, The Ground Game, Half Guard Pass, p197 | clear; the drawer notes it should end a little elsewhere
+side control > mount | above | 1482 | mma: BJ Penn, The Book of Knowledge, Standard Side Control to Mount, p249 | the knee crosses; the end is hard to tell from the side
+turtle > back | above | 1735 | Saulo Ribeiro, Freestyle Revolution 6, section 3 | clear
+side control > turtle | below | 1703 | Pablo Popovitch, NoGi Guard Secrets 3, section 9 | clear: comes to his knees
+side control > guard | below | 1299 | Eddie Bravo, Mastering the System 10 | clear: hip out, sits up
+side control > half guard | below | 922 | Marcelo Garcia, Winning Techniques III-6, 5 | clear
+half guard > guard | below | 1015 | Demian Maia, Science of Jiu Jitsu 1, 7 | clear
+mount > guard | below | 623 | Eddie Bravo, Mastering the System 52 and 104 | clear: bridges and shrinks out
+mount > guard, turned round | below | 1005 | Jean Jacques Machado, The Grappler's Handbook 2, p54 | clear
+guard > mount, turned round | below | 1359 | Marcelo Garcia, Winning Techniques III-3, 1 | clear
+guard > mount, turned round | below | 1247 | Eddie Bravo, Mastering the System 68 and 104 | clear, from sitting
+half guard > side control, turned round | below | 1368 | Marcelo Garcia, Winning Techniques III-3, 14 | clear
+guard > back | below | 759 | Marcelo Garcia, Winning Techniques I-5, 2 | clear
+side control > back | below, a mistake | 1771 | Firas Zahabi, Knee on Stomach Transitions, 3:04 | clear: rolls away and gives his back
+back > side control, turned round | below | 913 | Marcelo Garcia, Winning Techniques III-6, 4 | clear: stands with him on the back and drops him
+# LOOKED AT, NOT TAKEN: 1391 running escape (does not end standing), 774 trap arm and roll (hardly moves), 1813, 1109, 634 (no teacher named).
+# STILL WITHOUT A DRAWING THAT NAMES A TEACHER: mount > back, turtle > standing.
