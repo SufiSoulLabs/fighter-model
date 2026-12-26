@@ -45,8 +45,9 @@ export function describe(text, name = 'fighter', styles = {}) {
   for (const part of t.split(/[,.;!?\n]| but | and (?=(?:he|she|they|it|when|if|once|goes|gets|then)\b)/)) {
     if (HURT.test(part)) { const w = WILD.exec(part), q = QUIET.exec(part); if (w && !NOT.test(part.slice(0, w.index))) { card.temper = 1; heard.push('wild when badly hurt') } else if (q || w) { card.temper = -1; heard.push('quiet when badly hurt') } continue }
     let left = part; for (const [re, up, s, say] of STATE) { const m = re.exec(left); if (!m || NOT.test(left.slice(0, m.index))) continue; level += up; slip = Math.max(slip, s); if (!heard.includes(say)) heard.push(say); if (/drunk/.test(say)) left = left.replace(m[0], ' ') }
+    // a blow asked for in words beats the rules of the style
     for (const { re, set, say } of LIST) { const m = re.exec(part); if (!m) continue; const no = NOT.test(part.slice(0, m.index)); if (no && !('trick' in set || 'aggression' in set || 'guard' in set || 'combos' in set || 'distance' in set)) continue
-      for (const [k, v] of Object.entries(set)) if (k === 'add') add.push(v); else if (k === 'favourites') { if (!no && !style) card.favourites = v } else card[k] = no ? (k === 'weight' || k === 'size' ? -v : 1 - v) : v
+      for (const [k, v] of Object.entries(set)) if (k === 'add') add.push(v); else if (k === 'favourites') { if (!no && !style) card.favourites = v; else if (!no) add.push(...v.filter(x => card.lean?.[x] <= -20)) } else card[k] = no ? (k === 'weight' || k === 'size' ? -v : 1 - v) : v
       heard.push(no ? `not: ${say}` : say) } }
   if (past) { const was = find(past, styles)?.[0], p = was ? [0, { ...styles[was], add: styles[was].favourites[0] }, was] : PAST.find(([re]) => re.test(past)); if (p) { for (const [k, v] of Object.entries(p[1])) if (typeof v === 'number' && k !== 'weight' && k !== 'size') { const base = card[k] ?? (k === 'temper' ? 0 : .5); card[k] = +(base + .35 * (v - base)).toFixed(3) } add.push(p[1].add); level += .4; heard.push(`${p[2]} in the past`) } else missing.push('that past') }
   if (/drunk/.test(heard.join()) && !/drunken/.test(style ?? '')) card.guard = Math.min(card.guard ?? .5, .3)
