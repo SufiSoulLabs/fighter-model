@@ -1,0 +1,3 @@
+# How a style steps, measured. ONLY WHAT WAS MEASURED: a style that is not here steps with the small shuffle of the drawing, which is ours and not a source. stances.py puts it into stances.json
+# stance | how | seconds a step takes | how high ankle and toes rise, metres (legs .80 long) | where from
+zenkutsu | pass | .52 | .17 .08 | the other foot swings past the standing one, forward and back, about two leg lengths: 51 long steps of ONE person in Shotokan forms and drills, Carnegie Mellon 135, measure/shotokan-steps.py. Forms, not fights: how Shotokan people step in a fight nobody has measured

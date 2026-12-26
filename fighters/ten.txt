@@ -24,7 +24,7 @@ taekwondo | moves | partly | finals of the world championships 2025: they stand 
 taekwondo | defends | partly | 2.9 to 3.4 a minute counted | its own blocks: ours are shared ones
 taekwondo | thinks | partly | speed, feints, kinds of kicks, one study each; punches two | a second count of the kicks
 shotokan | stands | yes | 7 karateka measured | 
-shotokan | moves | no | the recordings of its forms hold real steps, not measured yet | measure them
+shotokan | moves | partly | 51 long steps of one person in forms (Carnegie Mellon 135): one foot passes the other, forward and back, .52 s, two leg lengths; he steps so in the ring (steps.txt) | a second person, and steps in a fight, not in forms
 shotokan | defends | partly | three blocks, two of them by somebody of the style | how often: no count of Shotokan fights. Counts of point karate are not counts of Shotokan
 shotokan | thinks | no | one quoted page | counts
 kyokushin | stands | yes | a 2nd dan recorded ready before an opponent, 5 adults measured | 
@@ -33,8 +33,8 @@ kyokushin | defends | partly | four defences recorded, each against its attack |
 kyokushin | thinks | partly | rules, and which two blows are used most | counts (the page "Count a fight")
 judo | stands | no | only a grip without a jacket, drawn; that is not a judo stance | natural and defensive posture measured on a judoka
 judo | moves | partly | 1332 women's bouts, all bouts of 2016 and 2020: 71 s coming near, 74 s gripping, 4 s attacking, 4 s defending, 47 s on the ground (PMC9760968). Not used by the ring yet | steps while gripping
-judo | defends | no | nothing | how a judoka blocks a throw
-judo | thinks | partly | one count of tries, 646 | a second count
+judo | defends | partly | counter-throws make 17% of the scores at the World Championships 2013 (130 of 754, PMC6409977) and 33% of the Japanese ones in 2010 (named there). Not used by the ring yet | how a judoka blocks a throw
+judo | thinks | partly | three counts: tries of 2012, 755 scores of 2013, first attacks of the Rio champions (PMC11104618). Hand throws are about a quarter to a third in the last two. Our fighter fits the scores | foot sweeps, 17% of the scores: our ring has no such move
 freestyle wrestling | stands | yes | 3 elite wrestlers measured, feet and hands drawn after Ben Askren | 
 freestyle wrestling | moves | partly | double leg: the shortest took .37 s from start to contact (PMC7739678) | distance and steps
 freestyle wrestling | defends | partly | sprawl drawn after a teacher | how often; other defences

@@ -81,6 +81,7 @@ A block does not stop a grab. Who is held can struggle (`out`): out sooner, but 
 | `measure.py` | recorded blows to `moves.json` |
 | `ring.py`, `train.py`, `pack.py` | rules, training, `model.json` |
 | `brain.npz` | the trained brain in full, 26 December: a next training starts from it, `check.py` and `odds.py` need it |
+| `steps.txt` | how a style steps, where somebody was measured |
 | `ten.txt`, `favourites.txt` | the ten styles we finish first, what each still misses; the three moves a style uses most, from counts |
 | `fights.txt`, `rules.txt`, `fights.mjs`, `habits.mjs`, `par.mjs` | what real bouts look like, and making ours look like them |
 | `own/`, `poses.py` | recordings that belong to one style; all recordings to `poses.json` |

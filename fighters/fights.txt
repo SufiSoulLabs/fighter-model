@@ -67,9 +67,11 @@ muay thai | straight | 83 | Thai and UK champions, 32 winners | Myers 2013
 muay thai | hook | 15 | the same | Myers 2013
 muay thai | upper | 2 | the same | Myers 2013
 muay thai | elbow | 4 | the same: elbows have no row; all rows together leave 0.9 a bout for everything else | Myers 2013
-judo | grab shoulder | 51 | men, Olympic Games 2012: 329 seoi-nage among the 646 tries of the eight throws listed | Sacripanti 2013 arxiv.org/abs/1308.0716, table 4
-judo | grab hip | 21 | the same: 138 uchi-mata; our hip throw is the nearest we have | the same
-judo | grab trip | 17 | the same: 110 o-uchi-gari and ko-uchi-gari | the same
+judo | grab shoulder | 34 | women and men, World Championships 2013, 755 throws that SCORED (not tries), shares of the 569 our ring has a move for: 195 where he turns and stands on both feet (seoi-nage, tai-otoshi, o-goshi). Of all 755 it is 26%; hand throws are 26% (men) and 33% (women) of the first attacks of the Rio 2016 champions (PMC11104618). Until 26 December we had 51 here: a share of eight listed throws, not of all | Mayo and others 2019 pmc.ncbi.nlm.nih.gov/articles/PMC6409977, table 4
+judo | grab hip | 24 | the same: 135 where he turns and stands on one leg (uchi-mata, harai-goshi) | Mayo and others 2019 pmc.ncbi.nlm.nih.gov/articles/PMC6409977, table 4
+judo | grab trip | 17 | the same: 99 from the inside of the leg (o-uchi-gari, ko-uchi-gari) | Mayo and others 2019 pmc.ncbi.nlm.nih.gov/articles/PMC6409977, table 4
+judo | grab reap | 10 | the same: 56 (o-soto-gari and its kin) | Mayo and others 2019 pmc.ncbi.nlm.nih.gov/articles/PMC6409977, table 4
+judo | grab lift | 15 | the same: 84 without turning, on both feet (ura-nage, ushiro-goshi) | Mayo and others 2019 pmc.ncbi.nlm.nih.gov/articles/PMC6409977, table 4
 sumo | grab waist | 52 | 2131 bouts of all divisions, March 2024, how they were won: forced out by the belt (yorikiri and its kin) | Sumo Reference, table by M. P. Campbell sumostats.substack.com/p/haru-basho-2024-kimarite-high-level
 sumo | grab snap | 27 | the same: slapped or pulled down (hatakikomi, tsukiotoshi, hikiotoshi) | the same
 sumo | grab throw+hip | 19 | the same: thrown (the nage group) | the same

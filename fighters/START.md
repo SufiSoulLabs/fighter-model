@@ -17,7 +17,7 @@ Highest first. "Again when" says when to reach for it next time.
 | | What we did | What it gave | Again when |
 |---|---|---|---|
 | 1 | **Compared our fighters with counted real bouts** (`fights.mjs`) | Showed in a minute that our taekwondo struck 38 times a minute (real: 14 to 15) and that boxers kicked, while our own exam said 83% | Before believing any score of our own |
-| 2 | **Shifted habits without training** (`habits.mjs`, then `par.mjs`) | From 4 of 19 real numbers right to 70 of 80. About a minute for a few styles; a training takes an hour | A style does the right things too often or too seldom |
+| 2 | **Shifted habits without training** (`habits.mjs`, then `par.mjs`) | From 4 of 19 real numbers right to 72 of 82. About a minute for a few styles; a training takes an hour | A style does the right things too often or too seldom |
 | 3 | **Looked for raw data, not only papers** (Zenodo, figshare) | Kyokushin, Shotokan and Goju-ryu bodies (CC0), 20 karate bouts written down action by action | A style has no body or no counts |
 | 4 | **Took only the few MB we needed** out of huge sets | Two-person fights out of 350 GB; single karate files out of a 9.9 GB zip | Any set over 1 GB |
 | 5 | **GrappleMap**, drawn by hand, public domain | All locks and chokes on the ground and most throws, in one go | A throw, lock or hold is missing. List *every* piece first: we missed the standing wrist lock and the suplex at first |

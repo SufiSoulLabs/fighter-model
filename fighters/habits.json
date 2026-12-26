@@ -125,9 +125,9 @@
   "armbar": -20,
   "triangle": -20,
   "armlock": -20,
-  "hip": 6.46,
-  "shoulder": 6.46,
-  "lift": 3.7
+  "hip": 7.49,
+  "shoulder": 7.49,
+  "lift": 5.04
  },
  "freestyle wrestling": {
   "cross": -20,
@@ -166,10 +166,10 @@
   "triangle": -20,
   "armlock": -20,
   "leglock": -20,
-  "tackle": -2.14,
-  "hip": 3.48,
-  "shoulder": 3.48,
-  "lift": 8.39
+  "tackle": -1.39,
+  "hip": 4.33,
+  "shoulder": 4.33,
+  "lift": 9.24
  },
  "taekwondo": {
   "cross": -20,
@@ -384,9 +384,11 @@
   "legkick": -20,
   "leglock": -20,
   "tackle": -20,
-  "shoulder": 2.25,
-  "hip": -1.41,
-  "trip": -2.98
+  "shoulder": 3.22,
+  "hip": -0.29,
+  "trip": -2.04,
+  "reap": -0.31,
+  "lift": 8.04
  },
  "savate": {
   "knee": -20,
@@ -439,12 +441,12 @@
   "triangle": -20,
   "armlock": -20,
   "leglock": -20,
-  "waist": 0.08,
-  "snap": -0.93,
-  "throw": -4.05,
-  "hip": -4.05,
-  "reap": -3.89,
-  "trip": -3.89
+  "waist": 3.46,
+  "snap": 0.15,
+  "throw": -2.54,
+  "hip": -2.54,
+  "reap": -2.54,
+  "trip": -2.54
  },
  "dutch kickboxing": {
   "elbow": -20,
@@ -581,9 +583,9 @@
   "whirl": -20,
   "legkick": -20,
   "lift": -20,
-  "choke": 8.43,
-  "armbar": -0.4,
-  "triangle": -1.77
+  "choke": 8.34,
+  "armbar": -0.57,
+  "triangle": -2.15
  },
  "point karate": {
   "kick": -7.31,

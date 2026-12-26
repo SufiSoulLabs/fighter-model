@@ -1,4 +1,4 @@
-"""stances.txt -> `stance` of every style in styles.json, and stances.json for the drawing; habits.json -> `lean`; both into model.json too: python3 fighters/stances.py   (after styles.py)"""
+"""stances.txt and steps.txt -> `stance` of every style in styles.json, and stances.json for the drawing; habits.json -> `lean`; both into model.json too: python3 fighters/stances.py   (after styles.py)"""
 import json, pathlib
 h = pathlib.Path(__file__).parent; S = json.loads((h / 'styles.json').read_text()); B = json.loads((h / 'book/styles-book.json').read_text()); alias = {a: n for n, s in S.items() for a in (n, *s.get('aka', []))}; out, seen, odd = {}, {}, []
 for l in (h / 'stances.txt').read_text().splitlines():
@@ -8,6 +8,8 @@ for l in (h / 'stances.txt').read_text().splitlines():
         k = alias.get(w)
         if not k: odd.append(w); continue
         assert k not in seen, f'{w}: {n} and {seen[k]}'; seen[k] = n
+for l in (h / 'steps.txt').read_text().splitlines():
+    if l and l[0] != '#': n, how, sec, up, src = [x.strip() for x in l.split('|')]; assert how == 'pass', l; out[n]['step'] = dict(time=float(sec), up=[float(x) for x in up.split()], src=src)
 BODY = {'hand', 'throw', 'kick', 'hold', 'knee', 'elbow', 'head', 'body'}; bare = [n for n in B if any(m['kind'] in BODY for m in B[n]['moves'])]
 print('not a name we know:', odd); print('styles of the body without a stance:', [n for n in bare if n not in seen]); print({n: list(seen.values()).count(n) for n in out})
 for n, s in S.items(): s.pop('stance', None); s |= {'stance': seen[n]} if n in seen else {}
