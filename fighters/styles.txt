@@ -1,5 +1,5 @@
 # Every style of the book (book/README.md) and how somebody of that style fights. name = other names | aggression distance combos counter guard trick temper weight size, each 0 to 8 (4 is the middle) | favourite blows
-# The numbers are written from general knowledge of each art, not measured. styles.py puts blows that the book names for a style in front of the others.
+# The numbers are written from general knowledge of each art, not measured. Where real fights were counted, fights.txt and rules.txt correct them (habits.mjs). styles.py puts blows that the book names for a style in front of the others.
 # Wrestling and weapon styles are only rough: the ring has no holds and no weapons yet, so their blows stand in for something else. styles.py says which.
 boxing = boxer, english boxing, western boxing|536442444|cross hook upper
 out-boxing = out boxer|472537344|cross straight lash

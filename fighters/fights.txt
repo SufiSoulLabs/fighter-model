@@ -1,0 +1,29 @@
+# What real fighters did in real bouts, counted by somebody else. ONLY COUNTED NUMBERS, each with its source: how a style thinks is judged against these, not against our own idea of it.
+# style | what | number, or from-to | whose fights | source
+#   what: blows = blows a minute for one fighter, defends = blocks and evasions a minute, hand = % of blows that are punches, lands = % of blows that land, takedowns = tries a minute
+#         top = the blows used most, when nobody says how often (single moves; + between the first and the second)
+#         low, middle, high, front, knee, spin = % of the kicks and knees; straight, hook, upper = % of the punches
+boxing | blows | 20-21 | 79 bouts, elite amateur men | Davis 2015 pubmed.ncbi.nlm.nih.gov/24912199, 2018 pubmed.ncbi.nlm.nih.gov/30480653
+boxing | defends | 2.5-3.6 | the same | the same
+boxing | lands | 23-33 | elite amateur, losers and winners | pubmed.ncbi.nlm.nih.gov/29287064
+boxing | hand | 100 | the rules | the rules
+kickboxing | hand | 49-63 | 63: 36 bouts, world level, low-kick rules. 49: K-1 rules | pubmed.ncbi.nlm.nih.gov/27197115 ; Gencoglu 2026 doi.org/10.6084/m9.figshare.31828759
+kickboxing | lands | 62-68 | K-1 rules, punches and kicks | Gencoglu 2026
+kickboxing | straight | 56 | K-1 rules, orthodox fighters | Gencoglu 2026
+kickboxing | hook | 37 | the same | Gencoglu 2026
+kickboxing | upper | 4.5 | the same | Gencoglu 2026
+kickboxing | low | 68 | the same | Gencoglu 2026
+kickboxing | middle | 10 | the same | Gencoglu 2026
+kickboxing | high | 3 | the same | Gencoglu 2026
+kickboxing | front | 10 | the same | Gencoglu 2026
+kickboxing | knee | 9 | the same | Gencoglu 2026
+kickboxing | spin | 1 | the same | Gencoglu 2026
+taekwondo | lands | 19-38 | Paralympic men, losers and winners: scoring kicks among all kicks. Nothing found yet for the Olympic ones | pubmed.ncbi.nlm.nih.gov/39508424
+taekwondo | blows | 5-6 | 12 men, world championships 2005: 31 kicks, 28 exchanges of 1.7 s with 9.4 s between them; 5 with the referee's pauses, 6 without (we worked it out) | pubmed.ncbi.nlm.nih.gov/21911860
+olympic taekwondo | lands | 19-38 | Paralympic men, losers and winners: scoring kicks among all kicks. Nothing found yet for the Olympic ones | pubmed.ncbi.nlm.nih.gov/39508424
+olympic taekwondo | blows | 5-6 | 12 men, world championships 2005: 31 kicks, 28 exchanges of 1.7 s with 9.4 s between them; 5 with the referee's pauses, 6 without (we worked it out) | pubmed.ncbi.nlm.nih.gov/21911860
+point karate | blows | 6 | 14 elite men, point karate of all styles: high-intensity actions | pubmed.ncbi.nlm.nih.gov/23881174
+point karate | hand | 76 | the same | the same
+point karate | lands | 9 | elite men: scoring blows among all blows | pubmed.ncbi.nlm.nih.gov/26434016
+kyokushin | top | body + legkick round | finals of national and international championships: back-hand punch and round kick; no counts given | congress.nsa.bg/pdf/2019/28.pdf
+mixed martial arts | takedowns | .2-.4 | 1.0 to 1.9 tries a round of 5 minutes | pubmed.ncbi.nlm.nih.gov/31523324
