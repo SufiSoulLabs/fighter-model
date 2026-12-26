@@ -39,6 +39,7 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 | `moves.json`: reach, height, speed of 47 moves | the recordings kept in the repository | `measure.py` |
 | `poses.json`: how the bodies move | the same, and `own/`; bones and knees put right by `bones.py` | `poses.py` |
 | `body.json`: the bodies themselves, skin, hands, builds | MakeHuman's body (CC0, inside the free package anny), `builds.txt`, `hands.json` | `body.py` |
+| `film/man0.json`, `man1.json`, skins: the two film actors | [MHR](https://github.com/facebookresearch/MHR) (Meta, Apache 2.0), `film/muscle.npz` (its maker `film/muscle.py` needs the older MakeHuman actors, which are not kept: the finished file is) | `film/people.py` |
 | `styles.json`: 377 fighters | `styles.txt`, the book, `traits.txt`, `favourites.txt` | `styles.py` |
 | `stances.json` | `stances.txt`, `steps.txt` | `stances.py` |
 | `brain.npz` | the rules in `ring.py`, about an hour | `train.py` |
@@ -139,6 +140,7 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 | remotezip | single files out of a far zip | in use |
 | Playwright with Chromium | pictures and tests of the page | in use |
 | InstantHMR, RF-DETR | film to body | good on a slow move in a clear film, wrong on fast kicks |
+| [MHR](https://github.com/facebookresearch/MHR), torch | the bodies of the film: joint limits, flesh that moves with the pose, faces | in use, `film/pose.py` |
 | MediaPipe | body from a photo, for stances | planned, not tried on fights |
 | pyribs | evolving styles, later | top of its page read |
 | NightSkyEngine, Sakuga, BVH Motion Retargeter | into Unreal, Godot, other skeletons, later | tops of pages read |

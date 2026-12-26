@@ -46,6 +46,12 @@ Numbers of different studies do not mix: each used another plate. Only compare i
   The wrist has least room bending back and to the thumb side, so a lock can work there on the wrist alone. Not built yet: it needs two bodies that fit.
 - **Chokes:** about 9 seconds from fully closed to unconscious, in 81 real MMA chokes, with no clear difference between kinds ([Stellpflug 2020](https://econpapers.repec.org/RePEc:taf:rpanxx:v:20:y:2020:i:4:p:720-728)). Ours last 2 seconds and end in giving up: a fight in the game is shorter than a real one, on purpose.
 
+## How far joints go, and how a shoulder moves
+
+- **Joint ranges of 20 to 44 year old men:** hip bends about 130 degrees and goes back 17, knee 138, arm lifts forward 169 ([Soucie and others 2011, table of the CDC](https://archive.cdc.gov/www_cdc_gov/ncbddd/jointrom/index.html)). For looking twice at a pose; fighters can be more supple.
+- **The shoulder is not a ball on the trunk.** Measured with pins in the bones: when the arm goes up, the collar bone rises about 6 degrees and swings back 16, and of every 3 degrees the blade gives about 1 (2.4 to 1 forwards, 2.1 to 1 sideways) ([Ludewig and others 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311/)). A body whose arm turns alone looks torn off at the shoulder.
+- **Not found free:** girths of trained fighters part by part (chest, thigh, neck). The men's build in the film is ours, by eye.
+
 ## The condition
 
 - **Tired:** in one study tired boxers lost only about 4% of their punch force, their weakest punches 10% ([2025](https://pubmed.ncbi.nlm.nih.gov/41463652/)). Twelve tired karate fighters answered 7 to 14% slower with fist and leg ([2023](https://pubmed.ncbi.nlm.nih.gov/36743962/)); seven tired taekwondo fighters kicked with less force but not measurably slower ([2017](https://pubmed.ncbi.nlm.nih.gov/27592682/)). In the ring up to 26 December a man without breath lost 40% of his force and no speed: wrong both ways. For the second training: 14% slower, 10% softer. How fast breath runs out and comes back is our own rule, nobody's number.

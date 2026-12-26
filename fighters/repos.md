@@ -139,6 +139,11 @@
 
 ## Movement
 
+**Bodies (26 December, looked at for the film)**
+
+- [MHR, Momentum Human Rig](https://github.com/facebookresearch/MHR), Meta, Apache 2.0, products allowed, [paper](https://arxiv.org/abs/2511.15586). A body with 127 joints, limits for each, 45 dials for shape, 72 for the face, and corrections learned from scans that keep elbows, hips and shoulders full when they bend. **In use** in the film. No eyeballs and no teeth; the eye openings are closed by a sheet that must be cut out. Units cm, y up, faces +z, his left is +x.
+- SMPL-X, SKEL, the pose limits of Akhter and Black: research only. Not used.
+
 - [toyxyz/toyxyz_RGBMocap](https://github.com/toyxyz/toyxyz_RGBMocap), own. Native Windows video motion capture, contact correction, humanoid retargeting, and FBX/VMD export.
 - [YanjieZe/GMR](https://github.com/YanjieZe/GMR), MIT. ICRA 2026 GMR: General Motion Retargeting. Retarget human motions into diverse humanoid robots in real time …
 - [orangeduck/Motion-Matching](https://github.com/orangeduck/Motion-Matching), MIT. Learned Motion Matching example implementation and source code for the article "Code vs Data Driven …

@@ -19,6 +19,7 @@ sv = R.m.character_torch.blend_shape.shape_vectors.numpy()[45:]; lipU, lipL = (n
 for k, M in enumerate(MEN):
     who = cast(R, k); whole = who.rest().numpy()[:, [2, 1, 0]] / 100; v = whole[:N]; js = R.state(who.scale[None])[0, :, :3].numpy()[:, [2, 1, 0]] / 100; J_ = {b: js[R.J[MAP[b]]] for b in BONES if b in MAP}; J_['pelvis'] = js[R.J['root']]; J_['spine_03'] = js[R.J['c_spine3']]
     E = {s: c.numpy()[[2, 1, 0]] / 100 for s, (c, _) in zip('lr', who.balls)}; er = who.balls[0][1] / 100; e = (E['l'] + E['r']) / 2; half = abs(E['l'][2] - E['r'][2]) / 2; seen = (v[:, 0] > e[0] - .02); mouth = v[np.argsort(-(lipU + lipL) * seen)[:60]].mean(0)
+    side_ = v * [1, 1, 1]; q_ = side_[(HDw > .9) & (v[:, 1] > mouth[1]) & (v[:, 1] < e[1] + .03)]; ear_ = q_[np.argsort(-abs(q_[:, 2]))[:80]]; ear_ = np.array([np.median(ear_[:, 0]), np.median(ear_[:, 1]) - .004, np.median(abs(ear_[:, 2]))])      # where the ears stand out
     n3 = np.zeros_like(v); fn = np.cross(v[BF[:, 1]] - v[BF[:, 0]], v[BF[:, 2]] - v[BF[:, 0]]); [np.add.at(n3, BF[:, j], fn) for j in range(3)]; n3 /= np.linalg.norm(n3, axis=1, keepdims=True) + 1e-12
     sm = v.copy(); cnt = np.zeros(len(v)); [np.add.at(cnt, BF[:, j], 2) for j in range(3)]
     for _ in range(6): a_ = np.zeros_like(v); [np.add.at(a_, BF[:, j], sm[BF[:, (j + 1) % 3]] + sm[BF[:, (j + 2) % 3]]) for j in range(3)]; sm = np.where(cnt[:, None] > 0, a_ / np.maximum(cnt, 1)[:, None], sm)
@@ -37,12 +38,12 @@ for k, M in enumerate(MEN):
     # hair: how long at each point (0: none). the hairline: over the forehead, round the temple, down before the ear, round behind it to the neck
     def grows(q):
         X, Y, Z = q[..., 0], q[..., 1], abs(q[..., 2]); back = e[0] - X; line = e[1] + .058 - .010 * (Z / .05) ** 2 - .062 * st(back, .034, .060) + .040 * st(back, .076, .086) * (1 - st(back, .108, .120)) - .068 * st(back, .112, .145); return Y - line
-    line = grows(p) + (noise(p, 330, 9) - .5) * .009; to(st(line, -.003, .006) * (hd > .5) * .80, np.array(M['hair']) * 1.15)
+    line = grows(p) + (noise(p, 330, 9) - .5) * .009; nearear = np.clip(1 - np.hypot((x - ear_[0]) / .030, (y - ear_[1]) / .040), 0, 1) * (az > ear_[2] - .016); to(st(line + noise(p, 700, 3) * .004, -.007, .016) * (hd > .5) * .80 * (1 - st(nearear, .0, .25)), np.array(M['hair']) * 1.15)
     col[gape[tt]] = (46, 14, 14)
     img = np.zeros((SIZE, SIZE, 3)); img[yy, xx] = np.clip(col, 0, 255); hole = (raster < 0).astype('u1'); mask = 1 - hole; im = img.copy()
     for _ in range(10): bl = cv2.blur(im * mask[..., None].astype(float), (3, 3)); mb = cv2.blur(mask.astype(float), (3, 3)); new = (mask == 0) & (mb > 0); im[new] = bl[new] / mb[new][:, None]; mask[new] = 1
     cv2.imwrite(str(here / f'skin{k}.jpg'), im[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 90])
-    crown = v[:, 1].max(); L = st(grows(v), -.002, .014) * (HD > .5) * (M['side'] + (M['top'] - M['side']) * st(v[:, 1], e[1] + .055, crown - .022)); ear = (abs(v[:, 2]) > .070) & (v[:, 1] < e[1] + .035) & (v[:, 1] > e[1] - .06); L[ear] = 0
+    crown = v[:, 1].max(); L = st(grows(v), -.004, .030) * (HD > .5) * (M['side'] + (M['top'] - M['side']) * st(v[:, 1], e[1] + .055, crown - .022)); near = (np.hypot((v[:, 0] - ear_[0]) / .024, (v[:, 1] - ear_[1]) / .036) < 1) & (abs(v[:, 2]) > ear_[2] - .016); L[near] = 0
     legs = weight(lambda n: 'upleg' in n or 'lowleg' in n or n in ('root', 'c_spine0', 'c_spine1')) > .5; r1 = lambda q: np.round(q * 1000, 2).reshape(-1).tolist()
     (here / f'man{k}.json').write_text(json.dumps(dict(n=len(whole), faces=np.r_[F3[part == 0], who.eyeF.numpy()].reshape(-1).tolist(), rest=r1(whole), legs=np.flatnonzero(legs).tolist(), high=round(float(J_['thigh_l'][1] * 1000 + 105), 1), knee=round(float(J_['calf_l'][1] * 1000), 1), side=round(float(J_['thigh_l'][0] * 1000), 1), of=pairs[:, 0].tolist() + list(range(N, len(whole))), uv=np.round(VT[pairs[:, 1]], 5).reshape(-1).tolist() + [0] * 2 * (len(whole) - N), index=[idx[part == 0].reshape(-1).tolist(), (who.eyeF.numpy() - N + len(pairs)).reshape(-1).tolist()], hair=np.round(np.r_[L, np.zeros(len(whole) - N)] * 1000, 2).tolist(), eyes=[r1(E['l']), r1(E['r'])], er=round(er * 1000, 2), eye=M['eye'], tint=M['hair']), separators=(',', ':')))
     print(k, 'tall', round(float(np.ptp(v[:, 1])), 3), 'eyes', (e * 1000).round(1), 'eye r', round(er * 1000, 1), 'mouth', (mouth * 1000).round(1), 'sheet', (part == 2).sum(), 'gape', gape.sum(), 'hair pts', (L > .001).sum())
