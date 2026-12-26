@@ -21,10 +21,10 @@ strike('B0372-S02-E04-T01','B0371',('al','ar'),0,.24,'boot')
 strike('B0372-S03-E04-T01','B0371',('al','ar'),w,.24,'legkick')
 strike('B0372-S04-E04-T01','B0371',('al','ar'),w,.24,'round')
 strike('B0372-S05-E04-T01','B0371',('al','ar'),0,.34,'spun')
-defend('B0372-S04-E04-T01','B0371',w,.2,'block',how='arm'); defend('B0372-S03-E04-T01','B0371',w,.2,'shin')
+defend('B0372-S04-E04-T01','B0371',w,.2,'block',how='arm'); defend('B0372-S01-E04-T01','B0371',w,.2,'block-cross',('wl','wr'),'arm'); defend('B0372-S02-E04-T01','B0371',0,.2,'block-boot',how='arm'); defend('B0372-S03-E04-T01','B0371',w,.2,'shin')
 # standing ready in front of the other one: a woman of 29, 2nd dan, the highest grade recorded with an opponent; feet apart, both hands up, for 1.5 s (measure/kyokushin-guard.py finds such stretches)
 out['guard'],_=guard('B0404-S03-E04-T01','B0405','d',4.86,1.5)
-out['body']=out['straight']=out['cross']
+out['body']=out['straight']=out['cross']; out['block-body']=out['block-straight']=out['block-cross']
 for k,v in note.items(): print(k,v)
 json.dump(out,open('kumite.json','w'),separators=(',',':'))
 W=np.full((len(out)*190,13*120,3),255,np.uint8); S_=[('spine_03','neck_01'),('pelvis','spine_03'),('neck_01','Head')]+[(a+s,b+s) for s in ('_l','_r') for a,b in (('clavicle','upperarm'),('upperarm','lowerarm'),('lowerarm','hand'),('thigh','calf'),('calf','foot'),('foot','ball'))]+[('thigh_l','thigh_r')]

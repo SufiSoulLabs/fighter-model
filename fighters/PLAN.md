@@ -52,11 +52,23 @@ Working on **hand to hand**. Read this first if a chat was cut off.
    |---|---|---|
    | Stands | **pass**: a 2nd dan, recorded ready in front of an opponent | |
    | Does | partly: back-hand punch to the chest, front kick, low and high round kick, spinning back kick, all recorded, all from the back side | knee, inside leg kick, front-hand punches, rolling kick (kaiten geri): the set has none |
-   | Defends | partly: covers against the high kick, lifts the shin against the low kick, both recorded against a real attack | answer to punches and to the front kick: recorded too, not cut yet |
-   | Moves | open: he still steps like everybody | the steps in and out are in the same recordings |
-   | Thinks | open: his habits are still general knowledge | no count of real Kyokushin fights read yet. Searched in English, Polish and Japanese; the lead is a [Bulgarian paper of 2019](https://congress.nsa.bg/pdf/2019/28.pdf). Do not use counts from point karate for it |
+   | Defends | partly: covers against the high kick, turns the punch away with the forearm, sweeps the front kick down stepping back, lifts the shin against the low kick; each recorded against that attack, and he picks the one that fits | against the spinning kick; hitting back after a defence: the set has none |
+   | Moves | measured, not used yet: table below | goes in with the next training |
+   | Thinks | partly: his favourites are right. Finals of national and international championships: the most used are the back-hand punch and the round kick ([Videv, Petrov, Penov 2019](https://congress.nsa.bg/pdf/2019/28.pdf), who give no counts) | how often he attacks, waits, answers: still general knowledge. Searched in English, Polish and Japanese, no counts of Kyokushin fights found. Do not use counts from point karate for it |
 
-   Measured on 8 adults (`measure/kyokushin-speed.py`), first movement to furthest point: punch .40 s, front kick .50, low round kick .46, high round kick .53, spinning back kick .40; top speed of wrist or ankle 6.7, 7.2, 8.6, 8.3, 8.1 m/s. **The ring does not use these yet**: they go in with the next training. The recordings of a style lie in [own/](own/), named after its stance; the drawing plays them before the shared ones.
+   Measured on 8 adults (`measure/kyokushin-speed.py`), first movement to furthest point: punch .40 s, front kick .50, low round kick .46, high round kick .53, spinning back kick .40; top speed of wrist or ankle 6.7, 7.2, 8.6, 8.3, 8.1 m/s. 
+
+   Distance, 6 adults, 142 blows against another adult (`measure/kyokushin-distance.py`), hips to hips, metres on legs of .80:
+
+   | | Gap when ready | Gap when it lands | Attacker goes in | Defender goes back | Gap 1 s later |
+   |---|---|---|---|---|---|
+   | Punch | 1.04 | .91 | .32 | .13 | 1.04 |
+   | Front kick | 1.26 | 1.12 | .41 | .28 | 1.16 |
+   | Low round kick | 1.21 | .97 | .30 | .08 | 1.17 |
+   | High round kick | 1.28 | .97 | .34 | .03 | 1.27 |
+   | Spinning back kick | 1.23 | .88 | .42 | .03 | 1.16 |
+
+   This is practice with a partner, not a fight. **The ring does not use these yet**: they go in with the next training. The recordings of a style lie in [own/](own/), named after its stance; the drawing plays them before the shared ones.
    **Next for stances:** free photos on Wikimedia Commons (allowed by the owner), body found by MediaPipe, every photo looked at before it counts, credit kept. The site allows few requests: standard sizes only (500 px), one every 4 seconds, and wait as long as `Retry-After` says.
 3. **This repository** was opened by the owner on 26 December: "Main has something. We'll open a new repo." The fighter model lives here, on `main`, and came with its whole history from [Vesper](https://github.com/SufiSoulLabs/vesper), a game. Work on it here only; the copy on Vesper's branch `claude/friendly-goldberg-ca1cbl` is old and was never merged there.
 4. **Then a fighter for every style.** 222 of the 272 styles have at least one bare-hand move; the other 50 are weapons only and wait. Of the 222, by how many of their three favourite moves are really theirs: **38 all three, 65 two, 49 one, 70 none** (aikido, hung ga, chen tai chi, eagle claw, freestyle wrestling and others fight with stand-ins). No two are exactly the same, but 15 share the same three grabs. Goal: all 222 at three. Start with the 70.
