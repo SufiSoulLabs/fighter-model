@@ -6,5 +6,5 @@ G="moves.json poses.json styles.json stances.json model.json"; [ "$3" = quick ] 
 run() { "$P" "$@" > "$W/last.log" 2>&1 </dev/null || { echo "BAD $1 stopped:"; tail -4 "$W/last.log"; exit 1; }; }
 for f in $G; do rm "fighters/$f"; done      # gone first: an old copy left lying there once passed for a new one
 [ "$3" = quick ] || { run fighters/book/recordings.py "$W/rec"; run fighters/book/match.py "$W/rec"; }
-run fighters/measure.py; run fighters/poses.py; run fighters/styles.py; run fighters/stances.py; run fighters/pack.py fighters/brain.npz; run fighters/stances.py
+run fighters/measure.py; run fighters/poses.py; run fighters/styles.py; run fighters/stances.py; run fighters/pack.py fighters/brain.npz
 for f in $G; do if git show "HEAD:fighters/$f" | cmp -s - "fighters/$f"; then echo "same $f"; else echo "BAD $f came out different"; bad=1; fi; done; exit $bad
