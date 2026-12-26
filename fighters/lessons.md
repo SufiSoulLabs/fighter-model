@@ -1,5 +1,7 @@
 # What was learned about fighters
 
+The short version, with what to do again and what not, is [START.md](START.md). This page holds the longer notes and every search result.
+
 The owner does not want a mistake paid for twice. When the owner corrects something, write the rule here the same day, and rewrite the older rule it corrects.
 
 ## Every style gets a fair chance, not every person
@@ -57,4 +59,4 @@ Lessons about how a fight should *look* (camera, falls, the last blow) stay in V
 - **Teach real habits as an anchor, not as a start** (best practice, summaries read only): [piKL](https://arxiv.org/abs/2112.07544) and [its follower for Diplomacy](https://arxiv.org/pdf/2210.05492) fine a fighter during the whole training for moving away from how people act; starting from people and then letting go loses it again. For us: in the next training the shifted fighter (`habits.json`) is the anchor, one for each style. [Style in one row of numbers](https://arxiv.org/abs/2612.07179) (StyleDT) is close to our card.
 - **The medical library is not the only library.** It had nothing on Muay Thai, sumo or judo techniques; one plain web search each found counts from the federations and small journals.
 - **More of a blow means more air, unless he also steps closer.** Pushing hooks and knees up made kickboxers miss; stepping in, and striking only within reach, brought the hits from 10% to 50%.
-- **Never put a // note inside a one-line statement:** it switched off the rest of the line, and "waits" and "fakes" stopped working. `words-check.mjs` found it, on the second try: the first run was cut off by the clock, and a cut-off check is not a passed one.
+- **Never put a // note inside a one-line statement:** it switched off the rest of the line, and "waits" and "fakes" stopped working. `words-check.mjs` found it, on the second try: the first run was cut off by the clock, and a cut-off check is not a passed one. The same day its three failing lines were passed over, because only the end of the output was read. `tools/check.sh` now shows the failing lines alone.

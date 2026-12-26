@@ -13,6 +13,7 @@ The model puts together a fighting style for him. Every style starts with an eve
 | [`fighters/`](fighters/README.md) | The model, and how a game uses it |
 | [`fighters/book/`](fighters/book/README.md) | 272 real fighting styles with their named moves, 749 of the 1,547 to watch |
 | [`fighters/science.md`](fighters/science.md) | What research has measured, and what we do with it |
+| [`fighters/START.md`](fighters/START.md) | **The handbook, first page:** what gave most, what cost most, recipes, tools, where to look |
 | [`fighters/PLAN.md`](fighters/PLAN.md) | The handbook: mission, decisions, to-do list, every link |
 | [`fighters/lessons.md`](fighters/lessons.md) | What was learned on the way |
 | [`moves/`](moves/README.md) | Tools that find, fetch and read free recordings |

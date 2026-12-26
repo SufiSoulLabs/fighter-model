@@ -1,6 +1,6 @@
 # The fighter project: everything in one place
 
-Read this first in any new chat about fighters or fight moves. It holds the mission, what was decided, where things stand, what is next and every useful link. **Keep it true: when something is done, decided or found, change it here the same day.** How the model works is in [README.md](README.md); fight moves are in [`moves/`](../moves/README.md).
+Read [START.md](START.md) first (what paid off, what cost most, recipes, tools), then this. It holds the mission, what was decided, where things stand, what is next and every useful link. **Keep it true: when something is done, decided or found, change it here the same day.** How the model works is in [README.md](README.md); fight moves are in [`moves/`](../moves/README.md).
 
 Last changed: 26 December 2026.
 
@@ -78,7 +78,7 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 
    This is practice with a partner, not a fight. **The ring does not use these yet**: they go in with the next training. The recordings of a style lie in [own/](own/), named after its stance; the drawing plays them before the shared ones.
    **Shotokan and Goju-ryu have a recording of their own now** (26 December, `measure/karate-punch.py`): the stance and the back-hand punch (gyaku-zuki) of a 3rd dan each. All their other moves are still shared ones. So 3 of 272 styles have an own recorded body, none of them complete.
-   **Next, the way to many more bodies: films into movement.** [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR) turns a film into 3D bodies with feet and fingers and runs without a graphics card. **Only its `medium-commercial` files may go into a product** (SAM License: yes to products, no to military use); its other files may not. It is off by about 5 cm at each joint on average, by its makers' own test. Fetched, not tried yet. Films that may be used: see *Recordings*. Before a film counts: adults, terms read on its own page, no faces or names kept, and somebody looks at the result beside the film.
+   **Next, the way to many more bodies: films into movement.** [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR) turns a film into 3D bodies with feet and fingers and runs without a graphics card. **Only its `medium-commercial` files may go into a product** (SAM License: yes to products, no to military use); its other files may not. It is off by about 5 cm at each joint on average, by its makers' own test. Tried once, 26 December: 70 pictures did not finish in 100 seconds and nothing was saved, so its quality on fights is still unknown; the smaller next try is in [START.md](START.md#recipes). Films that may be used: see *Recordings*. Before a film counts: adults, terms read on its own page, no faces or names kept, and somebody looks at the result beside the film.
    **Next for stances:** free photos on Wikimedia Commons (allowed by the owner), body found by MediaPipe, every photo looked at before it counts, credit kept. The site allows few requests: standard sizes only (500 px), one every 4 seconds, and wait as long as `Retry-After` says.
 3. **This repository** was opened by the owner on 26 December: "Main has something. We'll open a new repo." The fighter model lives here, on `main`, and came with its whole history from [Vesper](https://github.com/SufiSoulLabs/vesper), a game. Work on it here only; the copy on Vesper's branch `claude/friendly-goldberg-ca1cbl` is old and was never merged there.
 4. **Then a fighter for every style.** 222 of the 272 styles have at least one bare-hand move; the other 50 are weapons only and wait. Of the 222, by how many of their three favourite moves are really theirs: **38 all three, 65 two, 49 one, 70 none** (aikido, hung ga, chen tai chi, eagle claw, freestyle wrestling and others fight with stand-ins). No two are exactly the same, but 15 share the same three grabs. Goal: all 222 at three. Start with the 70.
@@ -102,7 +102,7 @@ Working on **hand to hand**. Read this first if a chat was cut off.
 | Odds | Follow from the condition (`odds.py`). `words-check.mjs` tests them: drunk against calm, champion against rookie, and more |
 | Complete? | **No.** Of the 1,547 moves in the book, the ring can do 602 (39%): 8 by a person of that style, 131 the same move by somebody else, 47 the same but drawn by hand, 416 only a close example. `styles.py` counts it every time. 103 styles have three favourites out of their own book, 70 have none yet. Steps and stances are not counted |
 | Fairness | Before throws and holds: 85% of the 272 styles win 30 to 70% (`balance.py`), **not fair pair by pair**: about 12% of pairs were hopeless for one side, in a sample of 40 styles. To be measured again |
-| Style's own moves | **Only partly.** Each style has three favourites out of 47 shared moves. A Muay Thai kick and a karate kick are the same recording. No stance, walk or guard of its own |
+| Style's own moves | **Only partly.** Each style has three favourites out of 47 shared moves. A Muay Thai kick and a karate kick are the same recording. Own stance: 4 styles; own recorded blows: Kyokushin (5), Shotokan and Goju-ryu (1 each); own steps: none |
 | API | A first version works, in the page (`fighter.js`) and over the web (`serve.mjs`, no password yet) |
 | Test page | "Tell me a fighter", private, among the owner's Claude pages |
 
@@ -122,7 +122,7 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 - [ ] Better names (a roundhouse is called a front kick), then cleaning.
 - [ ] **20 sample moves for the owner to judge.** The karate set is the cleanest.
 - [ ] For each move: when it starts, lands and ends.
-- [ ] Throws and holds: six from the two-person recordings are in training. Eleven more, drawn by hand (GrappleMap), are in the ring and in training.
+- [ ] Throws and holds: six from the two-person recordings are in training. Eleven more, drawn by hand (GrappleMap), are in the ring and trained.
 - [ ] **Hand to hand is mastered when:** every hand-to-hand move in the book has something to watch or is on a short list with the reason; the ring can do each *family* of them (blows with hand, elbow, knee, foot, head; throws; holds; locks and chokes with giving up; defences); every style uses its own; and the master test of ring 7 passes without weapons.
 - [x] Knees, elbows and low kicks, from real sparring (Harmony4D, MMA files 12 to 15).
 - [x] Chokes and arm, leg and shoulder locks (GrappleMap); knife-hand, ridge hand, falling arm (G1 Moves); tai chi push and press (Carnegie Mellon 12).
@@ -132,7 +132,7 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 
 **3. The styles.** Which techniques belong together.
 - [x] One list: the book is the list of styles, characters (golem, bully) are a layer of their own.
-- [ ] Throws and holds in the ring: rules, drawing and styles are done, training is running.
+- [ ] Throws and holds in the ring: rules, drawing, styles and training are done; a move of their own for `twist`, `twistthrow`, `suplex` is missing.
 - [ ] A move set for every style: stance, step, guard, quick, heavy, low, high, special, answer to a miss. Every move marked *from this style*, *borrowed from a close one* or *missing*.
 - [ ] Check them against real matches and with people who know the styles.
 
@@ -153,7 +153,7 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 - [ ] Password and limits before the web API is offered to anyone.
 
 **7. The master.** The last test, and a guide on the way: whatever he has no answer to shows what is missing.
-- [x] A fighter who may change style during the bout, with no extra strength (`master.py`, written 26 December; it runs, but has no result worth telling until the training is done).
+- [x] A fighter who may change style during the bout, with no extra strength (`master.py`): 74%, **not passed**, he hides in one style.
 - [ ] Pass the three checks: he is ahead of every single style; he used many of them; he gets worse with each family of styles taken away.
 
 **8. Later.** Mix, evolve, style against style and why. Perhaps learn a player's own style from a few matches, as Killer Instinct does.
@@ -222,13 +222,11 @@ All other projects that came up and touch this work, by name: [repos.md](repos.m
 
 ## Mistakes already made
 
-- Each new move needed its own wiring in the net by hand. Now every move has one number, its own pull when it is a favourite (`f` in `train.py`), and `grow.py` carries an old model over to more moves by name. **When a job comes back a third time, build the tool.**
-- A training was left to run for moves that were already out of date. **Finish the list of moves first, then train once.**
-- "Kicks are too strong", said after one pair. Measuring all styles showed the opposite problem: patience and trickery did not pay. **Measure all before explaining.**
-- "93% fair", an average that hid the hopeless pairs. **Always check pair by pair too.**
+The dearest ones, and what paid off, are in [START.md](START.md). Smaller ones, still true:
+
+- Each new move needed its own wiring in the net by hand. Now every move has one number, its own pull when it is a favourite (`f` in `train.py`), and `grow.py` carries an old model over to more moves by name.
 - "No free recordings of two people exist." They do. **Open the good finds, not only the search results.**
 - The fighters floated: feet have to be put on the floor for each move.
 - The model was balanced with edges it had never practised with.
 - "Fingers are open, so it is a chop." The fingers in those files never move at all. **Check that a measurement can change before believing it.**
-- One test run said the game and the training agree. Five runs, with the edges on, found a rounding slip at exactly 0.6 seconds. **Test with several seeds, and with everything switched on.**
-- New moves were ignored in training, three times over, because the old ones already worked. **Look at how often each move is used after 100 rounds, not at the end** ([what fixed it](lessons.md)).
+- One test run said the game and the training agree. Five runs, with the edges on, found a rounding slip at exactly 0.6 seconds. **Several seeds, everything switched on.**

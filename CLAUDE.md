@@ -1,6 +1,8 @@
 # For Claude
 
-- Read `fighters/PLAN.md` first: mission, decisions, to-do list, every link. Keep it true the same day something changes.
+- Read `fighters/START.md` first: what paid off, what cost most, recipes, tools, where to look. Then `fighters/PLAN.md`: mission, decisions, to-do list, every link. Keep both true the same day something changes.
+- After every change: `bash fighters/tools/check.sh PYTHON`. Read every failing line. After a training save `fighters/brain.npz` too, not only `model.json`.
+- A test or measuring script used twice goes into `fighters/tools/` or `fighters/measure/` the same day: this machine gets wiped.
 - `fighters/lessons.md` holds what was already paid to learn. When the owner corrects something, write the rule there the same day; rewrite the older rule, do not stack a new one under it.
 - Do not search again for what `fighters/repos.md`, `fighters/lessons.md` or `fighters/science.md` already hold.
 - Order: from inside to outside, hand to hand before weapons. Finish the list of moves, then train once.

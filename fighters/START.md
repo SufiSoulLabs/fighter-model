@@ -1,0 +1,115 @@
+# Start here: what we paid to learn, on one page
+
+Asked for by the owner on 26 December 2026: "I don't want to ever repeat and have to go through the lessons that we've that are so hard fought and won." Read this page first, then [PLAN.md](PLAN.md) (mission, decisions, to-do). Everything else is opened when needed:
+
+| You want to | Open |
+|---|---|
+| know what the owner decided, and what is next | [PLAN.md](PLAN.md) |
+| know if a recording, project or paper was already seen | *Recordings* in [PLAN.md](PLAN.md#recordings), then [lessons.md](lessons.md), then [repos.md](repos.md) (389 names) |
+| put a real number on a blow, a throw, a condition | [science.md](science.md) |
+| know how real bouts of a style look, and what is forbidden in it | [fights.txt](fights.txt), [rules.txt](rules.txt) |
+| use the model in a game | [README.md](README.md) |
+
+## What gave the most for the least
+
+Highest first. "Again when" says when to reach for it next time.
+
+| | What we did | What it gave | Again when |
+|---|---|---|---|
+| 1 | **Compared our fighters with counted real bouts** (`fights.mjs`) | Showed in a minute that our taekwondo struck 38 times a minute (real: 14 to 15) and that boxers kicked, while our own exam said 83% | Before believing any score of our own |
+| 2 | **Shifted habits without training** (`habits.mjs`, then `par.mjs`) | From 4 of 19 real numbers right to 65 of 75. About a minute for a few styles; a training takes an hour | A style does the right things too often or too seldom |
+| 3 | **Looked for raw data, not only papers** (Zenodo, figshare) | Kyokushin, Shotokan and Goju-ryu bodies (CC0), 20 karate bouts written down action by action | A style has no body or no counts |
+| 4 | **Took only the few MB we needed** out of huge sets | Two-person fights out of 350 GB; single karate files out of a 9.9 GB zip | Any set over 1 GB |
+| 5 | **GrappleMap**, drawn by hand, public domain | All locks and chokes on the ground and most throws, in one go | A throw, lock or hold is missing. List *every* piece first: we missed the standing wrist lock and the suplex at first |
+| 6 | **Tried rule changes on the trained model** before training again | Endless attackers fell from 94 to 63% in minutes | Something wins too often |
+| 7 | **Asked the owner once for all closed sites together** | Counts for Muay Thai, judo, sumo and wrestling the same day | Several sites are closed |
+| 8 | **Tried the owner's own example first** | Found in a minute what every test had missed | The owner describes a fighter |
+
+**Gave little for the effort:** 48 GitHub searches (611 projects, about 30 worth opening; the list is in `repos.md`, so do not search again); more words for the condition of a fighter, before the styles themselves were real; stances made up from words, 27 of them, all thrown away; averages of fairness, which hid hopeless pairs.
+
+## The ten rules that cost the most
+
+1. **Make nothing up.** A recording, a measured photo or film, a drawing by somebody who does it, a published number; in that order. Nothing found: leave the gap and say so.
+2. **Core first:** every bare-hand style, five things right in each (stands, moves, does, defends, thinks). Weapons, conditions, mixing, selling wait.
+3. **Finish the list of moves, then train once.** One training was thrown away.
+4. **Mend the rules before the numbers,** and measure all styles before explaining one.
+5. **Judge against real people,** not against our own card.
+6. **Read every failing line, not the end of the output.** On 26 December three failing checks were passed over because only the last lines were looked at.
+7. **A check cut off by the clock did not pass.** Neither did one run with one seed.
+8. **Open the files before trusting a page.** UMONS-TAICHI says CC BY on its page and non-commercial inside. The Kyokushin set holds children: adults only.
+9. **Look at what a group holds before quoting its number,** and at the year: taekwondo of 2005 is another sport than that of 2025.
+10. **What is used twice goes into the repository the same day.** The trained brain itself was found only on a machine that gets wiped. It is `brain.npz` now.
+
+## Recipes
+
+**From nothing to working:** `bash fighters/tools/setup.sh WORK`, then `bash fighters/tools/check.sh WORK/py/bin/python`. Tried on an empty folder on 26 December.
+
+**Give a style its own body**
+1. Look in *Recordings* in PLAN.md. Read the licence in the files. Adults only.
+2. Copy the nearest script in `measure/` (`karate-punch.py` is the shortest) and write `own/<stance name>.json`: frame 3 is the hit; end the clip when the recording ends, add nothing.
+3. A line in `stances.txt` with its source; `python stances.py`; `python poses.py`.
+4. **Look at it:** `node fighters/tools/shot.cjs shotokan goju-ryu cross OUT`. A number cannot see a wrong elbow.
+5. Credit in the main README, and the count in PLAN.md.
+
+**Make a style think like real ones**
+1. Find counts: `python3 fighters/tools/paper.py find 'judo[ti] AND "time-motion"[tiab]'`, then `paper.py PMC... word`. Nothing there: one plain web search with the name of the federation, then Zenodo and figshare for raw lists.
+2. Lines in `fights.txt` (every number with whose fights and where), rules in `rules.txt`.
+3. In this order: `styles.py`, `habits.mjs STYLE`, `stances.py`, `par.mjs --only STYLE`, `stances.py`, `fights.mjs`.
+4. A blow that is used more must also be in reach: more hooks alone only meant more air; stepping in brought the hits from 10 to 50%.
+
+**Train again** (not before the list in PLAN.md is done)
+1. `python grow.py brain.npz OLD_FOLDER NEW.npz` when moves were added; then `python train.py OUT.npz 1000 NEW.npz`: about 3.1 seconds a round here, 52 minutes for 1,000.
+2. Look after 100 rounds how often each new move is used. Ignored: pay for landing its own favourite, charge for one left unused, and wire the favourite straight to the move. Only all three together worked.
+3. `odds.py`, `pack.py`, the order above, `check.sh`, `master.py`. For the master, look at *which* styles he used before believing his score.
+4. **Save the new `brain.npz`** with `model.json`. `model.json` is enough to play, not to train on.
+5. To try then: real habits as an anchor during the whole training ([piKL](https://arxiv.org/abs/2112.07544); only summaries read), older selves and other styles as opponents, and a fresh attacker trained only to beat ours ([oice](https://github.com/thehon/oice-public)).
+
+**Turn a film into movement** (not proven yet)
+- [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR), files from `momolesang/InstantHMR` on Hugging Face: only `instanthmr-medium-commercial-fit2.onnx` with `mhr-body.onnx`. People in the picture are found with `onnx-community/rfdetr_medium-ONNX` (Apache 2.0), as the usual way needs PyTorch, whose server is closed to us.
+- One try, 26 December: 70 pictures of the army's boxing film 963592 in 100 seconds. It ran out of time and had saved nothing, so we know neither the speed nor the quality. **Next try:** 8 pictures, the time of each step written down, saved after every picture, the body drawn beside the film. The owner is asked before each kind of run.
+- Fetch a film with `curl` first: ffmpeg does not get through the network here.
+
+## Tools
+
+**Ours** (what each file does: [README.md](README.md#files)). In `tools/`: `setup.sh` an empty machine, `check.sh` every check, `fair.mjs` who wins too often, `shot.cjs` pictures of one blow or the page, `paper.py` medical papers with their tables. In `../moves/`: readers for Harmony4D (`two.py`), GrappleMap (`drawn.py`), BVH (`bvh.py`).
+
+| Others' tools | For | How far |
+|---|---|---|
+| JAX, optax | the training, no graphics card needed | in use |
+| c3d | reading Vicon recordings | in use |
+| remotezip | single files out of a far zip | in use |
+| Playwright with Chromium | pictures and tests of the page | in use |
+| InstantHMR, RF-DETR | film to body | one try, no result |
+| MediaPipe | body from a photo, for stances | planned, not tried on fights |
+| pyribs | evolving styles, later | top of its page read |
+| NightSkyEngine, Sakuga, BVH Motion Retargeter | into Unreal, Godot, other skeletons, later | tops of pages read |
+
+**Projects and sets that carry the model today:** [Harmony4D](https://huggingface.co/datasets/Jyun-Ting/Harmony4D), [GrappleMap](https://github.com/Eelis/GrappleMap), [G1 Moves](https://huggingface.co/datasets/exptech/g1-moves), [Carnegie Mellon](http://mocap.cs.cmu.edu), [ACCAD](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), [Kyokushin](https://doi.org/10.6084/m9.figshare.12315629), [Karate Stances](https://doi.org/10.6084/m9.figshare.32288943). **Closest work by others:** oice and [Blade & Soul](https://arxiv.org/pdf/1904.03821). **Best list of recordings:** [awesome-animation-datasets](https://github.com/Shimingyi/awesome-animation-datasets).
+
+**Skills and guides.** What helped was reading, not a skill that does the work: [Vesper](https://github.com/SufiSoulLabs/vesper)'s `game-floor` handbook (its recorded blows and fight lessons were the beginning of this project), its `library/aesthetic/` before a page and `library/anti-slop/` after. The animation, Blender and game skills were not used for this model; for rigs and clean-up of recordings, `character-animation` and `blender-animation` are the ones to open first.
+
+## Where to look, and how to get in
+
+| Place | Good for | How |
+|---|---|---|
+| Zenodo, figshare | raw recordings and counts | open to us; both can be searched by machine |
+| Hugging Face | recordings, models | open to us |
+| PubMed Central | counts, forces, speeds | `tools/paper.py`. Its web page and Europe PMC often refuse or break |
+| federations' and small journals' sites | Muay Thai, sumo, judo, wrestling, which medicine does not count | plain web search, then ask the owner to open the site |
+| dvidshub.net | films in the public domain | its own search gives machines nothing: use a web search limited to the site |
+| Wikimedia Commons | photos, films | slowly: one request every 4 seconds, 500 px photos, obey `Retry-After`. A quick list got 429 |
+| osf.io (KickCap) | kickboxing recording | refuses machines. A person downloads it |
+
+A site that refuses or asks for proof that no robot reads is left alone, and the owner is told what a person could fetch there.
+
+## Known to fail today (26 December 2026)
+
+Anything else that fails is new.
+
+- `fights.mjs`: 10 of 75 numbers, named in PLAN.md.
+- `words-check.mjs`: three odds between conditions. Two failed before; fitting boxing to real bouts moved them. They wait with the conditions, but have to be right before those come back: one of them is 0%, and nobody may be without a chance.
+- The master hides in one style; `choke` and `rise` are never used.
+
+## Working with the owner
+
+Plain short words, pictures first. Say what changed, what is weak and what was not checked. One question at the end, at most. No talk of what waits (weapons, conditions) while the core is open. A correction becomes a rule in [lessons.md](lessons.md) the same day.

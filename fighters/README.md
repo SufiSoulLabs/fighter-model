@@ -1,6 +1,6 @@
 # Fighters
 
-**Mission, to-do list and all links: [PLAN.md](PLAN.md).**
+**New here? [START.md](START.md). Mission, to-do list and all links: [PLAN.md](PLAN.md).**
 
 One small model that gives any number of game fighters a style of their own. It decides what a fighter does ten times a second. A **card** says who the fighter is: no new training for a new fighter.
 
@@ -80,6 +80,10 @@ A block does not stop a grab. Who is held can struggle (`out`): out sooner, but 
 | `styles.txt`, `styles.py`, `words.js`, `words-check.mjs` | the style book, and plain words to a card |
 | `measure.py` | recorded blows to `moves.json` |
 | `ring.py`, `train.py`, `pack.py` | rules, training, `model.json` |
+| `brain.npz` | the trained brain in full, 26 December: a next training starts from it, `check.py` and `odds.py` need it |
+| `fights.txt`, `rules.txt`, `fights.mjs`, `habits.mjs`, `par.mjs` | what real bouts look like, and making ours look like them |
+| `own/`, `poses.py` | recordings that belong to one style; all recordings to `poses.json` |
+| `tools/` | an empty machine made ready, every check in one go, pictures of a blow, papers with their tables |
 | `fighter.js`, `serve.mjs` | the model for games, and over the web |
 | `grow.py`, `master.py` | carries an old model over to new moves; the test whether the model is complete |
 | `odds.py`, `odds.json` | the odds: fair by nature, skewed by condition. Run it after training, before `pack.py` |
@@ -88,7 +92,7 @@ A block does not stop a grab. Who is held can struggle (`out`): out sooner, but 
 | `exam.mjs` | does the card show in the fight |
 | `index.html`, `shadow.js`, `poses.json` | the test page: who is who |
 
-Train again: `pip install jax optax numpy`, then `python fighters/train.py model.npz 1500` and `python fighters/pack.py model.npz`. Free, no graphics card.
+Train again: `bash fighters/tools/setup.sh WORK`, then `python fighters/train.py model.npz 1500` and `python fighters/pack.py model.npz`; the whole order is in [START.md](START.md#recipes). Free, no graphics card.
 
 ## Exam
 
