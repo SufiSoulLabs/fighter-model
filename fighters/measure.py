@@ -19,7 +19,7 @@ def places(move, ground=False):
 GRABS = {n: dict(zip('limb reach height windup speed recover cost dmg down hold floor lock hips clip'.split(), v)) for n, v in dict(
     tackle=('grab', .95, .6, .33, 3, .6, 14, 6, 1.1, 0, 0, 0, 1, 'w-legs'), throw=('grab', .7, 1.5, .2, 3, .5, 14, 10, 1.4, 0, 0, 0, 0, 'w-down'), lift=('grab', .66, 1.5, .3, 3, .6, 18, 14, 1.6, 0, 0, 0, 1, 'w-lift'),
     clinch=('grab', .75, 1.5, .15, 3, .35, 9, 5, 0, 1., 0, 0, 0, 'w-tie'), waist=('grab', .7, 1.1, .22, 3, .45, 10, 7, 0, 1.2, 0, 0, 1, 'w-waist'), pin=('grab', 1.05, .5, .13, 3, .4, 10, 9, 0, 1.6, 1, 0, 0, 'w-top'),
-    hip=('grab', .7, 1., .27, 3, .55, 16, 12, 1.5, 0, 0, 0, 1, 'd-hip'), reap=('grab', .75, 1.3, .22, 3, .5, 14, 10, 1.3, 0, 0, 0, 0, 'd-osoto'), shoulder=('grab', .7, 1.4, .33, 3, .6, 18, 14, 1.6, 0, 0, 0, 1, 'd-seoi'),
+    hip=('grab', .7, 1., .58, 3, .55, 16, 12, 1.5, 0, 0, 0, 1, 'd-hip'), reap=('grab', .75, 1.3, .22, 3, .5, 14, 10, 1.3, 0, 0, 0, 0, 'd-osoto'), shoulder=('grab', .7, 1.4, .33, 3, .6, 18, 14, 1.6, 0, 0, 0, 1, 'd-seoi'),
     trip=('grab', .8, .8, .25, 3, .5, 12, 7, 1.2, 0, 0, 0, 1, 'd-inside'), snap=('grab', .85, 1.5, .15, 3, .4, 9, 4, .9, 0, 0, 0, 0, 'd-snap'),
     choke=('grab', .65, 1.5, .28, 3, .6, 15, 13, 0, 2., 0, 1, 0, 'd-choke'), guillotine=('grab', .95, .5, .15, 3, .5, 12, 11, 0, 1.8, 1, 1, 0, 'd-guillotine'), armbar=('grab', 1., .5, .2, 3, .6, 14, 14, 0, 1.8, 1, 1, 0, 'd-armbar'),
     triangle=('grab', .95, .5, .22, 3, .6, 14, 14, 0, 2.2, 1, 1, 0, 'd-triangle'), armlock=('grab', 1., .5, .17, 3, .5, 12, 12, 0, 1.8, 1, 1, 0, 'd-kimura'), leglock=('grab', 1.15, .5, .2, 3, .6, 13, 13, 0, 1.6, 1, 1, 0, 'd-kneebar')).items()}

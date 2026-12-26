@@ -59,7 +59,7 @@ const KINDS = [
 const kind = k => KINDS.find(x => x.k === k) ?? KINDS[8], kindOf = m => KINDS.find(x => x.moves.includes(m))?.k ?? 'other'
 const FINALS = [['2019, 12th World Open: Mikio Ueda and Aleksandr Eremenko', 'https://www.youtube.com/watch?v=q8TnNXEDdeA', ['Mikio Ueda', 'Aleksandr Eremenko']], ['2003, 8th World Open: Hitoshi Kiyama and Sergey Plekhanov', 'https://www.youtube.com/watch?v=sfEdmDvcnqM', ['Hitoshi Kiyama', 'Sergey Plekhanov']], ['1999, 7th World Open: Francisco Filho and Hajime Kazumi', 'https://www.youtube.com/watch?v=VmpC6Y1KR4E', ['Francisco Filho', 'Hajime Kazumi']]]
 // Our own fighter in 200 bouts against another like him, shares of all his blows (fighters/fights.mjs, 26 December)
-const OURS = { punch: 37, low: 8, middle: 0, high: 38, front: 12, spin: 5, knee: 0, other: 0 }
+const OURS = { punch: 36, low: 9, middle: 0, high: 38, front: 11, spin: 6, knee: 0, other: 0 }
 const [S, book, raw, body] = await Promise.all([load('./model.json'), get('./poses.json'), get('./model.json'), get('./body.json')]), T = theatre($('stage'), Object.assign(book, { stances: S.stances, body }))
 
 // Pictures on the buttons: one moment of each recording

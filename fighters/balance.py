@@ -3,8 +3,8 @@ Every named style meets others at random. The edge is a small factor on the blow
 import sys, json, pathlib, jax, jax.numpy as jnp, numpy as np, ring as R, train as T
 here = pathlib.Path(__file__).parent; NAMES = list(json.loads((here / 'styles.json').read_text())); n = len(NAMES); EACH = 24
 def meet(p, key, edge):
-    k1, k2, k3 = jax.random.split(key, 3); N = n * EACH; a = jnp.tile(jnp.arange(n), EACH); b = (a + jax.random.randint(k1, (N,), 1, n)) % n; s = R.start(k2, N); s['card'] = jnp.stack([R.BOOK[a], R.BOOK[b]], 1); s['edge'] = jnp.stack([edge[a], edge[b]], 1)
-    def f(c, k): s, over, won, ko, t = c; q = jax.random.categorical(k, T.logits(p, R.look(s), R.can(s))); m, i = R.step(s, q); new = i['done'] & ~over; return (m, over | i['done'], jnp.where(new, i['won'][:, 0], won), ko | (new & (m['hp'] <= 0).any(1)), t + ~over * R.DT), None
+    k1, k2, k3 = jax.random.split(key, 3); N = n * EACH; a = jnp.tile(jnp.arange(n), EACH); b = (a + jax.random.randint(k1, (N,), 1, n)) % n; s = R.start(k2, N); s['card'] = jnp.stack([R.BOOK[a], R.BOOK[b]], 1); s['edge'] = jnp.stack([edge[a] * R.PAR[a], edge[b] * R.PAR[b]], 1); s['lean'] = jnp.stack([R.LEANS[a], R.LEANS[b]], 1)
+    def f(c, k): s, over, won, ko, t = c; q = jax.random.categorical(k, T.logits(p, R.look(s), R.can(s), R.ways(s))); m, i = R.step(s, q); new = i['done'] & ~over; return (m, over | i['done'], jnp.where(new, i['won'][:, 0], won), ko | (new & (m['hp'] <= 0).any(1)), t + ~over * R.DT), None
     (s, over, won, ko, t), _ = jax.lax.scan(f, (s, jnp.zeros(N, bool), jnp.zeros(N), jnp.zeros(N, bool), jnp.zeros(N)), jax.random.split(k3, 452)); return a, b, won, ko.mean(), t.mean()
 meet = jax.jit(meet)
 def rates(p, key, edge, times): 

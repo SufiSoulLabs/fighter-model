@@ -17,7 +17,7 @@ Highest first. "Again when" says when to reach for it next time.
 | | What we did | What it gave | Again when |
 |---|---|---|---|
 | 1 | **Compared our fighters with counted real bouts** (`fights.mjs`) | Showed in a minute that our taekwondo struck 38 times a minute (real: 14 to 15) and that boxers kicked, while our own exam said 83% | Before believing any score of our own |
-| 2 | **Shifted habits without training** (`habits.mjs`, then `par.mjs`) | From 4 of 19 real numbers right to 72 of 82. About a minute for a few styles; a training takes an hour | A style does the right things too often or too seldom |
+| 2 | **Shifted habits without training** (`habits.mjs`, then `par.mjs`) | From 4 of 19 real numbers right to 82 of 94. About a minute for a few styles; a training takes an hour | A style does the right things too often or too seldom |
 | 3 | **Looked for raw data, not only papers** (Zenodo, figshare) | Kyokushin, Shotokan and Goju-ryu bodies (CC0), 20 karate bouts written down action by action | A style has no body or no counts |
 | 4 | **Took only the few MB we needed** out of huge sets | Two-person fights out of 350 GB; single karate files out of a 9.9 GB zip | Any set over 1 GB |
 | 5 | **GrappleMap**, drawn by hand, public domain | All locks and chokes on the ground and most throws, in one go | A throw, lock or hold is missing. List *every* piece first: we missed the standing wrist lock and the suplex at first |
@@ -166,8 +166,8 @@ A site that refuses or asks for proof that no robot reads is left alone, and the
 
 Anything else that fails is new.
 
-- `fights.mjs`: 9 of 75 numbers (run it to see which).
-- `words-check.mjs`: five odds between conditions (very drunk, slightly drunk, drunk karate, angry against calm boxer 10% instead of 15, champion against rookie 98%, just over the edge). Three failed before the made-up numbers went out; the last two are new since then. They wait with the conditions, but have to be right before those come back: one of them is 0%, and nobody may be without a chance.
+- `fights.mjs`: 12 of 94 numbers, and freestyle wrestling and jiu-jitsu still defend against nothing 56 times of 100 (run it to see which). `fair.mjs`: nobody.
+- `words-check.mjs`: one odd between conditions, 22% instead of at least 25. It waits with the conditions.
 - The master hides in one style; `choke` and `rise` are never used.
 
 ## Working with the owner

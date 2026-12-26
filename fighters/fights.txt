@@ -3,6 +3,7 @@
 # style | what | number, or from-to | whose fights | source
 #   what: blows = blows a minute for one fighter, defends = blocks and evasions a minute, feints = blows begun and taken back, a minute (they are not counted as blows), hand = % of blows that are punches, lands = % of blows that land, takedowns = tries a minute
 #         grab X+Y = % of the grabs that are ours X or Y; lock X = % of the chokes and joint locks; only X+Y = % of the punches, or of the kicks and knees, that are our moves X or Y; two kinds joined by + are taken together
+#         away = % of all defences made with the feet; guard X = % of block, duck, shin and sprawl that are X; steps, near, floor = % of the time stepping, within arm's reach, or with somebody on the ground; counters = % of the throws and holds that work which answer the other one's own try
 #         top = the blows used most, when nobody says how often (single moves; + between the first and the second)
 #         low (at the leg), middle (ribs and belly), high, front, knee, spin, sweep = % of the kicks and knees; straight, hook, upper = % of the punches
 boxing | blows | 20-21 | 79 bouts, elite amateur men | Davis 2015 pubmed.ncbi.nlm.nih.gov/24912199, 2018 pubmed.ncbi.nlm.nih.gov/30480653
@@ -12,6 +13,12 @@ boxing | hand | 100 | the rules | the rules
 boxing | straight | 61-65 | 61: 12 finals of the women's world championships 2023, 3881 punches. 65: 37 bouts of the same championships 2014, worked out by us from the averages of winners and losers. An older count of 40 men's bouts in Bosnia, before the rules changed in 2013, gave 48: more hooks then (Davis 2018 says the same) | pmc.ncbi.nlm.nih.gov/articles/PMC12452553 ; Thomas 2015, thesis, University of Chester, table 3 chesterrep.openrepository.com/server/api/core/bitstreams/82e801c9-7f7e-4c71-831f-17818f7e17d0/content
 boxing | hook | 32-34 | the same two | pmc.ncbi.nlm.nih.gov/articles/PMC12452553 ; Thomas 2015, thesis, University of Chester, table 3 chesterrep.openrepository.com/server/api/core/bitstreams/82e801c9-7f7e-4c71-831f-17818f7e17d0/content
 boxing | upper | 2-7 | the same two; 2 is what is left over in the second | pmc.ncbi.nlm.nih.gov/articles/PMC12452553 ; Thomas 2015, thesis, University of Chester, table 3 chesterrep.openrepository.com/server/api/core/bitstreams/82e801c9-7f7e-4c71-831f-17818f7e17d0/content
+boxing | away | 61-81 | 12 finals of the women's world championships 2023, 1456 defences, worked out by us from table 3 without the plain counterpunches: back, aside, round or pivoting, so with the feet; 61 the losers, 81 the winners | pmc.ncbi.nlm.nih.gov/articles/PMC12452553
+boxing | guard block | 43-65 | the same, of the defences that stay in place: parry against duck and slip; winners 43, losers 65 | pmc.ncbi.nlm.nih.gov/articles/PMC12452553
+boxing | guard duck | 35-57 | the same | pmc.ncbi.nlm.nih.gov/articles/PMC12452553
+boxing | guard shin | 0 | the same: its list of defences has none | pmc.ncbi.nlm.nih.gov/articles/PMC12452553
+boxing | guard sprawl | 0 | the same | pmc.ncbi.nlm.nih.gov/articles/PMC12452553
+boxing | steps | 34-37 | 26 elite men: 64, 69 and 63 s of a round stepping, of 180 to 185 | pmc.ncbi.nlm.nih.gov/articles/PMC5747423
 boxing | only straight | 34-36 | the same two: the straight punch of the front hand | pmc.ncbi.nlm.nih.gov/articles/PMC12452553 ; Thomas 2015, thesis, University of Chester, table 3 chesterrep.openrepository.com/server/api/core/bitstreams/82e801c9-7f7e-4c71-831f-17818f7e17d0/content
 kickboxing | hand | 49-63 | 63: 36 bouts, world level, low-kick rules. 49: K-1 rules | pubmed.ncbi.nlm.nih.gov/27197115 ; Gencoglu 2026 doi.org/10.6084/m9.figshare.31828759
 kickboxing | lands | 62-68 | K-1 rules, punches and kicks | Gencoglu 2026
@@ -26,6 +33,9 @@ kickboxing | sweep | .5 | the same: the six kinds counted already make 100, so h
 kickboxing | front | 10 | the same | Gencoglu 2026
 kickboxing | knee | 9 | the same | Gencoglu 2026
 kickboxing | spin | 1 | the same | Gencoglu 2026
+kickboxing | guard block | 89 | 96 fights of the K-1 Grand Prix 1995 to 2012, a fighter in a fight: blocks with the hands against punches 18.7, against leg attacks 5.3, against knees 2.0; shin 1.8; lean 1.4. The table shows only its 20 most used actions; steps back were not counted | pmc.ncbi.nlm.nih.gov/articles/PMC12977969
+kickboxing | guard shin | 6 | the same | pmc.ncbi.nlm.nih.gov/articles/PMC12977969
+kickboxing | guard duck | 5 | the same: leaning away stands for our duck | pmc.ncbi.nlm.nih.gov/articles/PMC12977969
 taekwondo | blows | 14-15 | finals of the world championships 2025 and the Chinese National Games 2025, 171 rounds, every action of one athlete timed: 2458 and 2300 kicks and punches in 171 and 156 minutes, a series taken as two (we worked it out). In 2005, before the electronic vests, it was 5 to 6 | pmc.ncbi.nlm.nih.gov/articles/PMC13438380
 taekwondo | feints | 1.5-1.9 | the same | pmc.ncbi.nlm.nih.gov/articles/PMC13438380
 taekwondo | defends | 2.9-3.4 | the same: blocks and evasions | pmc.ncbi.nlm.nih.gov/articles/PMC13438380
@@ -72,6 +82,9 @@ judo | grab hip | 24 | the same: 135 where he turns and stands on one leg (uchi-
 judo | grab trip | 17 | the same: 99 from the inside of the leg (o-uchi-gari, ko-uchi-gari) | Mayo and others 2019 pmc.ncbi.nlm.nih.gov/articles/PMC6409977, table 4
 judo | grab reap | 10 | the same: 56 (o-soto-gari and its kin) | Mayo and others 2019 pmc.ncbi.nlm.nih.gov/articles/PMC6409977, table 4
 judo | grab lift | 15 | the same: 84 without turning, on both feet (ura-nage, ushiro-goshi) | Mayo and others 2019 pmc.ncbi.nlm.nih.gov/articles/PMC6409977, table 4
+judo | near | 37 | 1332 women's bouts, all of 2016 and 2020: 74 s gripping of 200 s (71 coming near, 4 attacking, 4 defending, 47 on the ground) | pmc.ncbi.nlm.nih.gov/articles/PMC9760968
+judo | floor | 23 | the same | pmc.ncbi.nlm.nih.gov/articles/PMC9760968
+judo | counters | 17 | World Championships 2013: 130 of 754 throws that scored answered the other one's try; 33 of the tries and scores of the Japanese in 2010, named there | pmc.ncbi.nlm.nih.gov/articles/PMC6409977
 sumo | grab waist | 52 | 2131 bouts of all divisions, March 2024, how they were won: forced out by the belt (yorikiri and its kin) | Sumo Reference, table by M. P. Campbell sumostats.substack.com/p/haru-basho-2024-kimarite-high-level
 sumo | grab snap | 27 | the same: slapped or pulled down (hatakikomi, tsukiotoshi, hikiotoshi) | the same
 sumo | grab throw+hip | 19 | the same: thrown (the nage group) | the same

@@ -372,7 +372,7 @@
   "limb": "grab",
   "reach": 0.7,
   "height": 1.0,
-  "windup": 0.27,
+  "windup": 0.58,
   "speed": 3,
   "recover": 0.55,
   "cost": 16,

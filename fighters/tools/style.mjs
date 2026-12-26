@@ -1,0 +1,6 @@
+// One style on one line: what it does beside what real fighters did (ours/real), then its moves by how often. node fighters/tools/style.mjs boxing judo ...   Seconds, not minutes: use it while working on a style; fights.mjs is the whole test
+import { readFileSync } from 'fs'; import { open } from '../fighter.js'; import { count, limbs, table, PACE } from '../fights.mjs'
+const m = JSON.parse(readFileSync(new URL('../model.json', import.meta.url))), S = open(m), limb = limbs(m), R = table('fights.txt'), RATE = ['blows', 'defends', 'takedowns', 'feints']
+for (const s of process.argv.slice(2)) { const real = R.filter(r => r[0] === s && r[1] !== 'top'), g = count(S, limb, S.style(s), 40, 'g'), W = [...new Set([...real.map(r => r[1]), 'steps', 'near', 'floor', 'idle', 'lands', 'defends', 'takedowns', 'counters', 'length'])]
+  console.log(`${s}: ${W.map(w => { const r = real.find(r => r[1] === w); return `${w} ${(g(w) / (RATE.includes(w) ? PACE : 1)).toFixed(0)}${r ? '/' + r[2] : ''}` }).join(' | ')}`); const M = Object.entries(g.moves).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]), n = M.reduce((t, x) => t + x[1], 0)
+  console.log('  moves: ' + M.slice(0, 16).map(([k, v]) => `${k} ${(100 * v / n).toFixed(0)}%`).join(', ')) }

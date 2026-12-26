@@ -6,9 +6,9 @@ a difference of 1 wins 73%, 2 wins 88%, 3 wins 95%."""
 import sys, json, pathlib, jax, jax.numpy as jnp, numpy as np, optax, ring as R, train as T
 here = pathlib.Path(__file__).parent; N = 6144; SLIP = .4; DAY = .3
 def fight(p, key, card, edge, slip):
-    k2, k3 = jax.random.split(key); n = card.shape[0]; s = R.start(k2, n); s['card'], s['edge'] = card, edge * jnp.exp(DAY * jax.random.normal(jax.random.fold_in(key, 9), (n, 2)))   # good days and bad days
+    k2, k3 = jax.random.split(key); n = card.shape[0]; s = R.start(k2, n); s['lean'] = 0 * s['lean']; s['card'], s['edge'] = card, edge * jnp.exp(DAY * jax.random.normal(jax.random.fold_in(key, 9), (n, 2)))   # good days and bad days
     def f(c, k):
-        s, over, won = c; k1, k4 = jax.random.split(k); q = jax.random.categorical(k1, T.logits(p, R.look(s), R.can(s))); q = jnp.where(jax.random.uniform(k4, q.shape) < slip, R.WAIT, q)
+        s, over, won = c; k1, k4 = jax.random.split(k); q = jax.random.categorical(k1, T.logits(p, R.look(s), R.can(s), R.ways(s))); q = jnp.where(jax.random.uniform(k4, q.shape) < slip, R.WAIT, q)
         m, i = R.step(s, q); return (m, over | i['done'], jnp.where(i['done'] & ~over, i['won'][:, 0], won)), None
     return jax.lax.scan(f, (s, jnp.zeros(n, bool), jnp.zeros(n)), jax.random.split(k3, 452))[0][2]
 fight = jax.jit(fight)

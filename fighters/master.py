@@ -16,8 +16,8 @@ def bouts(p, q, key, may, heat, one):
     """may: the styles he is allowed. heat: how much he still tries things out. one: he is this single style all the time (-1: the master)"""
     k1, k2, k3 = jax.random.split(key, 3); s = R.start(k1, N); foe = WHO[jax.random.randint(k2, (N,), 0, len(WHO))]; day = jnp.exp(O.DAY * jax.random.normal(jax.random.fold_in(key, 9), (N, 2)))
     def leg(c, k):
-        s, over, won = c; a, b = jax.random.split(k); f = R.look(s)[:, 0][:, SEES]; pick = jax.random.categorical(a, jnp.where(may, value(q, f) / heat, -1e9)); pick = jnp.where(one >= 0, one, pick); s = dict(s, card=jnp.stack([B[pick], R.BOOK[foe]], 1), edge=jnp.stack([EDGE[pick], THEIRS[foe]], 1) * day); was = over
-        def f1(c, k): s, over, won = c; m, i = R.step(s, jax.random.categorical(k, T.logits(p, R.look(s), R.can(s)))); return (m, over | i['done'], jnp.where(i['done'] & ~over, i['won'][:, 0], won)), None
+        s, over, won = c; a, b = jax.random.split(k); f = R.look(s)[:, 0][:, SEES]; pick = jax.random.categorical(a, jnp.where(may, value(q, f) / heat, -1e9)); pick = jnp.where(one >= 0, one, pick); s = dict(s, card=jnp.stack([B[pick], R.BOOK[foe]], 1), lean=jnp.stack([R.LEANS[pick], R.LEANS[foe]], 1), edge=jnp.stack([EDGE[pick] * R.PAR[pick], THEIRS[foe] * R.PAR[foe]], 1) * day); was = over
+        def f1(c, k): s, over, won = c; m, i = R.step(s, jax.random.categorical(k, T.logits(p, R.look(s), R.can(s), R.ways(s)))); return (m, over | i['done'], jnp.where(i['done'] & ~over, i['won'][:, 0], won)), None
         c, _ = jax.lax.scan(f1, (s, over, won), jax.random.split(b, EVERY)); return c, (f, pick, ~was)
     (s, over, won), (f, pick, live) = jax.lax.scan(leg, (s, jnp.zeros(N, bool), jnp.zeros(N)), jax.random.split(k3, STEPS // EVERY)); y = jnp.where(over, (won + 1) / 2, jnp.where(s['hp'][:, 0] > s['hp'][:, 1], 1., 0.)); return f, pick, live, y, foe
 bouts = jax.jit(bouts)
