@@ -1,6 +1,19 @@
 // Two fighters as shadows on lit paper. The bodies come from recorded people (poses.json); steps, sway and the sash are worked out here.
 const S = [['upperarm', 'lowerarm', .058, .043], ['lowerarm', 'hand', .045, .034], ['thigh', 'calf', .092, .062], ['calf', 'foot', .064, .04], ['foot', 'ball', .045, .034]]
 const ease = k => k * k * (3 - 2 * k), clamp = (v, a, b) => Math.min(b, Math.max(a, v))
+/** How a style stands (stances.txt): the recorded guard, bent into its stance. The breath and bounce of the recorded man stay in it. l is behind, r in front */
+const mend = (ax, ay, cx, cy, l1, l2, side) => { const dx = cx - ax, dy = cy - ay, d = clamp(Math.hypot(dx, dy), .01, l1 + l2 - .002), a = (l1 * l1 - l2 * l2 + d * d) / 2 / d, e = Math.sqrt(Math.max(0, l1 * l1 - a * a)) * side, L = Math.hypot(dx, dy) || .01; return [ax + dx / L * a - dy / L * e, ay + dy / L * a + dx / L * e] }
+export function pose(q, I, v, t) {
+  const [drop, lean, front, back, weight, fx, fy, bx, by, bounce, sway, rate, wide, open] = v; if (!front) return
+  const X = j => I[j] * 3, len = (a, b) => Math.hypot(q[X(a)] - q[X(b)], q[X(a) + 1] - q[X(b) + 1], q[X(a) + 2] - q[X(b) + 2]), leg = ['l', 'r'].map(s => [len('thigh_' + s, 'calf_' + s), len('calf_' + s, 'foot_' + s)]), arm = ['l', 'r'].map(s => [len('upperarm_' + s, 'lowerarm_' + s), len('lowerarm_' + s, 'hand_' + s)])
+  const w = t * rate * 6.2832, sw = Math.sin(w), hop = bounce * Math.abs(Math.sin(w / 2)), hipX = weight + sway * .5 * sw, feet = { l: -back + (sway > .15 ? sway * .5 * sw : 0), r: front - (sway > .15 ? sway * .9 * Math.max(0, sw) : 0) }, reach = Math.max(Math.abs(feet.l - hipX), Math.abs(feet.r - hipX)), long = leg[0][0] + leg[0][1] - .01
+  const hipY = Math.min(.9 - drop + hop, .08 + Math.sqrt(Math.max(.05, long * long - reach * reach))), px = q[0], py = q[1], breath = (py - .88) * .3, a = (lean + sway * 40 * Math.cos(w)) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a)
+  for (const b in I) { if (/thigh|calf|foot|ball|hand|lowerarm/.test(b)) continue; const j = I[b] * 3, x = q[j] - px, y = q[j + 1] - py; q[j] = hipX + x * c + y * s; q[j + 1] = hipY + breath + y * c - x * s }
+  const nx = q[X('neck_01')], ny = q[X('neck_01') + 1]; { const h = X('Head'), g = Math.min(a, .35), L = Math.hypot(q[h] - nx, q[h + 1] - ny); q[h] = nx + Math.sin(g * .5) * L; q[h + 1] = ny + Math.cos(g * .5) * L }     // he looks at the other one, however low he bends
+  ;['l', 'r'].forEach((s, i) => { const T = X('thigh_' + s), K = X('calf_' + s), F = X('foot_' + s), B = X('ball_' + s); q[T] = hipX + (i ? .04 : -.04); q[T + 1] = hipY + breath + .02; q[F] = feet[s]; q[F + 1] = .08; q[B] = feet[s] + .14; q[B + 1] = .025; [q[K], q[K + 1]] = mend(q[T], q[T + 1], q[F], q[F + 1], ...leg[i], open && !i ? -1 : 1)
+    const S = X('upperarm_' + s), E = X('lowerarm_' + s), H = X('hand_' + s), live = .02 * Math.sin(w * .7 + i * 2); let hx = nx + (i ? fx : bx) + live, hy = ny + (i ? fy : by) + live * .6, dx = hx - q[S], dy = hy - q[S + 1], d = Math.hypot(dx, dy), m = arm[i][0] + arm[i][1] - .02; if (d > m) { hx = q[S] + dx / d * m; hy = q[S + 1] + dy / d * m }
+    q[H] = hx; q[H + 1] = hy; const o = mend(q[S], q[S + 1], hx, hy, ...arm[i], -1), p = mend(q[S], q[S + 1], hx, hy, ...arm[i], 1), low = o[1] < p[1] ? o : p, high = o[1] < p[1] ? p : o, z = wide * .35; q[E] = low[0] * (1 - z) + high[0] * z; q[E + 1] = low[1] * (1 - z) + high[1] * z })
+}
 export function theatre(canvas, book) {
   const g = canvas.getContext('2d'), I = Object.fromEntries(book.bones.map((b, i) => [b, i])), n = book.bones.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches
   let moves_ = {}, W = 0, H = 0, u = 1, wide = 1, cam = 0, ground = 0, paper, raf = 0, show = null, glow = { x: 0, y: 0, k: 0 }
@@ -17,7 +30,7 @@ export function theatre(canvas, book) {
   }
   let grow = 0; function limb(ax, ay, bx, by, r1, r2) { r1 += grow; r2 += grow; const d = Math.hypot(bx - ax, by - ay) || 1e-3, t = Math.atan2(by - ay, bx - ax), k = Math.acos(clamp((r1 - r2) / d, -1, 1)); g.beginPath(); g.arc(ax, ay, r1, t + k, t - k + 6.2832); g.arc(bx, by, r2, t - k, t + k); g.fill() }
   class Body {
-    constructor(i, card, sash) { this.i = i; this.dir = i ? -1 : 1; this.fat = 1 + .16 * card.weight; this.tall = 1 + .07 * card.size; this.p = new Float32Array(n * 3); this.q = new Float32Array(n * 3); this.from = null; this.mix = 1; this.clip = 'guard'; this.t = i * .7; this.feet = null; this.lean = 0; this.leanV = 0; this.x = 0; this.shift = 0; this.sash = sash ? Array.from({ length: 8 }, () => [0, 0, 0, 0]) : null; this.at = null }
+    constructor(i, card, sash) { this.i = i; this.st = book.stances?.[card.stance]?.v; this.dir = i ? -1 : 1; this.fat = 1 + .16 * card.weight; this.tall = 1 + .07 * card.size; this.p = new Float32Array(n * 3); this.q = new Float32Array(n * 3); this.from = null; this.mix = 1; this.clip = 'guard'; this.t = i * .7; this.age = i * .37; this.feet = null; this.lean = 0; this.leanV = 0; this.x = 0; this.shift = 0; this.sash = sash ? Array.from({ length: 8 }, () => [0, 0, 0, 0]) : null; this.at = null }
     play(clip, wind = .1, tail = .5, shift = 0) { this.keep(.11); this.clip = clip; this.t = 0; this.wind = wind; this.tail = tail; this.want = shift; if (clip !== 'guard') this.feet = null }
     keep(slow) { this.from = Float32Array.from(this.p); for (let k = 0; k < n; k++) this.from[k * 3] += this.shift / this.tall; this.shift = 0; this.mix = 0; this.slow = slow; this.duo = null }
     // Throws and holds: both bodies play one recording of two people. grab: the reach before it, both: from the moment he has hold
@@ -33,7 +46,7 @@ export function theatre(canvas, book) {
       else if (this.clip === 'felled' && this.down && this.t > this.down - .25) { this.down = 0; this.play('guard'); this.slow = .3; at('guard', 0, this.q) }
       else if (this.clip === 'felled') at('felled', this.t * 24, this.q)
       else { const w = this.wind, k = clamp(this.t / w, 0, 1); let f = k < 1 ? 3 * (k < .62 ? .5 * ease(k / .62) : .5 + .5 * ((k - .62) / .38) ** 2) : 3 + Math.max(0, this.t - w - .05) * 24; shift = this.want * (k < 1 ? ease(k) : clamp(1 - (this.t - w - .1) / .25, 0, 1)); if (this.t > w + this.tail || f >= m.length - 1) { this.play('guard'); at('guard', 0, this.q) } else at(this.clip, f, this.q) }
-      this.shift = shift; const q = this.q; if (this.clip === 'guard') this.step(dt, q)
+      this.shift = shift; const q = this.q; if (this.clip === 'guard') { if (this.st) pose(q, I, this.st, this.age += dt); this.step(dt, q) }
       const s = this.from ? ease(this.mix) : 1; for (let k = 0; k < n * 3; k++) this.p[k] = this.from ? this.from[k] * (1 - s) + q[k] * s : q[k]
       if (this.duo && !this.duo.reach) this.leanV = this.lean = 0; this.leanV += (-190 * this.lean - 17 * this.leanV) * dt; this.lean = clamp(this.lean + this.leanV * dt, -.8, .8)
     }
@@ -42,7 +55,7 @@ export function theatre(canvas, book) {
       const need = this.feet.map(f => Math.abs(this.x + this.dir * q[I['foot_' + f.s] * 3] - f.w)), busy = this.feet.some(f => f.t < 1), k = need[0] > need[1] ? 0 : 1
       if (!busy && need[k] > .15) Object.assign(this.feet[k], { t: 0, a: this.feet[k].w })
       for (const f of this.feet) { const j = I['foot_' + f.s] * 3, home = this.x + this.dir * q[j]; let up = 0; if (f.t < 1) { f.t = Math.min(1, f.t + dt / .17); f.w = f.a + (home - f.a) * ease(f.t); up = Math.sin(f.t * Math.PI) * .07 } const X = this.dir * (f.w - this.x), b = I['ball_' + f.s] * 3, h = I['thigh_' + f.s] * 3, c = I['calf_' + f.s] * 3, bx = q[b] - q[j], l1 = Math.hypot(q[h] - q[c], q[h + 1] - q[c + 1]), l2 = Math.hypot(q[j] - q[c], q[j + 1] - q[c + 1])
-        q[j] = X; q[j + 1] += up; q[b] = X + bx; q[b + 1] += up * .7; const dx = q[j] - q[h], dy = q[j + 1] - q[h + 1], d = Math.min(Math.hypot(dx, dy), l1 + l2 - .002) || .01, a = (l1 * l1 - l2 * l2 + d * d) / 2 / d, e = Math.sqrt(Math.max(0, l1 * l1 - a * a)); q[c] = q[h] + dx / d * a - dy / d * e; q[c + 1] = q[h + 1] + dy / d * a + dx / d * e }
+        q[j] = X; q[j + 1] += up; q[b] = X + bx; q[b + 1] += up * .7; const dx = q[j] - q[h], dy = q[j + 1] - q[h + 1], d = Math.min(Math.hypot(dx, dy), l1 + l2 - .002) || .01, a = (l1 * l1 - l2 * l2 + d * d) / 2 / d, e = Math.sqrt(Math.max(0, l1 * l1 - a * a)), o = this.st?.[13] && f.s === 'l' ? -1 : 1; q[c] = q[h] + dx / d * a - dy / d * e * o; q[c + 1] = q[h + 1] + dy / d * a + dx / d * e * o }
     }
     place(j) { const p = this.p, hipY = p[1], a = -this.lean * clamp((p[j * 3 + 1] - hipY + .05) / .35, 0, 1), c = Math.cos(a), s = Math.sin(a), z = p[j * 3], y = p[j * 3 + 1] - hipY; return [W / 2 + (this.x - cam + this.dir * (this.shift + (z * c + y * s) * this.tall + p[j * 3 + 2] * .1)) * u, ground - (hipY + y * c - z * s) * this.tall * u] }
     draw(dt, edge) {

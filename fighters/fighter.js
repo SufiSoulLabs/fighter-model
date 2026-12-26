@@ -19,7 +19,7 @@ export function open(model) {
     if (typeof from !== 'object') { const r = random(from), c = {}; for (const t of TRAITS) { const v = r(); c[t] = t === 'temper' || t === 'weight' || t === 'size' ? v * 2 - 1 : clamp(.5 + (v - .5) * 1.15 + (v - .5) ** 3, 0, 1) } const left = [...names]; c.favourites = [0, 0, 0].map(() => left.splice(Math.floor(r() * left.length), 1)[0]); return card({ name: String(from), ...c }) }
     const c = { name: from.name ?? 'fighter' }; for (const t of TRAITS) { const low = TRAITS.indexOf(t) > 5 ? -1 : 0, v = from[t] ?? (low ? 0 : .5); if (typeof v !== 'number' || !(v >= low && v <= 1)) throw new Error(`${t} must be a number from ${low} to 1`); c[t] = v }
     c.favourites = [...new Set(from.favourites ?? ['cross', 'round', 'hook'])]; if (c.favourites.length < 1 || c.favourites.length > 3) throw new Error('one to three favourites'); for (const f of c.favourites) if (!names.includes(f)) throw new Error(`no blow called ${f}. There are: ${names.join(', ')}`); for (const [k, low, high] of [['level', -5, 5], ['slip', 0, .4]]) { const v = from[k] ?? 0; if (typeof v !== 'number' || !(v >= low && v <= high)) throw new Error(`${k} must be a number from ${low} to ${high}`); c[k] = v }
-    if (from.edge != null && !(from.edge >= .1 && from.edge <= 8)) throw new Error('edge must be a number from 0.1 to 8'); if (from.edge != null) c.edge = from.edge; return c
+    if (from.edge != null && !(from.edge >= .1 && from.edge <= 8)) throw new Error('edge must be a number from 0.1 to 8'); if (from.edge != null) c.edge = from.edge; if (typeof from.stance === 'string') c.stance = from.stance; return c
   }
   // How strong its blows must be for the odds to come out as asked (odds.py): without this some characters win only by being who they are
   const even = c => { const o = model.odds; if (!o) return 1; let v = [...row(c), c.slip / o.slip]; o.net.forEach(({ w, b }, l) => { v = b.map((y, j) => { const s = v.reduce((t, x, i) => t + x * w[i][j], y); return l < o.net.length - 1 ? Math.tanh(s) : s }) }); return clamp(Math.exp((c.level - v[0]) / o.k), .15, 6) }
@@ -61,6 +61,6 @@ export function open(model) {
     return B
   }
   const style = n => { const k = String(n).toLowerCase(), S = model.styles ?? {}, f = S[k] ? k : Object.keys(S).find(x => S[x].aka?.includes(k)); if (!f) throw new Error(`no style called ${n}`); return card({ ...S[f], name: f }) }
-  return { styles: model.styles ?? {}, style, moves: names, actions: ACTS, card, bout, wants }
+  return { styles: model.styles ?? {}, stances: model.stances ?? {}, style, moves: names, actions: ACTS, card, bout, wants }
 }
 const PULLED = 5

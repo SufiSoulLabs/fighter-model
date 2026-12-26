@@ -1,0 +1,14 @@
+"""stances.txt -> `stance` of every style in styles.json, and stances.json for the drawing: python3 fighters/stances.py   (after styles.py)"""
+import json, pathlib
+h = pathlib.Path(__file__).parent; S = json.loads((h / 'styles.json').read_text()); B = json.loads((h / 'book/styles-book.json').read_text()); alias = {a: n for n, s in S.items() for a in (n, *s.get('aka', []))}; out, seen, odd = {}, {}, []
+for l in (h / 'stances.txt').read_text().splitlines():
+    if not l or l[0] == '#': continue
+    n, v, say, who = [x.strip() for x in l.split('|')]; v = [float(x) for x in v.split()]; assert len(v) == 14, l; out[n] = dict(v=v, say=say)
+    for w in who.split(', '):
+        k = alias.get(w)
+        if not k: odd.append(w); continue
+        assert k not in seen, f'{w}: {n} and {seen[k]}'; seen[k] = n
+BODY = {'hand', 'throw', 'kick', 'hold', 'knee', 'elbow', 'head', 'body'}; bare = [n for n in B if any(m['kind'] in BODY for m in B[n]['moves'])]
+print('not a name we know:', odd); print('styles of the body without a stance:', [n for n in bare if n not in seen]); print({n: list(seen.values()).count(n) for n in out})
+for n, s in S.items(): s.pop('stance', None); s |= {'stance': seen[n]} if n in seen else {}
+(h / 'styles.json').write_text(json.dumps(S, ensure_ascii=False, separators=(',', ':'))); (h / 'stances.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))

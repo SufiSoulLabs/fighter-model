@@ -76,6 +76,7 @@ A block does not stop a grab. Who is held can struggle (`out`): out sooner, but 
 
 | File | What it does |
 |---|---|
+| `stances.txt`, `stances.py` | how each style stands and moves between blows: 27 stances, built by us, tied to 212 styles |
 | `styles.txt`, `styles.py`, `words.js`, `words-check.mjs` | the style book, and plain words to a card |
 | `measure.py` | recorded blows to `moves.json` |
 | `ring.py`, `train.py`, `pack.py` | rules, training, `model.json` |
