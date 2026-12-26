@@ -66,7 +66,9 @@ Highest first. "Again when" says when to reach for it next time.
 
 **Turn a film into movement** (not proven yet)
 - [InstantHMR](https://github.com/Naturalpad-studio/InstantHMR), files from `momolesang/InstantHMR` on Hugging Face: only `instanthmr-medium-commercial-fit2.onnx` with `mhr-body.onnx`. People in the picture are found with `onnx-community/rfdetr_medium-ONNX` (Apache 2.0), as the usual way needs PyTorch, whose server is closed to us.
-- One try, 26 December: 70 pictures of the army's boxing film 963592 in 100 seconds. It ran out of time and had saved nothing, so we know neither the speed nor the quality. **Next try:** 8 pictures, the time of each step written down, saved after every picture, the body drawn beside the film. The owner is asked before each kind of run.
+- **Tried 26 December** (`measure/film.py`), 8 pictures out of 2 seconds of the army's boxing film 963592. It runs, slowly: about 8 seconds for each person in each picture, so 30 pictures of two people take about 8 minutes. An earlier try with 70 pictures was cut off at 100 seconds with nothing saved.
+- **Not good enough for a fighter's body from that film.** It finds everybody, trunk and direction look right, bones keep their length within 2 to 9%. But the fists come out lower than they are, one at the belly instead of the chin, and the whole body sits a little low. The legs were out of the picture or behind the referee: it guessed them, a knee jumping from 20 to 85 degrees and back, **and it does not say what it guessed**.
+- So choose the film first: whole body from head to foot, seen from the side, nobody in front, no big gloves, camera still. Not tried yet on such a film; only then do we know if this road works. The script was tidied after the run; its drawing part was tested again, the finding part not.
 - Fetch a film with `curl` first: ffmpeg does not get through the network here.
 
 ## Tools
@@ -79,7 +81,7 @@ Highest first. "Again when" says when to reach for it next time.
 | c3d | reading Vicon recordings | in use |
 | remotezip | single files out of a far zip | in use |
 | Playwright with Chromium | pictures and tests of the page | in use |
-| InstantHMR, RF-DETR | film to body | one try, no result |
+| InstantHMR, RF-DETR | film to body | runs; arms not good enough on the one film tried |
 | MediaPipe | body from a photo, for stances | planned, not tried on fights |
 | pyribs | evolving styles, later | top of its page read |
 | NightSkyEngine, Sakuga, BVH Motion Retargeter | into Unreal, Godot, other skeletons, later | tops of pages read |
