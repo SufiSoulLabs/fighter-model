@@ -40,7 +40,7 @@ export function describe(text, name = 'fighter', styles = {}) {
   let t = ' ' + String(text).toLowerCase().replace(/’/g, "'") + ' '; const card = { name }, heard = [], missing = [], add = []; let level = 0, slip = 0
   // the past is one piece of the sentence: from "history of" to the next comma or "and"
   const cut = BEFORE.exec(t); let past = ''; if (cut) { const rest = t.slice(cut.index), end = /[,.;!?\n]| but | and |(?<=\w{3} )who | with /.exec(rest.slice(cut[0].length)); past = rest.slice(0, end ? cut[0].length + end.index : undefined); t = t.replace(past, ' , ') }
-  t = bare(t).replace(/\bsumo( wrestl\w+| fighter)?\b/g, () => { missing.push('sumo (left out)'); return ' ' }); const found = find(t, styles), style = found?.[0]
+  t = bare(t).replace(/\b(mma|mixed martial arts?) master\b|\bmaster of (mma|mixed martial arts?)\b/, () => { Object.assign(card, { master: true, weight: 0, size: 0 }); heard.push('the MMA master, who changes between boxing, kickboxing, Muay Thai, wrestling, judo and jiu-jitsu'); return ' ' }).replace(/\bsumo( wrestl\w+| fighter)?\b/g, () => { missing.push('sumo (left out)'); return ' ' }); const found = find(t, styles), style = found?.[0]
   if (style) { const { names: _, stand, said, lacks, aka, edge, ...own } = styles[style]; Object.assign(card, own); heard.push(style); t = t.slice(0, found[2]) + ' ' + t.slice(found[2] + found[1].length) }
   t = t.replace(ARMS, w => { missing.push(w); return ' ' }).replace(/\b(likes? to |loves? to )?(uses?|fights? with|carries|with) +(a |an |two |his |her |their )?(?=[,.;]| and |$)/g, ' ')
   for (const part of t.split(/[,.;!?\n]| but | and (?=(?:he|she|they|it|when|if|once|goes|gets|then)\b)/)) {

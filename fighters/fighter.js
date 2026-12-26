@@ -23,6 +23,8 @@ export function open(model) {
     if (from.edge != null && !(from.edge >= .1 && from.edge <= 8)) throw new Error('edge must be a number from 0.1 to 8'); if (from.edge != null) c.edge = from.edge; if (typeof from.stance === 'string') c.stance = from.stance
     // lean: what the rules of his style forbid (-20) and how much more or less often than others he does something, from counted fights (habits.mjs)
     if (from.lean) { c.lean = {}; for (const [k, v] of Object.entries(from.lean)) { if (!ACTS.includes(k) && !EXTRA.includes(k)) throw new Error(`no move called ${k}`); if (typeof v !== 'number' || !(v >= -20 && v <= 16)) throw new Error(`lean ${k} must be a number from -20 to 16`); c.lean[k] = v } }
+    // master: he holds the styles of the MMA master (mma.py) and changes between them inside the bout
+    if (from.master) { if (!model.mma) throw new Error('this model has no master'); c.master = true }
     // par: evens out what the lean costs or gives, so that every style keeps a fair chance (par.mjs)
     if (from.par != null) { if (!(from.par >= .2 && from.par <= 5)) throw new Error('par must be a number from 0.2 to 5'); c.par = from.par } return c
   }
@@ -35,7 +37,11 @@ export function open(model) {
   function bout(a, b, seed = 1, gap = 1.8) {
     // Good days and bad days, as people have: the better one does not win every time. Not for a card that sets its own edge
     const r = random(seed), own = [a, b].map(c => c?.edge != null), l = random(`day ${seed}`), day = () => Math.exp((model.odds?.day ?? 0) * Math.sqrt(-2 * Math.log(1 - l())) * Math.cos(2 * Math.PI * l())), F = [a, b].map((c, i) => { c = card(c); return { card: c, row: row(c), lean: c.lean && [...ACTS, ...EXTRA].map(k => c.lean[k] ?? 0), able: moves.some(m => m.grab && !((c.lean?.[m.name] ?? 0) <= -20)), long: Math.max(...moves.filter(m => !m.floor && !((c.lean?.[m.name] ?? 0) <= -20)).map(m => m.reach)), body: body(c), x: (i ? 1 : -1) * gap / 2, phase: FREE, timer: 0, move: 0, hp: 100, stam: 100, since: 2, danger: 2, bluff: 2, grip: 0, sly: false, ans: false, edge: own[i] ? c.edge : even(c) * day() * (c.par ?? 1), ema: [.5, 1.2, .35, .4, .5, .2, .5] } }); for (const f of F) f.late = [seen(f), seen(f)]
-    const B = { fighters: F, t: 0, over: false, winner: null,
+    // The master: the same average body in every style, as strong in each as is fair. Which one now: how good each looks right now (mma.json), the better ones more often
+    const Q = model.mma, held = F.some(f => f.card.master) && Q.styles.map(s => { const c = card({ ...model.styles[s], name: s, weight: 0, size: 0 }), L = c.lean; return { name: s, stance: model.styles[s].stance, row: row(c), card: c, lean: [...ACTS, ...EXTRA].map(k => L?.[k] ?? 0), able: moves.some(m => m.grab && !((L?.[m.name] ?? 0) <= -20)), long: Math.max(...moves.filter(m => !m.floor && !((L?.[m.name] ?? 0) <= -20)).map(m => m.reach)), edge: even(c) * (c.par ?? 1) } }), luck = random(`style ${seed}`), days = F.map(f => own[F.indexOf(f)] ? 1 : f.edge / (even(f.card) * (f.card.par ?? 1)))
+    const pick = i => { if (F[i].style && luck() < (Q.stay ?? 0)) return false; const f = F[i], look = B.look(i); let x = Q.sees.map(k => look[k]); Q.net.forEach(([w, b], l) => { x = b.map((y, j) => { const s = x.reduce((t, v, n) => t + v * w[n][j], y); return l < Q.net.length - 1 ? Math.tanh(s) : s }) }); const v = Q.each.map(e => e.reduce((t, y, k) => t + y * (k < e.length - 1 ? x[k] : 1), 0) / Q.heat), top = Math.max(...v), p = v.map(y => Math.exp(y - top)); let u = luck() * p.reduce((s, y) => s + y, 0), k = p.findIndex(y => (u -= y) <= 0); if (k < 0) k = 0
+      const h = held[k], was = f.style; Object.assign(f, { style: h.name, stance: h.stance, row: h.row, lean: h.lean, able: h.able, long: h.long, edge: h.edge * days[i], card: { ...f.card, ...h.card, name: f.card.name, master: true }, body: body(h.card) }); return was !== h.name && h }
+    const B = { fighters: F, t: 0, n: 0, over: false, winner: null,
       look(i) { const f = F[i], o = F[1 - i], g = F[1].x - F[0].x, room = [F[0].x + WALL, WALL - F[1].x]; return [...seen(f), ...o.late[0], f.hp / 100, f.stam / 100, o.hp / 100, o.stam / 100, room[i] / 3, room[1 - i] / 3, g, f.timer * 2, clamp(f.since, 0, 2), ...f.ema, ...wants(f.card, f.hp), ...o.ema, ...f.row, clamp(f.danger, 0, 2)] },
       can(i) { const f = F[i], free = f.phase === FREE; return [true, free, free || (f.phase === HELD && f.stam >= 2), free, free, f.phase === WIND && f.timer > DT * 1.5, free, free, ...moves.map(m => free && f.stam >= m.cost && (!m.floor || F[1 - i].phase === DOWN))] },
       // What the habits add, right now. More often, but only where it makes sense: a favourite blow where it can reach, a block when he sees a blow coming.
@@ -47,7 +53,7 @@ export function open(model) {
       choose(i) { const l = think(B.look(i)), ok = B.can(i), way = F[i].lean; if (way) for (let j = HITS; j < ACTS.length; j++) if (way[j] <= -20) ok[j] = false      // forbidden is never
         B.ways(i).forEach((v, j) => { l[j] += v }); let top = -Infinity; ok.forEach((k, j) => { if (k) top = Math.max(top, l[j]) }); const p = ok.map((k, j) => k ? Math.exp(l[j] - top) : 0); let u = r() * p.reduce((s, v) => s + v, 0); for (let j = 0; j < p.length; j++) if (p[j] && (u -= p[j]) <= 0) return j; return 0 },
       step(by = {}) {
-        if (B.over) return []; const ev = [], act = [0, 1].map(i => { if (by[i] == null) { const go = B.choose(i); return F[i].card.slip && r() < F[i].card.slip ? 0 : go } const k = typeof by[i] === 'number' ? by[i] : ACTS.indexOf(by[i]); if (!(k in ACTS)) throw new Error(`no move called ${by[i]}`); return B.can(i)[k] ? k : 0 }), was = F.map(f => f.phase), N = [], pry = [0, 1].map(i => was[i] === HELD && act[i] === 2 && F[i].stam >= 2)
+        if (B.over) return []; const ev = []; F.forEach((f, i) => { if (f.card.master && B.n % Math.round(Q.every / DT) === 0) { const h = pick(i); if (h) ev.push({ who: i, what: 'style', style: h.name, stance: h.stance }) } }); B.n++; const act = [0, 1].map(i => { if (by[i] == null) { const go = B.choose(i); return F[i].card.slip && r() < F[i].card.slip ? 0 : go } const k = typeof by[i] === 'number' ? by[i] : ACTS.indexOf(by[i]); if (!(k in ACTS)) throw new Error(`no move called ${by[i]}`); return B.can(i)[k] ? k : 0 }), was = F.map(f => f.phase), N = [], pry = [0, 1].map(i => was[i] === HELD && act[i] === 2 && F[i].stam >= 2)
         F.forEach((f, i) => {
           const a = act[i], q = f.body.quick, n = N[i] = { from: f.phase, land: false }; n.hit = a >= HITS; n.pull = a === PULLED; n.squeeze = f.phase === HOLD ? f.grip * DT : 0; f.took = (f.took ?? 0) + n.squeeze; if (pry[0] || pry[1]) f.timer -= .1; if (pry[i]) f.stam -= 2; n.blk = a === 3; n.dck = a === 4; n.shn = a === 6; n.spr = a === 7
           if (n.hit) { f.sly = f.bluff < .75; f.ans = was[1 - i] === REST || f.danger < .55; f.move = a - HITS; f.phase = WIND; f.timer = moves[f.move].tell / q * (1 + TIRED * clamp(1 - f.stam / 50, 0, 1)); f.stam -= moves[f.move].cost; ev.push({ who: i, what: 'start', move: names[f.move], lands: f.timer }) }
@@ -75,6 +81,8 @@ export function open(model) {
     return B
   }
   const style = n => { const k = String(n).toLowerCase(), S = model.styles ?? {}, f = S[k] ? k : Object.keys(S).find(x => S[x].aka?.includes(k)); if (!f) throw new Error(`no style called ${n}`); return card({ ...S[f], name: f }) }
-  return { styles: model.styles ?? {}, stances: model.stances ?? {}, style, moves: names, actions: ACTS, card, bout, wants }
+  /** the fighter of six styles: school.bout(school.master(), school.style('judo')) */
+  const master = (name = 'mma master') => card({ name, master: true, weight: 0, size: 0 })
+  return { master, styles: model.styles ?? {}, stances: model.stances ?? {}, style, moves: names, actions: ACTS, card, bout, wants }
 }
 const PULLED = 5
