@@ -48,7 +48,7 @@ Numbers of different studies do not mix: each used another plate. Only compare i
 
 ## The condition
 
-- **Tired:** in one study tired boxers lost only about 4% of their punch force, their weakest punches 10% ([2025](https://pubmed.ncbi.nlm.nih.gov/41463652/)). In our ring a man without breath loses 40%. Next round: less loss of force, more loss of speed and attention.
+- **Tired:** in one study tired boxers lost only about 4% of their punch force, their weakest punches 10% ([2025](https://pubmed.ncbi.nlm.nih.gov/41463652/)). Twelve tired karate fighters answered 7 to 14% slower with fist and leg ([2023](https://pubmed.ncbi.nlm.nih.gov/36743962/)); seven tired taekwondo fighters kicked with less force but not measurably slower ([2017](https://pubmed.ncbi.nlm.nih.gov/27592682/)). In the ring up to 26 December a man without breath lost 40% of his force and no speed: wrong both ways. For the second training: 14% slower, 10% softer. How fast breath runs out and comes back is our own rule, nobody's number.
 - **Drunk:** balance and reaction suffer first, strength hardly ([review](https://pubmed.ncbi.nlm.nih.gov/16822341/)). No study of drunk fighters was found. So our drunk should react later and sway, not hit softer.
 
 ## Not found

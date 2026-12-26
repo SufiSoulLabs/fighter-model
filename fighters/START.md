@@ -21,9 +21,10 @@ Highest first. "Again when" says when to reach for it next time.
 | 3 | **Looked for raw data, not only papers** (Zenodo, figshare) | Kyokushin, Shotokan and Goju-ryu bodies (CC0), 20 karate bouts written down action by action | A style has no body or no counts |
 | 4 | **Took only the few MB we needed** out of huge sets | Two-person fights out of 350 GB; single karate files out of a 9.9 GB zip | Any set over 1 GB |
 | 5 | **GrappleMap**, drawn by hand, public domain | All locks and chokes on the ground and most throws, in one go | A throw, lock or hold is missing. List *every* piece first: we missed the standing wrist lock and the suplex at first |
-| 6 | **Tried rule changes on the trained model** before training again | Endless attackers fell from 94 to 63% in minutes | Something wins too often |
-| 7 | **Asked the owner once for all closed sites together** | Counts for Muay Thai, judo, sumo and wrestling the same day | Several sites are closed |
-| 8 | **Tried the owner's own example first** | Found in a minute what every test had missed | The owner describes a fighter |
+| 6 | **Tried rule changes on the trained model**, in a copy of the folder, before training again | Endless attackers fell from 94 to 63% in minutes. Second time: from 72 of 82 to 80 of 94 real counts before any training | Something wins too often, or before every training |
+| 7 | **Asked what each act answers,** not only how often it is done | 78 of 100 blocks were at nothing; no check had seen it | Before believing that a number is right |
+| 8 | **Asked the owner once for all closed sites together** | Counts for Muay Thai, judo, sumo and wrestling the same day | Several sites are closed |
+| 9 | **Tried the owner's own example first** | Found in a minute what every test had missed | The owner describes a fighter |
 
 **Gave little for the effort:** 48 GitHub searches (611 projects, about 30 worth opening; the list is in `repos.md`, so do not search again); more words for the condition of a fighter, before the styles themselves were real; stances made up from words, 27 of them, all thrown away; averages of fairness, which hid hopeless pairs.
 
