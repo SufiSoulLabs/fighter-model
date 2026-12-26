@@ -93,6 +93,7 @@ A block does not stop a grab. Who is held can struggle (`out`): out sooner, but 
 | `check.py`, `check.mjs`, `serve-check.mjs` | do the game's rules equal the training's; does the web side answer |
 | `exam.mjs` | does the card show in the fight |
 | `index.html`, `shadow.js`, `poses.json` | the test page: who is who |
+| `mma.txt` | the next milestone: what the MMA master must do, with sources |
 | `flesh.js`, `body.json`, `body.py`, `builds.txt` | a real human body on every fighter: MakeHuman's (CC0), as tall and heavy as the people of the style were measured. .1 ms a body |
 | `bones.py`, `measure/joints.py` | bones keep their length, knees bend one way; and the check of every move |
 | `measure/balance.mjs` | does each stance stand, or would he fall over; with the front foot's share beside real karateka on force plates (`measure/plates.py`) |

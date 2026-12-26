@@ -24,8 +24,9 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 
 - **Every style gets a fair chance; who the person is changes the odds.** Boxing against karate starts even. Drunk against calm does not, nor beginner against master: the odds are skewed, but the weaker one can still win. Mixing styles may change the odds too. Not rock, paper, scissors. "If we don't give every fighting style a fair chance then why even consider it."
 - **The master is the test that the model is complete.** One fighter who holds every style and answers each opponent with the right one. "Not because I want the model to be the greatest fighter but because if he is, it means our model is complete." He gets no extra strength, so the fair chance of every style stays: he is ahead only because he knows more, and he can still lose. Winning alone proves nothing, one good trick could do it: he must also win with moves out of many styles, and lose the edge when styles are taken away from him.
+- **The MMA master is the next milestone** (26 December: "Yes, make the MMA master the next milestone"). One fighter made of boxing, kickboxing, Muay Thai, wrestling, judo and jiu-jitsu, on the way to the full master, not instead of him. Why he comes first: six of the ten styles are his, and MMA fights are counted better than any other, so it can be proved. It brings two things forward: positions on the ground, and changing styles inside a fight, for him only. What done means, every number with its source: [mma.txt](mma.txt).
 - **Hand to hand first, weapons after.** "Leave the weapons for now. Let it come next when hand to hand is mastered." Said again the same day: "I want the model to master all forms of hand to hand contact. Then only next step arrived." Hand to hand is 1,293 of the 1,548 moves in the book. What *mastered* means is in the list below, ring 2.
-- **Later, not now:** mix and match styles; let styles evolve; work out how two styles would fight each other, and why one wins.
+- **Later, not now** (but for the MMA master, above)**:** mix and match styles; let styles evolve; work out how two styles would fight each other, and why one wins.
 - **From inside to outside.** "Prioritize what forms first." The to-do list follows that: nothing outer is polished while something inside it is missing.
 - Search widely before building: repositories, best practices, materials.
 - **The core is to master every hand-to-hand style, and nothing else until that is done.** Every style counts the same, boxing too. Said twice on 26 December.
@@ -40,7 +41,7 @@ For small game makers everywhere, not for one hero. Vesper is one person; this i
 
 ## Right now (26 December 2026)
 
-Working on **ten styles to the end**. Read this first if a chat was cut off.
+Working on **the MMA master** ([mma.txt](mma.txt)), and through him on the **ten styles to the end**. Read this first if a chat was cut off.
 
 **The ten** (the owner, 26 December: "go for ten complete styles first"): boxing, kickboxing, Muay Thai, taekwondo, Shotokan, Kyokushin, judo, freestyle wrestling, Brazilian jiu-jitsu, sumo. Chosen because the most real material exists for them. What *complete* means, what we have and what is missing, line by line: [ten.txt](ten.txt). `python3 tools/known.py` counts it. **First count: of 50 boxes 4 yes, 34 partly, 12 no; no style complete (32 and 14 in the morning).** Of their 104 moves 68 can be seen (58 of 103 before).
 

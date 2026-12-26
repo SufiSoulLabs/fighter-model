@@ -47,7 +47,7 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 
 **How we know that this is true:** on 26 December a fresh copy was followed with nothing else at hand. Moves, bodies, styles, stances and model came out the same to the last byte. It also showed what was missing: one script that ran only on our machine, and four tools we used every day and had never saved. All are in now. The recordings came last and failed: the script did not know where the Kyokushin ones live. Mended, and then `clips.json` and `matched.json` came out the same too. **Do it again before every big step, and whenever somebody says the handbook is complete:** `bash fighters/tools/rebuild.sh WORK PYTHON` does all of it and says `same` or `BAD` for each file. Where you have to ask or guess, the handbook is wrong: mend it there and then.
 
-**What the floor is not yet.** To go higher, start here and not with what already works: [ten.txt](ten.txt) says box by box what the ten styles miss; *Known to fail today*, at the end, what is wrong; *Right now* in [PLAN.md](PLAN.md) what comes next.
+**What the floor is not yet.** To go higher, start here and not with what already works: [mma.txt](mma.txt) is the next milestone, [ten.txt](ten.txt) says box by box what the ten styles miss; *Known to fail today*, at the end, what is wrong; *Right now* in [PLAN.md](PLAN.md) what comes next.
 
 **The three pages the owner uses** (private; ask for the live version before changing one, and change only what changed):
 | Page | Files |
