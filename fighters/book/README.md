@@ -1,6 +1,6 @@
 # Book of fighting styles
 
-272 real styles, 1,547 moves by name, each with what it is in plain words. Read it as a page: `index.html`. For a program: `book.json`, one style on a line.
+272 real styles, 1,548 moves by name, each with what it is in plain words. Read it as a page: `index.html`. For a program: `book.json`, one style on a line.
 
 | File | What |
 |---|---|
@@ -16,16 +16,16 @@
 
 ## The movements
 
-On the page, a move with an arrow can be watched: 90 movements, tied to 749 of the 1,547 moves in 213 styles. 38 show two people. 60 were recorded from real people, **28 throws, locks and chokes were drawn by hand** after named teachers, and the page says so each time.
+On the page, a move with an arrow can be watched: 103 movements, tied to 641 of the 1,548 moves in 198 styles. **37 throws, holds, locks, chokes and ground positions were drawn by hand** after named teachers, and the page says so each time.
 
 | | Moves | What it means |
 |---|---|---|
 | own | 14 | done by a person who practises that style (Shotokan karate, tai chi, kyokushin) |
-| same | 127 | the same move, by another fighter |
-| drawn | 54 | the same move, drawn by hand after a teacher; the speed is a guess |
+| same | 128 | the same move, by another fighter |
+| drawn | 63 | the same move, drawn by hand after a teacher; the speed is a guess |
 | built | 26 | nobody recorded it: a recorded body, moved by us the way [research](../science.md) measured it (headbutt, palm strike) |
-| like | 414 | only an example: the book's entry is general, or the move is close |
-| none | 912 | nothing to watch |
+| like | 410 | only an example: the book's entry is general, or the move is close |
+| none | 907 | nothing to watch |
 
 **Checked one by one on 26 December 2026:** all 480 examples were read against what the book says. 114 showed another movement and are out ([reject.txt](reject.txt), each with its reason; `match.py` keeps them out). 48 more had been called the same or drawn move and are now only examples (general joint locks, general low kicks, Thai shin kicks). Judged by us, not by anybody who trains.
 

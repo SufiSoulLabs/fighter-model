@@ -1,5 +1,15 @@
 # Which recording goes with which move. The first line that fits wins. kind : pattern on "name: what it is" > recording, or - when we have none.
 # A ~ before the recording: only an example, because the book's entry is a general heading ("Kicks: low") or the move is close but not the same.
+throw: ^O uchi gari: hooks the inner leg from inside$ > d-ouchi
+throw: ^Leg: both legs or one$ > d-double
+throw: ^Takedown: to the mat$ > d-single
+hold: ^Pin: shoulders down$ > d-cement
+throw: ^Takedowns: to the ground quickly$ > d-double2
+movement: ^Guard: on the back, legs control$ > d-guard
+movement: ^Guard passing: gets past the legs$ > d-pass
+movement: ^Sweeps: from under to on top$ > d-sweep
+hold: ^Side control: across the chest$ > d-side
+hold: ^Juji gatame: arm lock across the body$ > d-juji
 hold: ^(Joint locks?: (after the block|from jujutsu|from jujitsu|from a grab|from the turn|arm lock|wrist, elbow|wrist and elbow|elbow and shoulder|any joint|close)|Joint-locking: from|Joint locking: (controls|wrist and arm|five)|Joint-locks: arm|Joint manipulations: wrist|Joint: arm lock|Kansetsu-gyakutori|Ude-dori|Armlocks: standing|Kuncian|Lock: (seize|folds)|Qin na: seize|Chin na: seize|Locking: wrist and elbow) > ~d-lock
 hold: ^(Wristlocks|Joint locks: wrist$|Nikyo|Sankyo|Ikkyo|Ikkajo|Break|Seizing: joints|Joint-breaking|Self-defense techniques: twelve|Qin-na|Gataputtu|Jujutsu: locks|Dumog: pushes) > ~d-lock
 throw: ^(Throws: from (a wrist|the) lock|Throwing: from the lock) > d-lockthrow
@@ -9,7 +19,8 @@ throw: ^Suplex: lifts$ > d-suplex
 hand: ^Punches: to body and chest, bare$ > ky-punch
 kick: ^Inner and outer leg: to the thigh, inside and out$ > ky-low
 kick: ^Head: high roundhouse$ > ky-high
-stance: ^Orthodox > guard
+stance: ^Orthodox: left side in front$ > orthodox
+stance: ^Southpaw: right side in front$ > guard
 stance: ^Upright: (tall stance|planted)|^Stance: half side on > ~guard
 stance: ^Peek-a-boo > cover
 stance: ^Bow stance|^Zenkutsu > k-long

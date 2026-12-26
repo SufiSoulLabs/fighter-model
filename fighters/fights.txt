@@ -1,5 +1,5 @@
 # What real fighters did in real bouts, counted by somebody else. ONLY COUNTED NUMBERS, each with its source: how a style thinks is judged against these, not against our own idea of it.
-# ONE SOURCE each, so not yet sure (START.md, question 3), except: boxing blows and defends (two studies, same author), kickboxing hand, taekwondo hand (two studies), point karate hand and lands (an older count disagrees on hand).
+# ONE SOURCE each, so not yet sure (START.md, question 3), except: boxing blows and defends (two studies, same author), straight, hook and upper (two studies), kickboxing hand, straight, hook, upper, taekwondo hand (two studies), point karate hand and lands (an older count disagrees on hand).
 # style | what | number, or from-to | whose fights | source
 #   what: blows = blows a minute for one fighter, defends = blocks and evasions a minute, feints = blows begun and taken back, a minute (they are not counted as blows), hand = % of blows that are punches, lands = % of blows that land, takedowns = tries a minute
 #         grab X+Y = % of the grabs that are ours X or Y; lock X = % of the chokes and joint locks; only X+Y = % of the punches, or of the kicks and knees, that are our moves X or Y; two kinds joined by + are taken together
@@ -9,11 +9,16 @@ boxing | blows | 20-21 | 79 bouts, elite amateur men | Davis 2015 pubmed.ncbi.nl
 boxing | defends | 2.5-3.6 | the same | the same
 boxing | lands | 23-33 | elite amateur, losers and winners | pubmed.ncbi.nlm.nih.gov/29287064
 boxing | hand | 100 | the rules | the rules
+boxing | straight | 61-65 | 61: 12 finals of the women's world championships 2023, 3881 punches. 65: 37 bouts of the same championships 2014, worked out by us from the averages of winners and losers. An older count of 40 men's bouts in Bosnia, before the rules changed in 2013, gave 48: more hooks then (Davis 2018 says the same) | pmc.ncbi.nlm.nih.gov/articles/PMC12452553 ; Thomas 2015, thesis, University of Chester, table 3 chesterrep.openrepository.com/server/api/core/bitstreams/82e801c9-7f7e-4c71-831f-17818f7e17d0/content
+boxing | hook | 32-34 | the same two | pmc.ncbi.nlm.nih.gov/articles/PMC12452553 ; Thomas 2015, thesis, University of Chester, table 3 chesterrep.openrepository.com/server/api/core/bitstreams/82e801c9-7f7e-4c71-831f-17818f7e17d0/content
+boxing | upper | 2-7 | the same two; 2 is what is left over in the second | pmc.ncbi.nlm.nih.gov/articles/PMC12452553 ; Thomas 2015, thesis, University of Chester, table 3 chesterrep.openrepository.com/server/api/core/bitstreams/82e801c9-7f7e-4c71-831f-17818f7e17d0/content
+boxing | only straight | 34-36 | the same two: the straight punch of the front hand | pmc.ncbi.nlm.nih.gov/articles/PMC12452553 ; Thomas 2015, thesis, University of Chester, table 3 chesterrep.openrepository.com/server/api/core/bitstreams/82e801c9-7f7e-4c71-831f-17818f7e17d0/content
 kickboxing | hand | 49-63 | 63: 36 bouts, world level, low-kick rules. 49: K-1 rules | pubmed.ncbi.nlm.nih.gov/27197115 ; Gencoglu 2026 doi.org/10.6084/m9.figshare.31828759
 kickboxing | lands | 62-68 | K-1 rules, punches and kicks | Gencoglu 2026
-kickboxing | straight | 56 | K-1 rules, orthodox fighters | Gencoglu 2026
-kickboxing | hook | 37 | the same | Gencoglu 2026
-kickboxing | upper | 4.5 | the same | Gencoglu 2026
+kickboxing | straight | 56-62 | 56: K-1 rules, orthodox fighters. 62: K-1 Grand Prix 1995 to 2012, 96 fights, the punches among its 20 most used actions, added up by us | Gencoglu 2026 ; pmc.ncbi.nlm.nih.gov/articles/PMC12977969
+kickboxing | hook | 36-37 | the same two | Gencoglu 2026 ; pmc.ncbi.nlm.nih.gov/articles/PMC12977969
+kickboxing | only straight | 38 | the second one: the straight punch of the front hand | pmc.ncbi.nlm.nih.gov/articles/PMC12977969
+kickboxing | upper | 3-4.5 | the same two | Gencoglu 2026 ; pmc.ncbi.nlm.nih.gov/articles/PMC12977969
 kickboxing | low | 68 | the same | Gencoglu 2026
 kickboxing | middle | 10 | the same | Gencoglu 2026
 kickboxing | high | 3 | the same | Gencoglu 2026

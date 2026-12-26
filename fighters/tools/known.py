@@ -10,3 +10,10 @@ print('does: favourites', len(fav), '| the same move', len(fav) - len(ours) - le
 print('does: styles with a move done by somebody of the style', sum(any(v[1] == 'own' for v in M.get(n, {}).values()) for n in bare), '| all three favourites are the same move', sum(not S[n]['stand'] for n in bare))
 print('thinks: counted in real fights', sum(n in counted for n in bare), '| rules only', sum(n in rows('rules.txt') and n not in counted for n in bare), '| a page says something', sum(bool(S[n]['said']) and n not in counted for n in bare), '| nothing', sum(not S[n]['said'] and n not in counted and n not in rows('rules.txt') for n in bare))
 good = [n for n in bare if n in counted and 'stance' in S[n]]; print('stance and counts both:', good)
+print('\nTHE TEN (ten.txt says what yes means and what is missing; "does" is worked out here)'); T, C = {}, rows('favourites.txt')
+for l in (h / 'ten.txt').read_text().splitlines():
+    if l and l[0] != '#': n, w, y, *_ = [x.strip() for x in l.split('|')]; assert y in ('yes', 'partly', 'no') and w in ('stands', 'moves', 'defends', 'thinks') and n in B, l; T.setdefault(n, {})[w] = y
+for n, t in T.items():
+    seen = [M.get(n, {}).get(str(i), ['', 'like'])[1] in ('own', 'same', 'drawn') for i in range(len(B[n]['moves']))]; t['does'] = 'yes' if all(seen) and n in C else 'no' if not any(seen) else 'partly'; assert (t['stands'] == 'yes') == ('stance' in S[n]), n
+    print(f'{n:22}', *(f'{w} {t[w]:7}' for w in ('stands', 'moves', 'does', 'defends', 'thinks')), f'| {sum(seen)} of {len(seen)} moves to be seen | not yet: ' + ', '.join(m['name'] for m, s in zip(B[n]['moves'], seen) if not s))
+A = [y for t in T.values() for y in t.values()]; print('of', len(A), 'boxes: yes', A.count('yes'), '| partly', A.count('partly'), '| no', A.count('no'), '| complete styles', sum(set(t.values()) == {'yes'} for t in T.values()))

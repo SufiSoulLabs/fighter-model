@@ -17,7 +17,7 @@ Highest first. "Again when" says when to reach for it next time.
 | | What we did | What it gave | Again when |
 |---|---|---|---|
 | 1 | **Compared our fighters with counted real bouts** (`fights.mjs`) | Showed in a minute that our taekwondo struck 38 times a minute (real: 14 to 15) and that boxers kicked, while our own exam said 83% | Before believing any score of our own |
-| 2 | **Shifted habits without training** (`habits.mjs`, then `par.mjs`) | From 4 of 19 real numbers right to 66 of 75. About a minute for a few styles; a training takes an hour | A style does the right things too often or too seldom |
+| 2 | **Shifted habits without training** (`habits.mjs`, then `par.mjs`) | From 4 of 19 real numbers right to 70 of 80. About a minute for a few styles; a training takes an hour | A style does the right things too often or too seldom |
 | 3 | **Looked for raw data, not only papers** (Zenodo, figshare) | Kyokushin, Shotokan and Goju-ryu bodies (CC0), 20 karate bouts written down action by action | A style has no body or no counts |
 | 4 | **Took only the few MB we needed** out of huge sets | Two-person fights out of 350 GB; single karate files out of a 9.9 GB zip | Any set over 1 GB |
 | 5 | **GrappleMap**, drawn by hand, public domain | All locks and chokes on the ground and most throws, in one go | A throw, lock or hold is missing. List *every* piece first: we missed the standing wrist lock and the suplex at first |
@@ -40,7 +40,7 @@ Highest first. "Again when" says when to reach for it next time.
 9. **Look at what a group holds before quoting its number,** and at the year: taekwondo of 2005 is another sport than that of 2025.
 10. **What is used twice goes into the repository the same day.** The trained brain itself was found only on a machine that gets wiped. It is `brain.npz` now.
 
-**How far are we?** `python3 tools/known.py`, not a feeling.
+**How far are we?** `python3 tools/known.py`, not a feeling. Its last part is the ten styles we finish first; what is missing for each stands in [ten.txt](ten.txt).
 
 ## Is the material itself right?
 
@@ -63,7 +63,7 @@ The owner, 26 December: "The material you refer matters also doesn't it. What if
 | Counts from real fights (75) | Nearly all one source | Marked in fights.txt, a second source still to be found |
 | Punches of Shotokan and Goju-ryu | One person each | Known, more people still to be found |
 
-It cost nothing in the ring: 66 of 75 real counts match (65 before), all 17 fitted styles win 45 to 59%. **A picture and a move are two questions:** when a bad picture went, Muay Thai lost its round kick at first. The move stays if the book names it; only the picture goes.
+It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fitted styles won 45 to 59%. **A picture and a move are two questions:** when a bad picture went, Muay Thai lost its round kick at first. The move stays if the book names it; only the picture goes.
 
 ## Recipes
 

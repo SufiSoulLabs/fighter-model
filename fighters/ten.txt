@@ -1,0 +1,49 @@
+# TEN STYLES TO THE END, before anything spreads to the others (the owner, 26 December 2026). Chosen because the most real material exists for them, not because they matter more.
+# A style is COMPLETE when all five say yes, and then somebody who trains it has looked. What yes means:
+#   stands  = stance and guard measured on, or drawn by, somebody skilled in the style, and our figure stands so
+#   moves   = steps and distance measured or counted in that style, and our fighter does the same
+#   does    = every blow, throw and hold on its page can be seen as that very move (recorded or drawn after a teacher, not "a close one"), and the three used most come from a count. tools/known.py works this one out by itself
+#   defends = the same for its defences, and how often they are used is counted
+#   thinks  = how often he attacks and with what, from two sources that do not contradict each other, and our fighter fits them
+# partly = something real is there. no = nothing; then we do not guess.
+# style | what | yes, partly, no | what we have | what is missing
+boxing | stands | no | nobody published it: five papers with filmed boxers read, none gives the width of the feet or the guard | three boxers filmed or measured standing ready
+boxing | moves | partly | 26 elite men: in a round of 3 minutes 64 s stepping, 57 s bouncing, 11 s in the clinch, 24 s with the guard down (pmc.ncbi.nlm.nih.gov/articles/PMC5747423, round 1). Not used by the ring yet | distances; goes in with the next training
+boxing | defends | partly | slip and duck recorded; 2.5 to 3.6 a minute. Which ones: stepping back most (38 of 100 with a blow after it 15, 12), parry 4 to 10, duck 4 to 5 (women's finals 2023, PMC12452553) | parry has no recording; the brain does not step back as a defence
+boxing | thinks | partly | speed from two studies, kinds of punches from two that agree | our fighter still jabs too little and hits too often
+kickboxing | stands | no | nothing read gives it. The KickCap recordings (CC BY 4.0, osf.io/pqnw5) would, but a person has to download them | KickCap
+kickboxing | moves | no | nothing | KickCap
+kickboxing | defends | partly | cover, slip and shin recorded. 96 fights of the K-1 Grand Prix, 1995 to 2012: blocks against punches 19 a fight, against leg attacks 5, against knees 2, lifted shin about 2, leans 1 (PMC12977969) | our fighter has not been set to these
+kickboxing | thinks | partly | two counts agree on straight punches, hooks and uppercuts, and our fighter fits them | how many blows a minute
+muay thai | stands | no | nothing read gives it | a Thai boxer measured standing ready
+muay thai | moves | no | nothing | the same
+muay thai | defends | partly | lifted shin recorded; 56 defences a bout | which ones; the shared cover is not a Thai one
+muay thai | thinks | partly | one good count, 16 Thai champions | a second count
+taekwondo | stands | no | nothing read gives numbers | a competitor measured standing ready
+taekwondo | moves | partly | finals of the world championships 2025: they stand still 1370 times for .8 s, bounce 1052 times for .8 s (PMC13438380). Not used by the ring yet | distances
+taekwondo | defends | partly | 2.9 to 3.4 a minute counted | its own blocks: ours are shared ones
+taekwondo | thinks | partly | speed, feints, kinds of kicks, one study each; punches two | a second count of the kicks
+shotokan | stands | yes | 7 karateka measured | 
+shotokan | moves | no | the recordings of its forms hold real steps, not measured yet | measure them
+shotokan | defends | partly | three blocks, two of them by somebody of the style | how often: no count of Shotokan fights. Counts of point karate are not counts of Shotokan
+shotokan | thinks | no | one quoted page | counts
+kyokushin | stands | yes | a 2nd dan recorded ready before an opponent, 5 adults measured | 
+kyokushin | moves | partly | speeds and distances of 6 to 8 adults measured (PLAN.md). Not used by the ring yet | goes in with the next training
+kyokushin | defends | partly | four defences recorded, each against its attack | against the spinning kick; how often
+kyokushin | thinks | partly | rules, and which two blows are used most | counts (the page "Count a fight")
+judo | stands | no | only a grip without a jacket, drawn; that is not a judo stance | natural and defensive posture measured on a judoka
+judo | moves | partly | 1332 women's bouts, all bouts of 2016 and 2020: 71 s coming near, 74 s gripping, 4 s attacking, 4 s defending, 47 s on the ground (PMC9760968). Not used by the ring yet | steps while gripping
+judo | defends | no | nothing | how a judoka blocks a throw
+judo | thinks | partly | one count of tries, 646 | a second count
+freestyle wrestling | stands | yes | 3 elite wrestlers measured, feet and hands drawn after Ben Askren | 
+freestyle wrestling | moves | partly | double leg: the shortest took .37 s from start to contact (PMC7739678) | distance and steps
+freestyle wrestling | defends | partly | sprawl drawn after a teacher | how often; other defences
+freestyle wrestling | thinks | partly | what scores, one report. Points are not tries | a count of tries
+brazilian jiu-jitsu | stands | yes | drawn by a grappler | 
+brazilian jiu-jitsu | moves | partly | 422 observations of women, by phase: on the feet about 10 s, guard about 85 s, side control 45 s, mount 35 s, attacking 35 s (PMC9969123, medians by weight, rounded by us). Not used by the ring yet | going from one hold to the next: the ring knows no positions
+brazilian jiu-jitsu | defends | no | about 3 defences a bout counted (the same) | what they are; nothing to watch
+brazilian jiu-jitsu | thinks | partly | one count, of what finished | a count of tries
+sumo | stands | no | no measured crouch found | shikiri measured on a rikishi
+sumo | moves | no | nothing | the same
+sumo | defends | no | nothing | the same
+sumo | thinks | partly | how 2131 bouts were won. Wins are not tries | a second count

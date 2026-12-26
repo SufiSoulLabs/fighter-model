@@ -1,6 +1,10 @@
 {
 "boxing": {
 "0": [
+"orthodox",
+"same"
+],
+"1": [
 "guard",
 "same"
 ],
@@ -894,15 +898,19 @@
 "d-osoto",
 "drawn"
 ],
-"9": [
-"d-scarf",
+"5": [
+"d-ouchi",
 "drawn"
 ],
 "10": [
-"d-armbar",
+"d-scarf",
 "drawn"
 ],
 "11": [
+"d-juji",
+"drawn"
+],
+"12": [
 "d-choke",
 "drawn"
 ]
@@ -2173,12 +2181,12 @@
 },
 "freestyle wrestling": {
 "0": [
-"w-legs",
-"like"
+"d-double",
+"drawn"
 ],
 "1": [
-"w-down",
-"like"
+"d-single",
+"drawn"
 ],
 "2": [
 "d-suplex",
@@ -2189,8 +2197,8 @@
 "drawn"
 ],
 "5": [
-"d-scarf",
-"like"
+"d-cement",
+"drawn"
 ]
 },
 "catch wrestling": {
@@ -2613,8 +2621,16 @@
 },
 "brazilian jiu-jitsu": {
 "0": [
-"w-down",
-"like"
+"d-double2",
+"drawn"
+],
+"1": [
+"d-guard",
+"drawn"
+],
+"2": [
+"d-pass",
+"drawn"
 ],
 "3": [
 "d-mount",
@@ -2638,6 +2654,14 @@
 ],
 "8": [
 "d-kimura",
+"drawn"
+],
+"9": [
+"d-side",
+"drawn"
+],
+"10": [
+"d-sweep",
 "drawn"
 ]
 },
