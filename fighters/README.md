@@ -4,7 +4,7 @@
 
 One small model that gives any number of game fighters a style of their own. It decides what a fighter does ten times a second. A **card** says who the fighter is: no new training for a new fighter.
 
-It was trained here, from nothing, by fighting itself. It has seen no film. The reach, height and speed of its 22 blows were measured from recorded people in `library/motion/fights.json`.
+It was trained here, from nothing, by fighting itself. It has seen no film. The reach, height and speed of its 47 moves were measured from recorded people in `library/motion/fights.json` and the clips in `book/`; throws and holds partly from drawings.
 
 ## Use it in a game
 
@@ -91,20 +91,22 @@ Train again: `pip install jax optax numpy`, then `python fighters/train.py model
 
 ## Exam
 
-`node fighters/exam.mjs` gives the numbers for the model in the folder. This one, 26 December 2026, trained on the style book:
+`node fighters/exam.mjs` gives the numbers for the model in the folder. This one, 26 December 2026, 47 moves with throws, holds and locks, 1,000 rounds:
 
 | Question | Answer |
 |---|---|
-| Does behaviour follow the card? (1 is perfectly) | blows a second .94, chains .95, feints .97, blocks not ducks .97, answers .83, distance .60 |
-| Does it throw its favourites? | 71%, by chance 14% |
-| Three bouts watched, which of the 377 is it? | right first 52%, among five 80%, among twenty 94% |
-| Against simple opponents | one blow over and over 77% won, block and poke 95%, pressing anything 78% |
-| Fair on average? | 85% of the 272 styles win 30 to 70% (`balance.py`, 192 bouts each). Weakest: schwingen 12%, vale tudo 17%. Strongest: juttejutsu 79% |
-| Odds as asked? (`odds.py`, cards it never met) | asked 73%, won 72%; asked 88%, won 85%; asked 95%, won 90% |
-| Drunk against calm, both boxers | the drunk wins 25% |
-| Fair pair by pair? (40 styles, 780 pairs, 32 bouts each) | **not yet:** 54% of pairs are 7 to 3 or closer, 12% are 9 to 1 or worse |
+| Does behaviour follow the card? (1 is perfectly) | blows a second .86, chains .94, feints .93, blocks not ducks .96, answers .74, distance .60 |
+| Does it throw its favourites? | 72%, by chance 6% |
+| Three bouts watched, which of the 377 is it? | right first 83%, among five 95%, among twenty 99% |
+| Against simple opponents | one blow over and over 71% won, block and poke 95%, pressing anything 74% |
+| Fair on average? | 92% of all 377 named fighters win 30 to 70%, 68% win 40 to 60% (`balance.py`, 192 bouts each). Weakest: devon wrestling 22%. Strongest: berserker 95%, tinku 93%, swarming 85%. **Who attacks without end wins too often** |
+| Odds as asked? (`odds.py`, cards it never met) | asked 73%, won 71%; asked 88%, won 84%; asked 95%, won 90% |
+| Drunk against calm, both boxers | not looked after now. A drunk karate fighter still beats a calm muay thai fighter 42% of the time, an angry boxer a calm one 54%: both too often |
+| Fair pair by pair? (40 styles, 780 pairs, 32 bouts each) | not measured for this model |
 
-Weak: distance follows the card least; some pairs of styles are hopeless for one side. `odds.py` gives every card its balance, also one without a name in the book. The words for a condition (`STATE` in `words.js`) and how much each weighs are our own guesses, not measured from real people.
+**The master** (`master.py`, 222 styles that fight with the body): wins 74%, but **not passed**: a quarter of his time he is tinku, which wins 84% alone. Taking away all kicks or all throws did not hurt him in the first run.
+
+Weak: endless attack; `choke` and `rise` are never used; `reap` too often; distance follows the card least; some pairs of styles are hopeless for one side. `odds.py` gives every card its balance, also one without a name in the book. The words for a condition (`STATE` in `words.js`) and how much each weighs are our own guesses, not measured from real people.
 
 ## Asked for by the owner, for later
 

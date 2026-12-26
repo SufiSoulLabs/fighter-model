@@ -18,8 +18,8 @@ textarea,select{font:inherit;color:var(--text);background:var(--plum);border:1px
 </style></head><body>
 <div class="stage"><canvas id="c" role="img" aria-label="Two shadow fighters behind lit paper"></canvas><div class="life" aria-hidden="true"><i><b id="h0"></b></i><i><b id="h1"></b></i></div></div>
 <main>
-<h1>Tell me a fighter</h1><p>Write who they are and how they fight. The one with the red sash is yours.</p>
-<div class="make"><label for="mine">Your fighter<textarea id="mine" rows="3" maxlength="300">A patient old boxer who fakes a lot and goes wild when hurt</textarea><small id="heard0" aria-live="polite"></small></label><label for="other">Fights against<textarea id="other" rows="3" maxlength="300">A huge angry brawler who never blocks</textarea><small id="heard1" aria-live="polite"></small></label></div>
+<h1>Tell me a fighter</h1><p>Name a fighting style, or say how they fight. The one with the red sash is yours.</p>
+<div class="make"><label for="mine">Your fighter<textarea id="mine" rows="3" maxlength="300">A Muay Thai fighter</textarea><small id="heard0" aria-live="polite"></small></label><label for="other">Fights against<textarea id="other" rows="3" maxlength="300">A Shotokan karate fighter</textarea><small id="heard1" aria-live="polite"></small></label></div>
 <div class="row"><button class="go" id="fight">Fight</button><button id="copy">Copy my fighter for a game</button></div>
 <div class="row try" id="tries"></div>
 <div class="make"><label for="book">Or pick from the style book<select id="book"></select></label></div>
@@ -54,7 +54,7 @@ const up = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motio
 let card; const id = t => 's-' + t
 $('sliders').innerHTML = Object.entries(ASK).map(([t, [a, b]]) => `<label for="${id(t)}"><span><b>${a}</b><b>${b}</b></span><input type="range" id="${id(t)}" aria-label="${a} to ${b}" min="${t === 'temper' || t === 'weight' || t === 'size' ? -1 : 0}" max="1" step=".01"></label>`).join('')
 $('favs').innerHTML = [0, 1, 2].map(i => `<label for="f${i}">${['Favourite move', 'Second', 'Third'][i]}<select id="f${i}">${S.moves.map(m => `<option value="${m}">${BLOWS[m] ?? m}</option>`).join('')}</select></label>`).join('')
-const TRY = ['A huge patient wrestler who lifts people and pins them', 'A sneaky ninja who stays far away', 'A boxer, but drunk, impatient and angry, with a history of guerrilla fighting', 'A tiny quick kickboxer with fast combos', 'A calm karate master who waits for mistakes', 'A scared young boxer. Runs when hurt']
+const TRY = ['A boxer', 'A judo fighter', 'A Taekwondo fighter', 'A Greco-Roman wrestler', 'A Brazilian jiu-jitsu fighter', 'A Wing Chun fighter', 'A Sambo fighter', 'A Kyokushin fighter']
 $('tries').innerHTML = TRY.map(t => `<button>${t}</button>`).join('')
 const hear = i => { const { card: c, heard, missing } = describe($(['mine', 'other'][i]).value, i ? 'Other' : 'Mine', S.styles); $('heard' + i).textContent = heard.length || missing.length ? (heard.length ? 'I understood: ' + heard.join(', ') + '.' : '') + (missing.length ? ' I cannot show this yet: ' + missing.join(', ') + '.' : '') : 'I did not understand any of this yet. Try words like patient, angry, boxer, sneaky, heavy, stays far, wild when hurt.'; return S.card(c) }
 const put = c => { card = c; for (const t in ASK) $(id(t)).value = c[t]; [0, 1, 2].forEach(i => { $('f' + i).value = c.favourites[i] ?? c.favourites[0] }) }

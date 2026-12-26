@@ -6,7 +6,7 @@ Tell it which fighter you want, and it fights that way. For people who make smal
 
 The model puts together a fighting style for him. Every style starts with an even chance; who the person is (drunk, calm, a beginner, a master) shifts the odds, but never decides the fight.
 
-**Still being made.** `fighters/model.json` is only a placeholder until the training that is running has passed its checks. Weapons come after hand to hand.
+**Still being made.** The model in `fighters/model.json` works and its styles can be told apart, but it is not finished: some styles win too often, and stances and footwork are mostly missing. Weapons come after hand to hand.
 
 | Where | What |
 |---|---|
