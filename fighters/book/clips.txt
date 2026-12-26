@@ -95,3 +95,7 @@ s-palm | straight blow with the heel of the hand | osu:Male2_E4_CrossRight | 24 
 d-lock | catches the wrist and twists the arm, standing | map:1733+1783 2 | 0 30 | 0
 d-lockthrow | throws him by the twisted arm | map:1733+1783 2 | 0 54 | 0
 d-suplex | holds him round the waist and falls back with him | map:1751 2 | 0 42 | 0
+# ky: = Kyokushin karate, a man of 22 (1st kyu) against a man of 25 (1st dan), Szczesna, Blaszczyszyn, Pawlyta 2021, CC0. measure/kyokushin-book.py cuts them; frames already chosen there
+ky-punch | punch with the back hand to the chest, the front hand first | ky:punch | 0 99 | 0
+ky-low | round kick to the thigh; the other one lifts the shin | ky:low | 0 99 | 0
+ky-high | round kick to the head; the other one covers | ky:high | 0 99 | 0

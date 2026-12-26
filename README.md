@@ -20,6 +20,6 @@ The model puts together a fighting style for him. Every style starts with an eve
 
 ## Thanks to
 
-Carnegie Mellon University motion capture database (funded by NSF EIA-0196217); Open Motion Project, ACCAD, The Ohio State University (CC BY 3.0); G1 Moves by Experiential Technologies, moves by Mike Gassaway (CC BY 4.0); Harmony4D by Khirodkar, Song, Cao, Luo and Kitani (MIT); GrappleMap (public domain); Karate Stances Dataset by Pavani, Parolini, Goethel and Vilas-Boas (CC0) and Kyokushin recordings by Szczesna, Blaszczyszyn and Pawlyta (CC0), both for stances. Details: [`library/motion/LICENSE.txt`](library/motion/LICENSE.txt) and the [book](fighters/book/README.md).
+Carnegie Mellon University motion capture database (funded by NSF EIA-0196217); Open Motion Project, ACCAD, The Ohio State University (CC BY 3.0); G1 Moves by Experiential Technologies, moves by Mike Gassaway (CC BY 4.0); Harmony4D by Khirodkar, Song, Cao, Luo and Kitani (MIT); GrappleMap (public domain); Karate Stances Dataset by Pavani, Parolini, Goethel and Vilas-Boas (CC0) and Kyokushin recordings by Szczesna, Blaszczyszyn and Pawlyta (CC0), the first for stances, the second for Kyokushin's stance, blows and defences. Details: [`library/motion/LICENSE.txt`](library/motion/LICENSE.txt) and the [book](fighters/book/README.md).
 
 The recordings keep their own terms. No licence has been chosen yet for our own part.

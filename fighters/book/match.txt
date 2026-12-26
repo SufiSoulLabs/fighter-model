@@ -6,6 +6,9 @@ throw: ^(Throws: from (a wrist|the) lock|Throwing: from the lock) > d-lockthrow
 throw: ^(Shihonage|Kotegaeshi|Takedowns: from the lock|Take-downs: after the lock) > ~d-lockthrow
 throw: ^Suplex(es)?: lifts and (bridges|falls) back > d-suplex
 throw: ^Suplex: lifts$ > d-suplex
+hand: ^Punches: to body and chest, bare$ > ky-punch
+kick: ^Inner and outer leg: to the thigh, inside and out$ > ky-low
+kick: ^Head: high roundhouse$ > ky-high
 stance: ^Orthodox > guard
 stance: ^Upright: (tall stance|planted)|^Stance: half side on > ~guard
 stance: ^Peek-a-boo > cover

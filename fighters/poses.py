@@ -15,4 +15,4 @@ for n, (c, a, k, z) in dict(tackle=('w-legs', 12, 25, 51), throw=('w-down', 22, 
     hip=('d-hip', 0, 9, 42), reap=('d-osoto', 6, 20, 60), shoulder=('d-seoi', 7, 20, 66), trip=('d-inside', 0, 14, 72), snap=('d-snap', 0, 2, 12), choke=('d-choke', 0, 6, 60), guillotine=('d-guillotine', 0, 6, 30), armbar=('d-armbar', 10, 26, 70), triangle=('d-triangle', 0, 14, 62), armlock=('d-kimura', 0, 9, 60), leglock=('d-kneebar', 0, 6, 40)).items():
     out2 = [np.round(P).astype(int).reshape(len(P), -1).tolist() for P in pair(c, a, z + 1)]
     duo[n] = dict(hold=k - a, a=out2[0], b=out2[1])
-f = pathlib.Path(__file__).parent / 'poses.json'; f.write_text(json.dumps({'bones': B, 'moves': out, 'duo': duo}, separators=(',', ':'))); print(f.stat().st_size // 1024, 'KB')
+f = pathlib.Path(__file__).parent / 'poses.json'; f.write_text(json.dumps({'bones': B, 'moves': out, 'duo': duo, 'own': {p.stem: json.loads(p.read_text()) for p in sorted((f.parent / 'own').glob('*.json'))}}, separators=(',', ':'))); print(f.stat().st_size // 1024, 'KB')

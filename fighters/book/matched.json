@@ -793,20 +793,20 @@
 },
 "kyokushin": {
 "1": [
-"bodycross",
-"like"
+"ky-punch",
+"own"
 ],
 "2": [
-"w-low",
-"like"
+"ky-low",
+"own"
 ],
 "3": [
 "knee",
 "same"
 ],
 "4": [
-"round",
-"same"
+"ky-high",
+"own"
 ]
 },
 "ashihara karate": {
