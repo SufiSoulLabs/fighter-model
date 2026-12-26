@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Fight film</title><style>html,body{margin:0;background:#000;height:100%}canvas{display:block;width:100vw;height:56.25vw}</style><canvas id="c"></canvas>
+<script type="module">
+import { load } from './fighter.js'; import { theatre } from './shadow.js'; import { stage } from './film/scene.js'; import { best, play, plan, slow, pace } from './film/director.js'
+const Q = new URLSearchParams(location.search), get = async u => (await fetch(u)).json(), [S, poses, model, body] = await Promise.all([load('./model.json'), get('./poses.json'), get('./model.json'), get('./body.json')]), who = n => /master/.test(n) ? S.master() : S.style(n), a = who(Q.get('a') ?? 'mma master'), b = who(Q.get('b') ?? 'muay thai'), seconds = +(Q.get('s') ?? 60)
+const take = Q.get('take') ? play(S, a, b, Q.get('take'), seconds) : best(S, a, b, { seconds, takes: +(Q.get('n') ?? 60) }), film = stage(document.getElementById('c'), body, poses.bones); film.shots = plan(take); film.look = Q.get('look') ?? 'film'
+const T = theatre(null, Object.assign(poses, { stances: S.stances, body }), film), S2 = slow(take); let done = false
+T.play(S.bout(a, b, take.seed, 3.2, { seconds }), model.moves, { pace: pace(S2), onTick: (B, ev) => { for (const e of ev) if (e.what === 'throw' || e.what === 'hit' && e.damage > 5) film.shake = Math.min(1, (e.damage ?? 6) / 10) }, onOver: () => { done = true } })
+/** one picture at a time, for tools/film.cjs. draws: false moves everything on without painting */
+window.film = { take, shots: film.shots, slow: S2, n: 0, size: (w, h) => film.size(w, h), look: l => { film.look = l }, next(fps, draws = true) { film.real = 1 / fps; film.skip = !draws; T.frame(1000 + ++this.n * 1000 / fps); return done } }
+if (!Q.has('hand')) { film.size(innerWidth, innerWidth * 9 / 16); let l = 0; const go = t => { film.real = Math.min(.05, (t - l) / 1000); l = t; T.frame(t); requestAnimationFrame(go) }; requestAnimationFrame(go) }
+</script>

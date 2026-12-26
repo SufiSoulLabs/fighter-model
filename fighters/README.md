@@ -70,6 +70,8 @@ It sees the other fighter 0.2 seconds late, as a person does.
 
 `chop`, `ridge`, `hammer` and `spear` come from karate recordings (G1 Moves), `push` from tai chi, four times faster than it was done there. `elbow`, `knee` and `legkick` come from the same recordings. They only touched each other lightly, so the harm these do is chosen by us too (`HARM`). A low kick goes under a block.
 
+**A fight for a film.** `node fighters/tools/film.cjs OUT.mp4 "mma master" "muay thai" 60` plays 60 takes, keeps the best one, plans the shots and films it (65 s of film: about 3 minutes here). The last word before the width is the look: `film`, `depth` (near is white) or `bones` (coloured points as OpenPose draws them, near enough, not yet tried in a video model); same take, same camera, so the three lie exactly over each other. `STILLS=2` gives small pictures to look at first. `film.html` shows the same live. Parts: `film/director.js` (which take, which shots, slow motion), `film/scene.js` (place, light, camera, clothes), `bout(a, b, seed, gap, { seconds })` (the slower rhythm). The game is not touched by any of it. three.js: MIT, `film/three-LICENSE.txt`.
+
 **The MMA master.** `school.master()` holds six styles and changes between them; event `style` says which (`style`, `stance`).
 
 **Turned over** (event `turn`). Who is held on the ground, struggles to the end and has more breath left turns the other one over and is on top for a second. After a throw or a hold on the ground everybody gets up (three quarters of a second in the pictures). Nobody lies there longer than about four seconds: that is wanted.
