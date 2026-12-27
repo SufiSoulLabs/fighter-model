@@ -170,7 +170,7 @@ Anything else that fails is new.
 
 - `fights.mjs`: 12 to 15 of 90 lines, changing a little with the bouts (run it to see which). `fair.mjs`: nobody.
 - `words-check.mjs`: one odd between conditions, 22% instead of at least 25. It waits with the conditions.
-- The master is only even with boxers; `choke` and `rise` are never used.
+- The master is nearly even with boxers (53%); `choke` and `rise` are never used.
 
 ## Working with the owner
 
