@@ -56,6 +56,8 @@ Read this first if a chat was cut off. Numbers that a tool can count are not typ
 
 Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and combatives, measured on films and photos (the owner: "Recording won't help right? Look for pics"); combinations (half of his attacks, as counted in boxing), landing (43 of 100, real 44), takedowns halved (the owner: "keep half"); getting up from the ground (72 of 100 takedowns, real about 70; looks right now from the back and from hands and knees).
 
+**Next: knocked down in the middle of a bout, and up again** (below). Small and open: the live Book page has an older `clips.json` than the repository (`tools/pages.sh`, look, then update it).
+
 **After him,** in the owner's order: heavy hits and what else good fighting games know (ideas only, never their moves or characters: *Video games*, at the end); the Hong Kong film styles; the other styles to the end ([ten.txt](ten.txt), counted by `tools/known.py`).
 **Heavy hits, begun 27 December, the pictures only (`take` and `bend` in `shadow.js`):** head snaps back, belly folds, knee gives, a hook turns him, all by the force of the blow; the world stops a moment longer for hard ones; a heavy last blow throws him off his feet (`flung`, `react.py`) in slow motion. The sizes are OUR OWN. Not done: being knocked down and getting up again in the middle of a bout (real men in 4% of their rounds, mma.txt; a rule for `ring.py` and `fighter.js`), sound, the same in the film.
 
