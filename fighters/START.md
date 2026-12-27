@@ -155,6 +155,8 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 
 **Skills and guides.** What helped was reading, not a skill that does the work: [Vesper](https://github.com/SufiSoulLabs/vesper)'s `game-floor` handbook (its recorded blows and fight lessons were the beginning of this project), its `library/aesthetic/` before a page and `library/anti-slop/` after. The animation, Blender and game skills were not used for this model; for rigs and clean-up of recordings, `character-animation` and `blender-animation` are the ones to open first.
 
+**How a body is built:** [the anatomy handbook](https://github.com/SufiSoulLabs/vesper/tree/claude/friendly-goldberg-ca1cbl/library/anatomy) in Vesper (on that branch until it is merged): true sizes of 6,068 people, how far joints go, hands, faces, and what AI video gets wrong. Open it before changing a body or judging a picture.
+
 ## Where to look, and how to get in
 
 | Place | Good for | How |
