@@ -52,7 +52,7 @@ Read this first if a chat was cut off. Numbers that a tool can count are not typ
 
 1. **Better stances where only one person was measured:** kickboxing (in training), Muay Thai (a drill), judo (one black belt, upright, 4 moments). Boxing is well measured, MMA is the middle of four men since 27 December. All six new ones: [stances.txt](stances.txt), seen side by side with `tools/stand.cjs`. A stance changes only how he looks, not who wins.
 2. **Somebody who trains MMA watches him:** last, if ever (the owner, 27 December: "Nah. We'll do this last if ever"). It holds nothing up; do not ask again.
-3. **Small:** which kick follows which punch in MMA has no count ([science.md](science.md#which-blow-follows-which)); boxers are his hardest opponents (60%).
+3. **Small:** which kick follows which punch in MMA has no count ([science.md](science.md#which-blow-follows-which)); Muay Thai is now his hardest opponent (69%), then boxers (75%).
 
 Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and combatives, measured on films and photos (the owner: "Recording won't help right? Look for pics"); combinations (half of his attacks, as counted in boxing), landing (43 of 100, real 44), takedowns halved (the owner: "keep half"); getting up from the ground (72 of 100 takedowns, real about 70; looks right now from the back and from hands and knees).
 
