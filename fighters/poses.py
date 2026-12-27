@@ -20,6 +20,12 @@ for n, c, a, k in (('shin', 'w-check', None, 5), ('sprawl', 'd-sprawl', 9, 9)):
 # Getting up from the ground, drawn after BJ Penn's and Greg Jackson's MMA books (ground.txt): only the one who gets up
 for n, c in (('rise', 'd-getup'), ('bail', 'd-bail')): P = mend(pair(c)[0], B)[0]; P[..., [0, 2]] -= P[:, :1][..., [0, 2]]; out[n] = np.round(P[::2]).astype(int).reshape(-1, len(B) * 3).tolist()
 out |= json.loads((pathlib.Path(__file__).parent / 'react.json').read_text())     # blown off his feet by the last heavy blow (react.py)
+def floor(c):
+    """The fall was recorded on a soft mat: hips 30 cm under the floor, and he stayed lying half in it. Ours is hard: no joint comes nearer to it than the flesh around it is thick (cm, about what the flung clip lies at); limbs keep their length"""
+    X = np.array(c, float).reshape(len(c), len(B), 3)
+    for j, b in enumerate(B): r = next((v for k, v in dict(pelvis=9, spine=10, neck=10, clav=10, Head=10, thigh=9, upperarm=8, lowerarm=5, calf=6, foot=6, ball=3, hand=4).items() if b.startswith(k)), 4); X[:, j, 1] = r + 2 * np.logaddexp(0, (X[:, j, 1] - r) / 2)
+    X = mend(X, B)[0]; k = [B.index('calf_l'), B.index('calf_r')]; X[:, k, 1] = np.maximum(X[:, k, 1], 5); return np.round(X).astype(int).reshape(len(c), -1).tolist()
+out['felled'] = floor(out['felled'])
 # Two people at once, 30 pictures a second: [first picture, the picture where he has hold of the other one, last picture]. Both stand round the middle between them, turned so that the other one is always in front
 duo = {}
 for n, (c, a, k, z) in dict(tackle=('w-legs', 12, 25, 51), throw=('w-down', 22, 30, 70), lift=('w-lift', 2, 8, 46), clinch=('w-tie', 8, 14, 50), waist=('w-waist', 0, 4, 28), pin=('w-top', 0, 2, 25),

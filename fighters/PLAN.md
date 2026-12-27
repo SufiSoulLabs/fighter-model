@@ -56,10 +56,8 @@ Read this first if a chat was cut off. Numbers that a tool can count are not typ
 
 Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and combatives, measured on films and photos (the owner: "Recording won't help right? Look for pics"); combinations (half of his attacks, as counted in boxing), landing (43 of 100, real 44), takedowns halved (the owner: "keep half"); getting up from the ground (72 of 100 takedowns, real about 70; looks right now from the back and from hands and knees).
 
-**Next: knocked down in the middle of a bout, and up again** (below). Small and open: the live Book page has an older `clips.json` than the repository (`tools/pages.sh`, look, then update it).
-
-**After him,** in the owner's order: heavy hits and what else good fighting games know (ideas only, never their moves or characters: *Video games*, at the end); the Hong Kong film styles; the other styles to the end ([ten.txt](ten.txt), counted by `tools/known.py`).
-**Heavy hits, begun 27 December, the pictures only (`take` and `bend` in `shadow.js`):** head snaps back, belly folds, knee gives, a hook turns him, all by the force of the blow; the world stops a moment longer for hard ones; a heavy last blow throws him off his feet (`flung`, `react.py`) in slow motion. The sizes are OUR OWN. Not done: being knocked down and getting up again in the middle of a bout (real men in 4% of their rounds, mma.txt; a rule for `ring.py` and `fighter.js`), sound, the same in the film.
+**After him,** in the owner's order: heavy hits and what else good fighting games know (ideas only, never their moves or characters: *Video games*, at the end), pictures and knockdowns done; **next: the Hong Kong film styles**; the other styles to the end ([ten.txt](ten.txt), counted by `tools/known.py`).
+**Heavy hits, begun 27 December, the pictures only (`take` and `bend` in `shadow.js`):** head snaps back, belly folds, knee gives, a hook turns him, all by the force of the blow; the world stops a moment longer for hard ones; a heavy last blow throws him off his feet (`flung`, `react.py`) in slow motion. The sizes are OUR OWN. Knocked down in the middle of a bout and up again: done the same day, a rule in both places ([science.md](science.md#knocked-down)). Not done: sound; the film has not been looked at with it.
 
 **Waits, begun:** the film. Two films are made, the way is in [README.md](README.md#a-fight-for-a-film). Open there: the owner's eye on the bodies, the depth and bones films tried in a video model, hands that grip, other places, sound.
 
@@ -72,9 +70,9 @@ Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and c
 | Book | [272 real styles, 1,548 named moves](book/README.md), 97% of the names found on a source page; 641 moves can be watched, most of them only an example | `book/match.py` |
 | Fighters | 376: 271 styles and 105 characters. Sumo is out ([out.txt](out.txt)). 47 shared moves; three favourites each. How a style thinks comes only from counts, rules or a quoted page; no source = the middle | `tools/known.py`, `styles.py` |
 | Own bodies | Stances: only measured or drawn ones ([stances.txt](stances.txt)). Own blows: Kyokushin, Shotokan, Goju-ryu. Own steps: Shotokan | `tools/known.py` |
-| Like real fights | 77 of 90 counts, 16 styles all win 40 to 60%, nobody defends against nothing. A game bout is taken 1.5 times as quick as a real one: our choice | `fights.mjs`, `tools/fair.mjs` |
+| Like real fights | 79 of 90 counts, 16 styles all win 40 to 60%, nobody defends against nothing. A game bout is taken 1.5 times as quick as a real one: our choice | `fights.mjs`, `tools/fair.mjs` |
 | Told apart | the right one of 376 first 84%, among five 97% | `exam.mjs` |
-| MMA master | beats all six of his styles, Muay Thai least (69 of 100), boxers 75. A master by the numbers; nobody who trains MMA has watched him | `measure/mma.mjs`, `measure/mma-real.mjs` |
+| MMA master | beats all six of his styles, Muay Thai least (69 of 100), boxers 76. A master by the numbers; nobody who trains MMA has watched him | `measure/mma.mjs`, `measure/mma-real.mjs` |
 | Full master (every style) | **not passed**, he hid in one style; not run since the new rules | `master.py` |
 | Body and picture | real skin, builds from measured people, left is left; three clips a few degrees over what a joint can do | `measure/joints.py`, `measure/sides.mjs`, `measure/balance.mjs` |
 | Describing | words in layers (`words.js`), says what it cannot show; unusual sentences are missed | `words-check.mjs` |
@@ -88,7 +86,7 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 **1. The body.** What every fighter stands on.
 - [ ] One standard skeleton that every recording is put on, and that fits other characters.
 - [ ] Stance, step, guard: measured or drawn for 13 stances ([stances.txt](stances.txt)), missing for the other styles.
-- [x] Being hit, falling, getting up (`take`, `flung`, `rise` in `shadow.js`). Knocked down in the middle of a bout is missing.
+- [x] Being hit, falling, getting up (`take`, `flung`, `rise` in `shadow.js`).
 
 **2. The techniques.** Real recorded moves, one by one.
 - [x] The book of styles: which named moves belong to each style ([`book/`](book/README.md)). Asked for by the owner: "a compilation of all 200+ fighting styles with accurate moves".

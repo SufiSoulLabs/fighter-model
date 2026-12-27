@@ -4,7 +4,7 @@
 P=${1:?which python}; cd "$(dirname "$0")/.."; T=$(mktemp -d); trap 'rm -r "$T"' EXIT
 run() { n=$1; show=$2; shift 2; timeout 170 "$@" > "$T/$n" 2>&1; r=$?; w=finished; [ $r = 0 ] || w="FAILED ($r)"; [ $r = 124 ] && w="RAN OUT"; o=$(grep -aE "$show" "$T/$n"); echo "== $n: $w"; [ -z "$o" ] || echo "$o"; }
 book() { run handbook "BAD|handbook" python3 tools/handbook.py; run known "boxes|rror" python3 tools/known.py; }
-rules() { for s in 3 7 11; do ("$P" check.py brain.npz "$T/$s.json" $s > /dev/null 2>&1; run rules-$s "same|differ|rror" node check.mjs "$T/$s.json") & done; wait; }
+rules() { for s in 3 7 11 107; do ("$P" check.py brain.npz "$T/$s.json" $s > /dev/null 2>&1; run rules-$s "same|differ|rror" node check.mjs "$T/$s.json") & done; wait; }
 body() { run sides "." node measure/sides.mjs & run joints "clips|\{" "$P" measure/joints.py & run balance "BAD|rror" node measure/balance.mjs & wait; }
 words() { run words "BAD|rror" node words-check.mjs & NODE_PATH=$(npm root -g) run ends "ok|BAD|rror" node tools/ends.cjs . 2 & run serve "BAD|NO|rror" node serve-check.mjs & wait; }
 fights() { run real-fights "^NO|like the real|BLOCK" node fights.mjs & run fair "%" node tools/fair.mjs & wait; }

@@ -16,7 +16,7 @@ const school = await load('./model.json')
 const marrow = school.card('Old Marrow')                                  // a name gives a fighter, always the same one
 const heron  = school.card({ name: 'The Heron', distance: 1, trick: .8, favourites: ['side', 'crescent', 'boot'] })
 const bout   = school.bout(marrow, heron, 'any seed')
-const events = bout.step()                                                // every 0.1 s: start, feint, hit, blocked, ducked, miss, throw, hold, release, turn, tap, over
+const events = bout.step()                                                // every 0.1 s: start, feint, hit, blocked, ducked, miss, throw, hold, release, turn, tap, over; a hit that knocks him down has `knock` and `down` (seconds)
 const events2 = bout.step({ 0: 'cross' })                                 // a person plays side 0; leave it out and the model does
 ```
 
@@ -86,6 +86,10 @@ The two actors are invented, nobody's likeness: `film/people.py ASSETS` paints t
 
 `school.master()` holds six styles (boxing, kickboxing, Muay Thai, freestyle wrestling, judo, jiu-jitsu) and changes between them as the fight goes; event `style` says which (`style`, `stance`). He waits, keeps his distance and strikes in bursts. No extra strength. Use him like any card: `school.bout(school.master(), school.style('boxing'), 'seed')`. How good he is: [mma.txt](mma.txt).
 
+## Knocked down
+
+A hard, clean blow at the head of a man already hurt (60 of 100 or less left) puts him on the floor for two seconds, and he gets up again: about once in eight bouts, as in real fights ([science.md](science.md#knocked-down)). Nobody strikes at him while he lies there; who can hold or lock on the ground may, everybody else steps back.
+
 ## On the ground
 
 **Turned over** (event `turn`). Who is held on the ground, struggles to the end and has more breath left turns the other one over and is on top for a second. After a throw or a hold on the ground everybody gets up (three quarters of a second in the pictures). Nobody lies there longer than about four seconds: that is wanted.
@@ -138,7 +142,7 @@ Train again: `bash fighters/tools/setup.sh WORK`, then `python fighters/train.py
 | Does it throw its favourites? | 70%, by chance 6% |
 | Three bouts watched, which of the 376 is it? | right first 84%, among five 97%, among twenty 99% |
 | Against simple opponents | one blow over and over 73% won, block and poke 92%, pressing anything 72% |
-| Like counted real fights? (`fights.mjs`) | 77 of 90 numbers; 16 styles win 40 to 60% each |
+| Like counted real fights? (`fights.mjs`) | 79 of 90 numbers; 16 styles win 40 to 60% each |
 | Any 60 fighters, not only those 16 | the weakest tenth wins 19%, the strongest 82%: **characters and little-known styles are not even yet** |
 
 What a condition does to the odds (drunk, angry, champion) was last measured before the new rules; `odds.py` and `words-check.mjs` do it. Weak: distance follows the card least; `choke` is hardly ever used.

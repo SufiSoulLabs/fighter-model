@@ -89,3 +89,9 @@ This is practice with a partner, not a fight. **The ring does not use these yet*
 ## Not found
 
 Measured movement of a headbutt, a wrist lock or a claw; the force of a wrist lock; the speed of a Muay Thai elbow or knee. The Hiroshima thesis on o-soto-gari was no longer at its address.
+
+## Knocked down
+
+Counted by us in 6,026 UFC fights of men since 2010 (`measure/ufc.py`): 2,805 knockdowns, .47 a fight, one for about 104 blows that land on the head. 995 of them, **.17 a fight, came in rounds that went on to the end**: the man got up again. Ours: .13 a bout over eleven pairs, both men together (`measure/knock.mjs`); the fall of a last blow is not in that number.
+
+**What knocks down in the ring is OUR OWN** (`FELL`, `HURT`, `LIES` in `ring.py` and `fighter.js`): a clean blow at the head, hard in itself (limb, speed, whether it met him open), against a man who is hurt already. The damage may not be the measure: in it is the hidden number that keeps styles even, by which boxers would fall every other bout and karateka never. How long he lies (1.6 s and .4 to get up) is ours too; no source looked for.
