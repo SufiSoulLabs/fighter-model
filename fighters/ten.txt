@@ -32,7 +32,7 @@ kyokushin | stands | yes | a 2nd dan recorded ready before an opponent, 5 adults
 kyokushin | moves | partly | speeds and distances of 6 to 8 adults measured (PLAN.md). Not used by the ring yet | goes in with the next training
 kyokushin | defends | partly | four defences recorded, each against its attack | against the spinning kick; how often
 kyokushin | thinks | partly | rules, and which two blows are used most | counts (the page "Count a fight")
-judo | stands | partly | one fighter before the grip at the 2019 Military World Games, one photo; bent forward | the upright natural posture measured on a trained judoka, and how they stand once they hold each other
+judo | stands | partly | one black belt, upright, hands out for the grip, 4 moments of a sparring bout; a second man in a photo stands as upright | more men, and in a real bout; how they stand once they hold each other: two black belts bend and rise all the time, 6 to 70 degrees (stances.txt), not drawn yet
 judo | moves | partly | 1332 women's bouts, all bouts of 2016 and 2020: 71 s coming near, 74 s gripping, 4 s attacking, 4 s defending, 47 s on the ground (PMC9760968). Not used by the ring yet | steps while gripping
 judo | defends | partly | counter-throws make 17% of the scores at the World Championships 2013 (130 of 754, PMC6409977) and 33% of the Japanese ones in 2010 (named there). Not used by the ring yet | how a judoka blocks a throw
 judo | thinks | partly | three counts: tries of 2012, 755 scores of 2013, first attacks of the Rio champions (PMC11104618). Hand throws are about a quarter to a third in the last two. Our fighter fits the scores | foot sweeps, 17% of the scores: our ring has no such move

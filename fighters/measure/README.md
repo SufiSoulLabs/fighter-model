@@ -52,6 +52,7 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `shotokan-steps.py` | how Shotokan steps (Carnegie Mellon 135) |
 | `karate-bouts.py` | counts out of 20 point karate bouts |
 | `stance-film.py` | how people stand, out of any film that shows them from the side; `show` draws the bones on the pictures. Boxing, kickboxing, Muay Thai, combatives |
+| `stance-one.py` | the same for one man with the camera close, or two who hold each other: every moment and a sheet, you choose the ones where he stands ready. Judo, MMA |
 | `kyokushin-fetch.py`, `kyokushin_read.py`, `kyokushin_bones.py` | single files out of the 9.9 GB zip; reading them, adults only; onto our skeleton |
 | `kyokushin.py`, `kyokushin-guard.py`, `kyokushin-moves.py` | its stance; its guard; `own/kumite.json`. Order of all of them: first lines of `kyokushin-moves.py` |
 | `kyokushin-speed.py`, `kyokushin-distance.py`, `kyokushin-book.py` | how fast; how near; the pictures for the book |
