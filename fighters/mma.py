@@ -12,7 +12,8 @@ def rhythm(s, pick, burst, rest):
     far = lambda l: jnp.where(R.FLOOR | (l[:, R.HITS:R.ACTS] <= -20), 0, R.REACH).max(-1); long, theirs = far(L), far(s['lean'][:, 1]); short = long < theirs - .1; own = ~FREE_[pick]; calm = own & (burst <= 0) & (rest > 0); hold = jnp.where(calm, jnp.where(opening | (late[:, R.STUN] > .5), Z['open'], Z['hold']), 0.)
     dare = jnp.where(short, jnp.minimum(L[:, R.ACTS + 3], 0), L[:, R.ACTS + 3]) - Z['sure'] * own; v = w[:, R.HITS:] + jnp.where(R.GRAB, (L[:, R.ACTS + 1] * opening)[:, None], 0) - jnp.where(R.GRAB & (calm & (comes | opening))[:, None], Z['shoot'], hold[:, None])
     hits = jnp.where(g[:, None] > R.REACH + .25 + dare[:, None], jnp.minimum(v, 0) - R.FAR * (L != 0).any(-1, keepdims=True), v)
-    go = jnp.where(calm, -Z['keep'] * (g < theirs + Z['far']) - R.INSIDE * (short & (g > long + .25)), Z['go'] * (own & (g > long - Z['in']))); out = jnp.where(calm & (g < theirs + Z['near']), Z['keep'], 0.)
+    go = jnp.where(calm, -Z['keep'] * (g < theirs + Z['far']) - R.INSIDE * (short & (g > long + .25)), jnp.where(own & comes, -Z['halt'], Z['go'] * (own & (g > long - Z['in'])))); out = jnp.where(calm & (g < theirs + Z['near']), Z['keep'], 0.)
+    low, high, grab, hips = (kind[:, k] > .5 for k in (4, 5, 6, 9)); fits = jnp.stack([~low & ~grab, high, low & ~grab, hips], -1) & comes[:, None]; W = W.at[:, 0, R.GUARDS].add(Z['cover'] * fits)     # he defends more willingly than a man of one style
     return W.at[:, 0].set(jnp.concatenate([W[:, 0, :R.HITS].at[:, R.IN].add(go).at[:, R.OUT].add(out), hits], -1))
 def bouts(p, q, key, may, heat, one):
     """master.py's bouts, with his patience, his aim (calm) and his staying in a style"""
