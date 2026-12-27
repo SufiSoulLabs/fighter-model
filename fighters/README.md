@@ -135,9 +135,9 @@ Train again: `bash fighters/tools/setup.sh WORK`, then `python fighters/train.py
 |---|---|
 | Does behaviour follow the card? (1 is perfectly) | chains .95, feints .94, blocks not ducks .89, blows a second .84, answers .76, distance .60 |
 | Does it throw its favourites? | 70%, by chance 6% |
-| Three bouts watched, which of the 376 is it? | right first 85%, among five 97%, among twenty 99% |
+| Three bouts watched, which of the 376 is it? | right first 84%, among five 97%, among twenty 99% |
 | Against simple opponents | one blow over and over 73% won, block and poke 92%, pressing anything 72% |
-| Like counted real fights? (`fights.mjs`) | 79 of 90 numbers; 16 styles win 40 to 60% each |
+| Like counted real fights? (`fights.mjs`) | 77 of 90 numbers; 16 styles win 40 to 60% each |
 | Any 60 fighters, not only those 16 | the weakest tenth wins 19%, the strongest 82%: **characters and little-known styles are not even yet** |
 
 What a condition does to the odds (drunk, angry, champion) was last measured before the new rules; `odds.py` and `words-check.mjs` do it. Weak: distance follows the card least; `choke` is hardly ever used.

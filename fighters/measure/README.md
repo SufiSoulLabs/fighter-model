@@ -22,6 +22,8 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `mma-real.mjs` | he beside 22,594 counted UFC rounds |
 | `mma-ring.py` | is he the same in training and in the game |
 | `chains.mjs A B [bouts] [gap]` | which blow follows which, and how many in a row. Gap .6 to see combinations, 1 to cut attacks |
+| `mma-alone.py` | which of his six styles beats whom. Look here before turning a knob |
+| `tune.mjs` | tries settings without saving them, everything on one line |
 | `why.mjs [who] [other] [bouts]` | why his blows do not land: too far, stepped away, blocked |
 | `loses.mjs [style]` | where he loses his health, and to what |
 | `overfit.mjs` | did he only learn his opponents by heart |
