@@ -71,7 +71,7 @@ Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and c
 | Fighters | 376: 271 styles and 105 characters. Sumo is out ([out.txt](out.txt)). 47 shared moves; three favourites each. How a style thinks comes only from counts, rules or a quoted page; no source = the middle | `tools/known.py`, `styles.py` |
 | Own bodies | Stances: only measured or drawn ones ([stances.txt](stances.txt)). Own blows: Kyokushin, Shotokan, Goju-ryu. Own steps: Shotokan | `tools/known.py` |
 | Like real fights | 79 of 90 counts, 16 styles all win 40 to 60%, nobody defends against nothing. A game bout is taken 1.5 times as quick as a real one: our choice | `fights.mjs`, `tools/fair.mjs` |
-| Told apart | the right one of 376 first 84%, among five 97% | `exam.mjs` |
+| Told apart | the right one of 376 first 82%, among five 98% | `exam.mjs` |
 | MMA master | beats all six of his styles, Muay Thai least (69 of 100), boxers 76. A master by the numbers; nobody who trains MMA has watched him | `measure/mma.mjs`, `measure/mma-real.mjs` |
 | Full master (every style) | **not passed**, he hid in one style; not run since the new rules | `master.py` |
 | Body and picture | real skin, builds from measured people, left is left; three clips a few degrees over what a joint can do | `measure/joints.py`, `measure/sides.mjs`, `measure/balance.mjs` |
