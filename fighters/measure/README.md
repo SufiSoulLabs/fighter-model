@@ -27,6 +27,7 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `tune.mjs` | tries settings without saving them, everything on one line |
 | `why.mjs [who] [other] [bouts]` | why his blows do not land: too far, stepped away, blocked |
 | `loses.mjs [style]` | where he loses his health, and to what |
+| `getup.mjs [bouts] [A] [B,B]` | how does the time on the ground end: up, held, turned over, given up |
 | `overfit.mjs` | did he only learn his opponents by heart |
 | `ufc.py`, `grapplers.py` | the counts themselves: real MMA, real jiu-jitsu |
 

@@ -54,7 +54,7 @@ Read this first if a chat was cut off. Numbers that a tool can count are not typ
 2. **Somebody who trains MMA watches him.** Nobody has. He is not a master before that.
 3. **Small:** which kick follows which punch in MMA has no count ([science.md](science.md#which-blow-follows-which)); boxers are his hardest opponents (60%).
 
-Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and combatives, measured on films and photos (the owner: "Recording won't help right? Look for pics"); combinations (half of his attacks, as counted in boxing), landing (43 of 100, real 44), takedowns halved (the owner: "keep half").
+Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and combatives, measured on films and photos (the owner: "Recording won't help right? Look for pics"); combinations (half of his attacks, as counted in boxing), landing (43 of 100, real 44), takedowns halved (the owner: "keep half"); getting up from the ground (72 of 100 takedowns, real about 70; looks right now from the back and from hands and knees).
 
 **After him,** in the owner's order: heavy hits and what else good fighting games know (ideas only, never their moves or characters: *Video games*, below); the Hong Kong film styles; the other styles to the end ([ten.txt](ten.txt), counted by `tools/known.py`).
 
