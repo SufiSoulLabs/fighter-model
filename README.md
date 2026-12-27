@@ -6,7 +6,7 @@ Tell it which fighter you want, and it fights that way. For people who make smal
 
 The model puts together a fighting style for him. Every style starts with an even chance; who the person is (drunk, calm, a beginner, a master) shifts the odds, but never decides the fight.
 
-**Still being made.** The model in `fighters/model.json` works and its styles can be told apart, but it is not finished: some styles win too often, and stances and footwork are mostly missing. Weapons come after hand to hand.
+**Still being made.** The model in `fighters/model.json` works: its styles can be told apart, 16 of them fight much like counted real fights, and an MMA master changes between six styles inside one bout. Not finished: most styles have no stance or steps of their own yet, and nobody has tried it in a real game. Weapons come after hand to hand.
 
 | Where | What |
 |---|---|
@@ -17,6 +17,8 @@ The model puts together a fighting style for him. Every style starts with an eve
 | [`fighters/PLAN.md`](fighters/PLAN.md) | The handbook: mission, decisions, to-do list, every link |
 | [`fighters/lessons.md`](fighters/lessons.md) | What was learned on the way |
 | [`moves/`](moves/README.md) | Tools that find, fetch and read free recordings |
+| [`fighters/measure/`](fighters/measure/README.md) | Every tool and measuring script, one line each |
+| `count/` | The page *Count a fight*: a person taps what a fighter does in a film |
 | `library/motion/` | The first recorded blows |
 
 ## Thanks to

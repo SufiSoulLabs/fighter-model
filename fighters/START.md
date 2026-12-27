@@ -6,6 +6,8 @@ Asked for by the owner on 26 December 2026: "I don't want to ever repeat and hav
 |---|---|
 | know what the owner decided, and what is next | [PLAN.md](PLAN.md) |
 | know if a recording, project or paper was already seen | *Recordings* in [PLAN.md](PLAN.md#recordings), then [lessons.md](lessons.md), then [repos.md](repos.md) (389 names) |
+| make the MMA master better | *THE MASTER NOW* in [mma.txt](mma.txt) |
+| know what a tool or measuring script does | [measure/README.md](measure/README.md) |
 | put a real number on a blow, a throw, a condition | [science.md](science.md) |
 | know how real bouts of a style look, and what is forbidden in it | [fights.txt](fights.txt), [rules.txt](rules.txt) |
 | use the model in a game | [README.md](README.md) |
@@ -30,7 +32,7 @@ Highest first. "Again when" says when to reach for it next time.
 
 ## The floor: from this handbook alone to where we are
 
-You start from the finished thing, not from zero: the brain, the bodies, the counts and every tool are in this repository. **Go up from here; do not build it again to see if it works.** If something is lost or doubted, this is how each part comes back:
+You start from the finished thing, not from zero: the brain, the bodies, the counts and every tool are in this repository. **Go up from here; do not build it again to see if it works.** First prove that your copy is whole: `tools/setup.sh`, then `tools/check.sh`. If something is lost or doubted, this is how each part comes back:
 
 | Part | Made from | By |
 |---|---|---|
@@ -43,12 +45,13 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 | `styles.json`: 377 fighters | `styles.txt`, the book, `traits.txt`, `favourites.txt` | `styles.py` |
 | `stances.json` | `stances.txt`, `steps.txt` | `stances.py` |
 | `brain.npz` | the rules in `ring.py`, about an hour | `train.py` |
+| `mma.json`: the MMA master's picker | the brain, about 4 minutes | `mma.py` |
 | `odds.json`, `model.json` | the brain | `odds.py`, `pack.py` |
 | `habits.json`, `par.json` | `fights.txt`, `rules.txt`, the model | `habits.mjs`, `par.mjs` |
 
 **How we know that this is true:** on 26 December a fresh copy was followed with nothing else at hand. Moves, bodies, styles, stances and model came out the same to the last byte. It also showed what was missing: one script that ran only on our machine, and four tools we used every day and had never saved. All are in now. The recordings came last and failed: the script did not know where the Kyokushin ones live. Mended, and then `clips.json` and `matched.json` came out the same too. **Do it again before every big step, and whenever somebody says the handbook is complete:** `bash fighters/tools/rebuild.sh WORK PYTHON` does all of it and says `same` or `BAD` for each file. Where you have to ask or guess, the handbook is wrong: mend it there and then.
 
-**What the floor is not yet.** To go higher, start here and not with what already works: [mma.txt](mma.txt) is the next milestone, [ten.txt](ten.txt) says box by box what the ten styles miss; *Known to fail today*, at the end, what is wrong; *Right now* in [PLAN.md](PLAN.md) what comes next.
+**What the floor is not yet.** To go higher, start here and not with what already works: [mma.txt](mma.txt) is the milestone we are on, [ten.txt](ten.txt) says box by box what the ten styles miss; *Known to fail today*, at the end, what is wrong; *Right now* in [PLAN.md](PLAN.md) what comes next.
 
 **The three pages the owner uses** (private; ask for the live version before changing one, and change only what changed):
 | Page | Files |
@@ -57,7 +60,9 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 | [Count a fight](https://claude.ai/artifact/Kimghx7Pb4CdrEjpcU7RU2) | `index.html` out of `count/`, the rest except `words.js` out of `fighters/`. Its red bars (`OURS`) are typed in |
 | [Book of fighting styles](https://claude.ai/artifact/PiATisxgkiVjem6Peern4X) | `index.html book.json clips.json` out of `fighters/book/` |
 
-**Working with the owner.** Short, plain words, the result first, a picture or a link before an explanation. Say what is weak and what was not checked without being asked. One question at the end at most, and only if the answer changes what you do. They correct the direction quickly and are usually right: write it down the same day, in their words.
+How to use what people counted there: Count a fight** ([the page](https://claude.ai/artifact/Kimghx7Pb4CdrEjpcU7RU2), source in `count/`; the owner said yes, 26 December). Nobody has published counts of Kyokushin fights, so the owner taps what one fighter does in a real final. First a warm-up with our own fighter, whose blows we know: that says how far a count can be trusted. Counts lie in the page's store, collection `counts` (events with the time in the video). Before using them: at least two counts of the same minute that agree. The page needs `fighter.js`, `shadow.js`, `model.json` and `poses.json` beside it; the red bars (`OURS`) are typed in, count them again after a training.
+
+**Working with the owner.** Short, plain words, the result first, a picture or a link before an explanation. Say what is weak and what was not checked without being asked. One question at the end at most, and only if the answer changes what you do. They correct the direction quickly and are usually right: write it down the same day, in their words, as a rule in [lessons.md](lessons.md). No talk of what waits (weapons, conditions) while the core is open.
 
 ## The ten rules that cost the most
 
@@ -72,7 +77,7 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 9. **Look at what a group holds before quoting its number,** and at the year: taekwondo of 2005 is another sport than that of 2025.
 10. **What is used twice goes into the repository the same day.** The trained brain itself was found only on a machine that gets wiped. It is `brain.npz` now.
 
-**How far are we?** `python3 tools/known.py`, not a feeling. Its last part is the ten styles we finish first; what is missing for each stands in [ten.txt](ten.txt).
+**How far are we?** `python3 tools/known.py`, not a feeling. Its last part is the ten styles we finish first (nine, since sumo is out); what is missing for each stands in [ten.txt](ten.txt).
 
 ## Is the material itself right?
 
@@ -131,7 +136,7 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 
 ## Tools
 
-**Ours** (what each file does: [README.md](README.md#files)). In `tools/`: `setup.sh` an empty machine, `check.sh` every check, `fair.mjs` who wins too often, `shot.cjs` pictures of one blow or the page, `pages.cjs` both pages on phone and wide screen, `walk.cjs` a strip of somebody walking, `drawn-look.py` find and draw pieces of GrappleMap, `paper.py` medical papers with their tables. In `../moves/`: readers for Harmony4D (`two.py`), GrappleMap (`drawn.py`), BVH (`bvh.py`).
+**Ours** (what each file does: [README.md](README.md#files)). In `tools/`: `setup.sh` an empty machine, `check.sh` every check, `handbook.py` does the handbook name every file and only real ones, `known.py` how far are we, `strip.cjs` a film strip of a moment, `film.cjs` a whole film, `style.mjs` one style on one line, `quotes.py` do the quotes stand on their pages, `rebuild.sh` does everything come back, `refit.sh` after a training, `fair.mjs` who wins too often, `shot.cjs` pictures of one blow or the page, `pages.cjs` both pages on phone and wide screen, `walk.cjs` a strip of somebody walking, `drawn-look.py` find and draw pieces of GrappleMap, `paper.py` medical papers with their tables. In `../moves/`: readers for Harmony4D (`two.py`), GrappleMap (`drawn.py`), BVH (`bvh.py`).
 
 | Others' tools | For | How far |
 |---|---|---|
@@ -164,14 +169,12 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 
 A site that refuses or asks for proof that no robot reads is left alone, and the owner is told what a person could fetch there.
 
-## Known to fail today (26 December 2026)
+## Known to fail today (27 December 2026)
 
 Anything else that fails is new.
 
 - `fights.mjs`: 12 to 15 of 90 lines, changing a little with the bouts (run it to see which). `fair.mjs`: nobody.
 - `words-check.mjs`: one odd between conditions, 22% instead of at least 25. It waits with the conditions.
-- The master is nearly even with boxers (53%); `choke` and `rise` are never used.
-
-## Working with the owner
-
-Plain short words, pictures first. Say what changed, what is weak and what was not checked. One question at the end, at most. No talk of what waits (weapons, conditions) while the core is open. A correction becomes a rule in [lessons.md](lessons.md) the same day.
+- `joints`: 3 of 92 clips, `armbar` (knee 163), `hip` and `turn` (elbow 160, 158), each a few degrees over.
+- The master lands too little and throws too often ([mma.txt](mma.txt)); `choke` is hardly ever used.
+- The red bars on *Count a fight* are older than the new habits.

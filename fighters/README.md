@@ -70,7 +70,9 @@ It sees the other fighter 0.2 seconds late, as a person does.
 
 `chop`, `ridge`, `hammer` and `spear` come from karate recordings (G1 Moves), `push` from tai chi, four times faster than it was done there. `elbow`, `knee` and `legkick` come from the same recordings. They only touched each other lightly, so the harm these do is chosen by us too (`HARM`). A low kick goes under a block.
 
-**A fight for a film.** `node fighters/tools/film.cjs OUT.mp4 "mma master" "muay thai" 60` plays 60 takes, keeps the best one, plans the shots and films it with the game's simple skin gone and real bodies on. The last word before the width is the look: `film`, `depth` (near is white) or `bones` (coloured points as OpenPose draws them, near enough, not yet tried in a video model); same take, same camera, so the three lie exactly over each other. `STILLS=2` gives small pictures to look at first. `film.html` shows the same live. 
+## A fight for a film
+
+`node fighters/tools/film.cjs OUT.mp4 "mma master" "muay thai" 60` plays 60 takes, keeps the best one, plans the shots and films it with the game's simple skin gone and real bodies on. The last word before the width is the look: `film`, `depth` (near is white) or `bones` (coloured points as OpenPose draws them, near enough, not yet tried in a video model); same take, same camera, so the three lie exactly over each other. `STILLS=2` gives small pictures to look at first. `film.html` shows the same live. 
 Four steps, each needs the one before (24 pictures a second, `take12` is the take the first step chose):
 1. `node tools/film.cjs WORK/t.raw "mma master" "muay thai" 60 film 960 "" 24` : plays the takes, writes only the movement and names the take.
 2. `python film/pose.py ASSETS WORK/t.raw WORK/t.bin 24` : puts the bodies on, the whole fight at once (about 6 minutes on 4 cores for 1,574 pictures). It keeps its answer in `t.npz`: **delete that file when a recording changed**, or it is used again. Needs a Python with torch (CPU) and `mhr`; `mhr-download-assets --lod 1` fetches the assets (700 MB, not in the repository).
@@ -78,7 +80,11 @@ Four steps, each needs the one before (24 pictures a second, `take12` is the tak
 4. `TAKE=WORK/t.bin node tools/film.cjs OUT.mp4 "mma master" "muay thai" 60 film 1280 take12 24`, then the same with `depth` and `bones` (65 s of film: about 5 minutes each).
 The two actors are invented, nobody's likeness: `film/people.py ASSETS` paints them and writes `man0.json`, `man1.json`; `film/muscle.npz` holds their muscle, `film/cloth.js` the shorts. Parts: `film/director.js` (which take, which shots, slow motion), `film/scene.js` (place, light, camera, skin, eyes, hair), `bout(a, b, seed, gap, { seconds })` (the slower rhythm). The game is not touched by any of it. three.js: MIT, `film/three-LICENSE.txt`.
 
-**The MMA master.** `school.master()` holds six styles and changes between them; event `style` says which (`style`, `stance`).
+## The MMA master
+
+`school.master()` holds six styles (boxing, kickboxing, Muay Thai, freestyle wrestling, judo, jiu-jitsu) and changes between them as the fight goes; event `style` says which (`style`, `stance`). He waits, keeps his distance and strikes in bursts. No extra strength. Use him like any card: `school.bout(school.master(), school.style('boxing'), 'seed')`. How good he is: [mma.txt](mma.txt).
+
+## On the ground
 
 **Turned over** (event `turn`). Who is held on the ground, struggles to the end and has more breath left turns the other one over and is on top for a second. After a throw or a hold on the ground everybody gets up (three quarters of a second in the pictures). Nobody lies there longer than about four seconds: that is wanted.
 
@@ -88,7 +94,7 @@ A block does not stop a grab. Who is held can struggle (`out`): out sooner, but 
 
 | File | What it does |
 |---|---|
-| `stances.txt`, `stances.py`, `measure/` | how a style stands between blows: only measured ones, 4 so far, with where each comes from |
+| `stances.txt`, `stances.py`, `measure/` | how a style stands between blows: only measured or drawn ones, with where each comes from |
 | `styles.txt`, `styles.py`, `words.js`, `words-check.mjs` | the style book, and plain words to a card |
 | `measure.py` | recorded blows to `moves.json` |
 | `ring.py`, `train.py`, `pack.py` | rules, training, `model.json` |
@@ -97,7 +103,13 @@ A block does not stop a grab. Who is held can struggle (`out`): out sooner, but 
 | `ten.txt`, `favourites.txt` | the ten styles we finish first, what each still misses; the three moves a style uses most, from counts |
 | `fights.txt`, `rules.txt`, `fights.mjs`, `habits.mjs`, `par.mjs` | what real bouts look like, and making ours look like them |
 | `own/`, `poses.py` | recordings that belong to one style; all recordings to `poses.json` |
-| `tools/` | an empty machine made ready, every check in one go, pictures of a blow, papers with their tables |
+| `tools/`, `measure/` | every tool, one line each: [measure/README.md](measure/README.md) |
+| `out.txt` | styles the owner left out |
+| `mma.py`, `mma.json` | the MMA master: how his picker is taught, and his settings |
+| `traits.txt` | quoted sentences on how a style thinks |
+| `film/`, `film.html` | a fight as a film |
+| `hands.json` | how the fingers are held |
+| `repos.md`, `science.md`, `lessons.md` | projects found, what research measured, what we paid to learn |
 | `fighter.js`, `serve.mjs` | the model for games, and over the web |
 | `grow.py`, `master.py` | carries an old model over to new moves; the test whether the model is complete |
 | `odds.py`, `odds.json` | the odds: fair by nature, skewed by condition. Run it after training, before `pack.py` |
@@ -106,7 +118,7 @@ A block does not stop a grab. Who is held can struggle (`out`): out sooner, but 
 | `exam.mjs` | does the card show in the fight |
 | `index.html`, `shadow.js`, `poses.json` | the test page: who is who |
 | `ground.txt` | 22 ways to move on the ground and get up, each with its teacher and page (`measure/ground-look.py` shows them) |
-| `mma.txt` | the next milestone: what the MMA master must do, with sources. Counted by `measure/ufc.py` (22,594 rounds), `measure/grapplers.py` (real jiu-jitsu, move after move), `measure/ground.py` (the map of the ground) |
+| `mma.txt` | the milestone we are on: what the MMA master must do, with sources. Counted by `measure/ufc.py` (22,594 rounds), `measure/grapplers.py` (real jiu-jitsu, move after move), `measure/ground.py` (the map of the ground) |
 | `flesh.js`, `body.json`, `body.py`, `builds.txt` | a real human body on every fighter: MakeHuman's (CC0), as tall and heavy as the people of the style were measured. .1 ms a body |
 | `bones.py`, `measure/joints.py` | bones keep their length, knees bend one way; and the check of every move |
 | `measure/balance.mjs` | does each stance stand, or would he fall over; with the front foot's share beside real karateka on force plates (`measure/plates.py`) |
@@ -115,22 +127,18 @@ Train again: `bash fighters/tools/setup.sh WORK`, then `python fighters/train.py
 
 ## Exam
 
-`node fighters/exam.mjs` gives the numbers for the model in the folder. This one, 26 December 2026, 47 moves with throws, holds and locks, 1,000 rounds:
+`node fighters/exam.mjs` gives the numbers for the model in the folder. This one, 27 December 2026:
 
 | Question | Answer |
 |---|---|
-| Does behaviour follow the card? (1 is perfectly) | blows a second .86, chains .94, feints .93, blocks not ducks .96, answers .74, distance .60 |
-| Does it throw its favourites? | 72%, by chance 6% |
-| Three bouts watched, which of the 377 is it? | right first 83%, among five 95%, among twenty 99% |
-| Against simple opponents | one blow over and over 71% won, block and poke 95%, pressing anything 74% |
-| Fair on average? | 92% of all 377 named fighters win 30 to 70%, 68% win 40 to 60% (`balance.py`, 192 bouts each). Weakest: devon wrestling 22%. Strongest: berserker 95%, tinku 93%, swarming 85%. **Who attacks without end wins too often** |
-| Odds as asked? (`odds.py`, cards it never met) | asked 73%, won 71%; asked 88%, won 84%; asked 95%, won 90% |
-| Drunk against calm, both boxers | not looked after now. A drunk karate fighter still beats a calm muay thai fighter 42% of the time, an angry boxer a calm one 54%: both too often |
-| Fair pair by pair? (40 styles, 780 pairs, 32 bouts each) | not measured for this model |
+| Does behaviour follow the card? (1 is perfectly) | chains .95, feints .94, blocks not ducks .89, blows a second .84, answers .76, distance .60 |
+| Does it throw its favourites? | 70%, by chance 6% |
+| Three bouts watched, which of the 376 is it? | right first 84%, among five 97%, among twenty 99% |
+| Against simple opponents | one blow over and over 73% won, block and poke 92%, pressing anything 72% |
+| Like counted real fights? (`fights.mjs`) | 76 of 90 numbers; 16 styles win 40 to 60% each |
+| Any 60 fighters, not only those 16 | the weakest tenth wins 19%, the strongest 82%: **characters and little-known styles are not even yet** |
 
-**The master** (`master.py`, 222 styles that fight with the body): wins 74%, but **not passed**: a quarter of his time he is tinku, which wins 84% alone. Taking away all kicks or all throws did not hurt him in the first run.
-
-Weak: endless attack; `choke` and `rise` are never used; `reap` too often; distance follows the card least; some pairs of styles are hopeless for one side. `odds.py` gives every card its balance, also one without a name in the book. The words for a condition (`STATE` in `words.js`) and how much each weighs are our own guesses, not measured from real people.
+What a condition does to the odds (drunk, angry, champion) was last measured before the new rules; `odds.py` and `words-check.mjs` do it. Weak: distance follows the card least; `choke` is hardly ever used.
 
 ## Asked for by the owner, for later
 

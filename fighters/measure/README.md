@@ -1,0 +1,61 @@
+# Every tool and measuring script, one line each
+
+How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the python of `tools/setup.sh` for `.py`. Read this before writing a new one.
+
+## Every day
+
+| Tool | Question it answers |
+|---|---|
+| `tools/check.sh PYTHON [part]` | everything still right? Parts: book, body, rules, words, fights, exam |
+| `tools/handbook.py` | does the handbook name every file, and only files that exist |
+| `tools/known.py` | how far are we, style by style |
+| `fights.mjs`, `tools/style.mjs STYLE` | is a style like counted real fights; the same for one style on one line |
+| `tools/fair.mjs` | does every fitted style win about half |
+| `tools/strip.cjs A B MOVE OUT.png` | how does a moment look. Look before calling anything done |
+| `tools/shot.cjs`, `tools/walk.cjs`, `tools/pages.cjs` | one blow big; stepping; the pages on phone and wide screen |
+
+## The MMA master
+
+| Tool | Question it answers |
+|---|---|
+| `mma.mjs [bouts] [styles]` | how often he wins, and with which mix |
+| `mma-real.mjs` | he beside 22,594 counted UFC rounds |
+| `mma-ring.py` | is he the same in training and in the game |
+| `loses.mjs [style]` | where he loses his health, and to what |
+| `overfit.mjs` | did he only learn his opponents by heart |
+| `ufc.py`, `grapplers.py` | the counts themselves: real MMA, real jiu-jitsu |
+
+## Why does a style do that
+
+| Tool | Question it answers |
+|---|---|
+| `defence.mjs [style]` | what does it defend against, and with what |
+| `miss.mjs A STYLE "others"` | why do its blows miss: too far, too close, dodged |
+
+## The body
+
+| Tool | Question it answers |
+|---|---|
+| `joints.py`, `sides.mjs` | can a real body do this; is left on the left. Run both on every new recording |
+| `balance.mjs`, `plates.py` | would he fall over; how real karateka carry their weight |
+
+## From a recording to a fighter
+
+| Tool | What it makes |
+|---|---|
+| `karate-stances.py`, `karate-punch.py` | stance and back-hand punch of Shotokan and Goju-ryu (Porto, CC0) |
+| `shotokan-steps.py` | how Shotokan steps (Carnegie Mellon 135) |
+| `karate-bouts.py` | counts out of 20 point karate bouts |
+| `kyokushin-fetch.py`, `kyokushin_read.py`, `kyokushin_bones.py` | single files out of the 9.9 GB zip; reading them, adults only; onto our skeleton |
+| `kyokushin.py`, `kyokushin-guard.py`, `kyokushin-moves.py` | its stance; its guard; `own/kumite.json`. Order of all of them: first lines of `kyokushin-moves.py` |
+| `kyokushin-speed.py`, `kyokushin-distance.py`, `kyokushin-book.py` | how fast; how near; the pictures for the book |
+| `grapplemap.py`, `ground.py`, `ground-look.py`, `tools/drawn-look.py` | drawn grappling: how low and bent; the map of the ground; pieces by number; find and draw pieces |
+| `film.py` | a piece of film to bodies: slow moves only |
+
+## Setting up, saving, papers
+
+| Tool | What it does |
+|---|---|
+| `tools/setup.sh`, `tools/rebuild.sh`, `tools/refit.sh` | an empty machine; does everything come back out of the repository; everything after a training, in order |
+| `tools/paper.py`, `tools/quotes.py` | medical papers with their tables; do our quotes stand on their pages |
+| `tools/film.cjs` | a whole fight as a film ([how](../README.md#a-fight-for-a-film)) |

@@ -52,6 +52,24 @@ Numbers of different studies do not mix: each used another plate. Only compare i
 - **The shoulder is not a ball on the trunk.** Measured with pins in the bones: when the arm goes up, the collar bone rises about 6 degrees and swings back 16, and of every 3 degrees the blade gives about 1 (2.4 to 1 forwards, 2.1 to 1 sideways) ([Ludewig and others 2009](https://pmc.ncbi.nlm.nih.gov/articles/PMC2657311/)). A body whose arm turns alone looks torn off at the shoulder.
 - **Not found free:** girths of trained fighters part by part (chest, thigh, neck). The men's build in the film is ours, by eye.
 
+## Measured by us on recordings
+
+Kyokushin, adults only, out of the open set (CC0). The ring does not use these yet.
+
+Measured on 8 adults (`measure/kyokushin-speed.py`), first movement to furthest point: punch .40 s, front kick .50, low round kick .46, high round kick .53, spinning back kick .40; top speed of wrist or ankle 6.7, 7.2, 8.6, 8.3, 8.1 m/s.
+
+Distance, 6 adults, 142 blows against another adult (`measure/kyokushin-distance.py`), hips to hips, metres on legs of .80:
+
+| | Gap when ready | Gap when it lands | Attacker goes in | Defender goes back | Gap 1 s later |
+|---|---|---|---|---|---|
+| Punch | 1.04 | .91 | .32 | .13 | 1.04 |
+| Front kick | 1.26 | 1.12 | .41 | .28 | 1.16 |
+| Low round kick | 1.21 | .97 | .30 | .08 | 1.17 |
+| High round kick | 1.28 | .97 | .34 | .03 | 1.27 |
+| Spinning back kick | 1.23 | .88 | .42 | .03 | 1.16 |
+
+This is practice with a partner, not a fight. **The ring does not use these yet**: they go in with the next training. The recordings of a style lie in [own/](own/), named after its stance; the drawing plays them before the shared ones.
+
 ## The condition
 
 - **Tired:** in one study tired boxers lost only about 4% of their punch force, their weakest punches 10% ([2025](https://pubmed.ncbi.nlm.nih.gov/41463652/)). Twelve tired karate fighters answered 7 to 14% slower with fist and leg ([2023](https://pubmed.ncbi.nlm.nih.gov/36743962/)); seven tired taekwondo fighters kicked with less force but not measurably slower ([2017](https://pubmed.ncbi.nlm.nih.gov/27592682/)). In the ring up to 26 December a man without breath lost 40% of his force and no speed: wrong both ways. For the second training: 14% slower, 10% softer. How fast breath runs out and comes back is our own rule, nobody's number.
