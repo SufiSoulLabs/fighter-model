@@ -1,0 +1,8 @@
+{
+ "boxing": {"cover": 18, "halt": 6, "punish": 8},
+ "kickboxing": {"cover": 4, "halt": 3},
+ "muay thai": {"cover": 20, "halt": 8, "punish": 16},
+ "freestyle wrestling": {"cover": 18, "timed": 8},
+ "judo": {"cover": 6},
+ "brazilian jiu-jitsu": {"cover": 6}
+}

@@ -17,6 +17,8 @@ P = json.loads((h / 'par.json').read_text()) if (h / 'par.json').exists() else {
 for n, s in S.items(): s.pop('lean', None); s.pop('par', None); s |= {'lean': L[n]} if L.get(n) else {}; s |= {'par': P[n]} if n in P and L.get(n) else {}
 C = json.loads((h / 'chain.json').read_text())     # combinations: the numbers, and the sports that throw them
 for n, s in S.items(): s.pop('chain', None); s |= {'chain': 1} if n in C['styles'] else {}
+W = json.loads((h / 'sense.json').read_text())     # the good judgement of the specialists
+for n, s in S.items(): s.pop('sense', None); s |= {'sense': W[n]} if n in W else {}
 gone = {l.split('|')[0].strip() for l in (h / 'out.txt').read_text().splitlines() if l and l[0] != '#'}; assert not set(L) - set(S) - gone, set(L) - set(S)
 (h / 'styles.json').write_text(json.dumps(S, ensure_ascii=False, separators=(',', ':'))); (h / 'stances.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
 if (h / 'model.json').exists(): m = json.loads((h / 'model.json').read_text()); m |= {'styles': S, 'stances': out, 'chain': C}; (h / 'model.json').write_text(json.dumps(m, ensure_ascii=False, separators=(',', ':')))

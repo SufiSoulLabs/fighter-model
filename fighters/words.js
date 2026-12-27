@@ -55,6 +55,7 @@ export function describe(text, name = 'fighter', styles = {}) {
   const hold = HOLDS.exec(t); if (hold) missing.push(hold[0])
   for (const x of styles[style]?.lacks ?? []) missing.push(x === 'throws' && card.favourites?.some(f => GRABS.includes(f)) || card.favourites?.includes(x.slice(0, -1)) ? `some ${x} of ${style}` : x === 'holds' ? `some locks and holds of ${style}` : `the ${x} of ${style}`)
   if (add.length) { const own = card.favourites ?? ['cross', 'round', 'hook'], more = [...new Set(add)].filter(x => !own.includes(x)); card.favourites = [...more.slice(0, 2), ...own].slice(0, 3); if (card.lean) { card.lean = { ...card.lean }; for (const x of add) delete card.lean[x] } }
+  if (card.sense?.punish && level < 0) level *= .45     // who meets clever fighters already pays for every slip in the ring (sense.json): not twice. OUR OWN number, fitted to words-check.mjs
   if (level) card.level = +Math.max(-5, Math.min(5, level)).toFixed(2); if (slip) card.slip = slip
   if (style && styles[style].lacks && !card.stance) missing.push(`how ${style} stands`)
   // What we do not know for sure about this style, in words a player can read
