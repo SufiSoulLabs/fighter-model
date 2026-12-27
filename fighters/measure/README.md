@@ -11,7 +11,7 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `tools/known.py` | how far are we, style by style |
 | `fights.mjs`, `tools/style.mjs STYLE` | is a style like counted real fights; the same for one style on one line |
 | `tools/fair.mjs` | does every fitted style win about half |
-| `tools/strip.cjs A B MOVE OUT.png` | how does a moment look. Look before calling anything done |
+| `tools/strip.cjs A B MOVE OUT.png` | how does a moment look; `"straight>cross"` for two blows in a row. Look before calling anything done |
 | `tools/shot.cjs`, `tools/walk.cjs`, `tools/pages.cjs` | one blow big; stepping; the pages on phone and wide screen |
 
 ## The MMA master
@@ -21,6 +21,7 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `mma.mjs [bouts] [styles]` | how often he wins, and with which mix |
 | `mma-real.mjs` | he beside 22,594 counted UFC rounds |
 | `mma-ring.py` | is he the same in training and in the game |
+| `chains.mjs A B [bouts] [gap]` | which blow follows which, and how many in a row. Gap .6 to see combinations, 1 to cut attacks |
 | `loses.mjs [style]` | where he loses his health, and to what |
 | `overfit.mjs` | did he only learn his opponents by heart |
 | `ufc.py`, `grapplers.py` | the counts themselves: real MMA, real jiu-jitsu |

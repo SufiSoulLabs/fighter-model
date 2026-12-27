@@ -47,6 +47,7 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 | `brain.npz` | the rules in `ring.py`, about an hour | `train.py` |
 | `mma.json`: the MMA master's picker | the brain, about 4 minutes | `mma.py` |
 | `odds.json`, `model.json` | the brain | `odds.py`, `pack.py` |
+| `chain.json`: combinations | written by hand from [science.md](science.md#which-blow-follows-which) and our own numbers; `stances.py` and `pack.py` carry it into the cards and the model | - |
 | `habits.json`, `par.json` | `fights.txt`, `rules.txt`, the model | `habits.mjs`, `par.mjs` |
 
 **How we know that this is true:** on 26 December a fresh copy was followed with nothing else at hand. Moves, bodies, styles, stances and model came out the same to the last byte. It also showed what was missing: one script that ran only on our machine, and four tools we used every day and had never saved. All are in now. The recordings came last and failed: the script did not know where the Kyokushin ones live. Mended, and then `clips.json` and `matched.json` came out the same too. Done again on 27 December after the handbook was put in order: empty folder, `setup.sh` (20 s), `rebuild.sh quick` all the same, every part of `check.sh` but the exam, the MMA master wins as often there. Not repeated that day: fetching the recordings, the body, teaching the master. **Do it again before every big step, and whenever somebody says the handbook is complete:** `bash fighters/tools/rebuild.sh WORK PYTHON` does all of it and says `same` or `BAD` for each file. Where you have to ask or guess, the handbook is wrong: mend it there and then.
@@ -136,7 +137,7 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 
 ## Tools
 
-**Ours** (what each file does: [README.md](README.md#files)). In `tools/`: `setup.sh` an empty machine, `check.sh` every check, `handbook.py` does the handbook name every file and only real ones, `known.py` how far are we, `strip.cjs` a film strip of a moment, `film.cjs` a whole film, `style.mjs` one style on one line, `quotes.py` do the quotes stand on their pages, `rebuild.sh` does everything come back, `refit.sh` after a training, `fair.mjs` who wins too often, `shot.cjs` pictures of one blow or the page, `pages.cjs` both pages on phone and wide screen, `walk.cjs` a strip of somebody walking, `drawn-look.py` find and draw pieces of GrappleMap, `paper.py` medical papers with their tables. In `../moves/`: readers for Harmony4D (`two.py`), GrappleMap (`drawn.py`), BVH (`bvh.py`).
+**Ours** (what each file does: [README.md](README.md#files)). In `tools/`: `setup.sh` an empty machine, `check.sh` every check, `handbook.py` does the handbook name every file and only real ones, `known.py` how far are we, `strip.cjs` a film strip of a moment, `film.cjs` a whole film, `style.mjs` one style on one line, `quotes.py` do the quotes stand on their pages, `rebuild.sh` does everything come back, `refit.sh` after a training, `refit-some.sh` some styles after a change of the rules, `fair.mjs` who wins too often, `shot.cjs` pictures of one blow or the page, `pages.cjs` both pages on phone and wide screen, `walk.cjs` a strip of somebody walking, `drawn-look.py` find and draw pieces of GrappleMap, `paper.py` medical papers with their tables. In `../moves/`: readers for Harmony4D (`two.py`), GrappleMap (`drawn.py`), BVH (`bvh.py`).
 
 | Others' tools | For | How far |
 |---|---|---|
@@ -173,8 +174,8 @@ A site that refuses or asks for proof that no robot reads is left alone, and the
 
 Anything else that fails is new.
 
-- `fights.mjs`: 12 to 15 of 90 lines, changing a little with the bouts (run it to see which). `fair.mjs`: nobody.
-- `words-check.mjs`: one odd between conditions, 22% instead of at least 25. It waits with the conditions.
+- `fights.mjs`: 11 to 15 of 90 lines, changing a little with the bouts (run it to see which). `fair.mjs`: nobody.
+- `words-check.mjs`: one odd between conditions, 24% instead of at least 25 (25.4% over 1,500 bouts, 34 before the combinations: they make a small weakness cost more). It waits with the conditions.
 - `joints`: 3 of 92 clips, `armbar` (knee 163), `hip` and `turn` (elbow 160, 158), each a few degrees over.
 - The master lands too little and throws too often ([mma.txt](mma.txt)); `choke` is hardly ever used.
 - The red bars on *Count a fight* are older than the new habits.

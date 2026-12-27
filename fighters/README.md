@@ -82,6 +82,8 @@ The two actors are invented, nobody's likeness: `film/people.py ASSETS` paints t
 
 ## The MMA master
 
+**Combinations.** Boxing, kickboxing (Dutch, American), Muay Thai, savate, sanda, mixed martial arts and the master throw them: jab then straight most, hand after hand. The event `start` then says `side`: `r` is the front hand, `l` the back one; mirror the clip if it was recorded with the other hand (`hand()` in shadow.js does). The numbers are in `chain.json`: how many attacks are combinations is fitted to counted boxing, the rest is our own.
+
 `school.master()` holds six styles (boxing, kickboxing, Muay Thai, freestyle wrestling, judo, jiu-jitsu) and changes between them as the fight goes; event `style` says which (`style`, `stance`). He waits, keeps his distance and strikes in bursts. No extra strength. Use him like any card: `school.bout(school.master(), school.style('boxing'), 'seed')`. How good he is: [mma.txt](mma.txt).
 
 ## On the ground
@@ -133,9 +135,9 @@ Train again: `bash fighters/tools/setup.sh WORK`, then `python fighters/train.py
 |---|---|
 | Does behaviour follow the card? (1 is perfectly) | chains .95, feints .94, blocks not ducks .89, blows a second .84, answers .76, distance .60 |
 | Does it throw its favourites? | 70%, by chance 6% |
-| Three bouts watched, which of the 376 is it? | right first 84%, among five 97%, among twenty 99% |
+| Three bouts watched, which of the 376 is it? | right first 85%, among five 97%, among twenty 99% |
 | Against simple opponents | one blow over and over 73% won, block and poke 92%, pressing anything 72% |
-| Like counted real fights? (`fights.mjs`) | 76 of 90 numbers; 16 styles win 40 to 60% each |
+| Like counted real fights? (`fights.mjs`) | 79 of 90 numbers; 16 styles win 40 to 60% each |
 | Any 60 fighters, not only those 16 | the weakest tenth wins 19%, the strongest 82%: **characters and little-known styles are not even yet** |
 
 What a condition does to the odds (drunk, angry, champion) was last measured before the new rules; `odds.py` and `words-check.mjs` do it. Weak: distance follows the card least; `choke` is hardly ever used.

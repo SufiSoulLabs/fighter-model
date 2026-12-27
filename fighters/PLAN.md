@@ -50,9 +50,9 @@ Read this first if a chat was cut off. Numbers that a tool can count are not typ
 
 **Working on: the MMA master, until he is a true master.** The owner, 27 December: heavy hits and combinations as in Street Fighter "but wait till he's a true master first". Where he stands, with every number: *THE MASTER NOW* in [mma.txt](mma.txt). What is left, in this order:
 
-1. **Real combinations.** Which blow follows which in real MMA, from counted fights; then he throws them. No count found yet; nothing is searched yet either. No count: say so, do not invent any.
-2. **Land more:** 33 of 100 blows, real men 44. It fell from 39 when everybody he meets in himself began to defend better.
-3. **Takedowns:** 4.7 a minute, real .27. They are his best pictures, so how many stay is the owner's choice.
+1. **Land more:** 34 of 100 blows, real men 44. It fell from 39 when everybody he meets in himself began to defend better.
+2. **Combinations, the rest.** Built 27 December for him and seven sports, after counted boxing ([science.md](science.md#which-blow-follows-which)). Still open: 42 of 100 attacks are combinations, real about 50; three and more are rare; which kick follows which punch has no count.
+3. **Takedowns:** 4 a minute, real .27. They are his best pictures, so how many stay is the owner's choice.
 4. **His own stances:** boxing, kickboxing, Muay Thai and judo have no recorded one, so these four look alike. KickCap would give kickboxing; a person has to download it (*Recordings*).
 5. **Somebody who trains MMA watches him.** Nobody has. He is not a master before that.
 
@@ -69,7 +69,7 @@ Read this first if a chat was cut off. Numbers that a tool can count are not typ
 | Book | [272 real styles, 1,548 named moves](book/README.md), 97% of the names found on a source page; 641 moves can be watched, most of them only an example | `book/match.py` |
 | Fighters | 376: 271 styles and 105 characters. Sumo is out ([out.txt](out.txt)). 47 shared moves; three favourites each. How a style thinks comes only from counts, rules or a quoted page; no source = the middle | `tools/known.py`, `styles.py` |
 | Own bodies | Stances: only measured or drawn ones ([stances.txt](stances.txt)). Own blows: Kyokushin, Shotokan, Goju-ryu. Own steps: Shotokan | `tools/known.py` |
-| Like real fights | 76 of 90 counts, 16 styles all win 40 to 60%, nobody defends against nothing. A game bout is taken 1.5 times as quick as a real one: our choice | `fights.mjs`, `tools/fair.mjs` |
+| Like real fights | 79 of 90 counts, 16 styles all win 40 to 60%, nobody defends against nothing. A game bout is taken 1.5 times as quick as a real one: our choice | `fights.mjs`, `tools/fair.mjs` |
 | Told apart | the right one of 376 first 84%, among five 97% | `exam.mjs` |
 | MMA master | beats all six of his styles, boxers least. Not finished | `measure/mma.mjs`, `measure/mma-real.mjs` |
 | Full master (every style) | **not passed**, he hid in one style; not run since the new rules | `master.py` |

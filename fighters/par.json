@@ -1,11 +1,11 @@
 {
- "boxing": 2.891,
- "kickboxing": 1.663,
- "dutch kickboxing": 0.542,
- "american kickboxing": 0.414,
- "muay thai": 1.978,
- "savate": 1.07,
- "sanda": 0.415,
+ "boxing": 1.657,
+ "kickboxing": 0.897,
+ "dutch kickboxing": 0.394,
+ "american kickboxing": 0.299,
+ "muay thai": 1.411,
+ "savate": 0.693,
+ "sanda": 0.364,
  "kyokushin": 0.589,
  "judo": 0.876,
  "taekwondo": 1.094,
@@ -14,5 +14,5 @@
  "freestyle wrestling": 0.596,
  "sambo": 1.801,
  "brazilian jiu-jitsu": 0.539,
- "mixed martial arts": 0.35
+ "mixed martial arts": 0.304
 }

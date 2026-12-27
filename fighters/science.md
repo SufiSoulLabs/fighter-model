@@ -16,6 +16,17 @@ Rule: whatever is built this way is marked `built`, never `recorded`. A number i
 
 Numbers of different studies do not mix: each used another plate. Only compare inside one study.
 
+## Which blow follows which
+
+What was counted. Our numbers beside it: `measure/chains.mjs`.
+
+- **Jab, then straight** is the most common combination in professional boxing; for middleweights jab, jab. Twelve kinds make up 43 to 64% of them, by weight class (24 bouts, [Harries and O'Donoghue 2012](https://www.sponet.de/Record/4027122), summary only: its table 1 not seen).
+- **About half of the attacks are combinations:** single 41 to 50%, combinations 47 to 52% (12 finals of the women's world championships 2023, [PMC12452553](https://pmc.ncbi.nlm.nih.gov/articles/PMC12452553/)).
+- **Two to five punches in a row** 78 to 103 times a bout, six or more 7 to 17 times, both boxers together (73 bouts, Tokyo 2020, [MDPI](https://doi.org/10.3390/app142210683)).
+- **A punch in a combination is slower** than a single one: 7.5 to 8.0 against 9.26 m/s (10 boxers, [Piorkowski 2011](https://pubmed.ncbi.nlm.nih.gov/21560747/), summary only). Not built.
+- **Kickboxing:** winners make more attacks of three and more ([17 Glory matches](https://pubmed.ncbi.nlm.nih.gov/39191384/), summary only).
+- **Not found:** which blow follows which in MMA or Muay Thai; the time between two punches.
+
 ## How moves work
 
 - **Round kick:** the power comes from turning the hips fast, lifting the leg sideways, stretching the knee and moving the body towards the target. Muay Thai is quicker from start to hit (1.02 s against 1.54 s in taekwondo) and rises more; karate and taekwondo snap the knee faster ([Gavagan 2017](https://pubmed.ncbi.nlm.nih.gov/28841670/)). **This is how one kick can be made into three styles**, from the whole paper (middle values of 8 experts each):
