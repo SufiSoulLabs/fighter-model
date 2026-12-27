@@ -111,7 +111,8 @@ A block does not stop a grab. Who is held can struggle (`out`): out sooner, but 
 | `traits.txt` | quoted sentences on how a style thinks |
 | `film/`, `film.html` | a fight as a film |
 | `hands.json` | how the fingers are held |
-| `repos.md`, `science.md`, `lessons.md` | projects found, what research measured, what we paid to learn |
+| `method.md`, `lessons.md` | how we work; what we paid to learn |
+| `sources.md`, `repos.md`, `science.md` | every source used or left, and why; the raw list of 389 projects; what research measured |
 | `fighter.js`, `serve.mjs` | the model for games, and over the web |
 | `grow.py`, `master.py` | carries an old model over to new moves; the test whether the model is complete |
 | `odds.py`, `odds.json` | the odds: fair by nature, skewed by condition. Run it after training, before `pack.py` |

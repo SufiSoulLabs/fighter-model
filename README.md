@@ -15,11 +15,24 @@ The model puts together a fighting style for him. Every style starts with an eve
 | [`fighters/science.md`](fighters/science.md) | What research has measured, and what we do with it |
 | [`fighters/START.md`](fighters/START.md) | **The handbook, first page:** what gave most, what cost most, recipes, tools, where to look |
 | [`fighters/PLAN.md`](fighters/PLAN.md) | The handbook: mission, decisions, to-do list, every link |
+| [`fighters/method.md`](fighters/method.md) | How we work: what to do in which order, when to believe a number |
+| [`fighters/sources.md`](fighters/sources.md) | Every recording, project, paper and site we looked at, used or left, and why |
 | [`fighters/lessons.md`](fighters/lessons.md) | What was learned on the way |
 | [`moves/`](moves/README.md) | Tools that find, fetch and read free recordings |
 | [`fighters/measure/`](fighters/measure/README.md) | Every tool and measuring script, one line each |
 | `count/` | The page *Count a fight*: a person taps what a fighter does in a film |
 | `library/motion/` | The first recorded blows |
+
+## For AI agents
+
+In this folder the skill `fighter-floor` (`.claude/skills/fighter-floor/`) shows the way. From any other project, in Claude Code:
+
+```
+/plugin marketplace add SufiSoulLabs/fighter-model
+/plugin install fighter-floor@sufisoullabs-fighters
+```
+
+(What it installs: `.claude-plugin/marketplace.json` and `plugin.json`.) Then say, for example: *"Use the fighter floor. I want a patient boxer as the last opponent."*
 
 ## Thanks to
 

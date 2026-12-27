@@ -14,7 +14,8 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `tools/ends.cjs [FOLDER]` | do whole bouts play to their end without an error, ours or a page about to go out |
 | `tools/stand.cjs OUT.png STYLE...` | how do styles stand, side by side in one picture |
 | `tools/strip.cjs A B MOVE OUT.png` | how does a moment look; `"straight>cross"` for two blows in a row. Look before calling anything done |
-| `tools/shot.cjs`, `tools/walk.cjs`, `tools/pages.cjs` | one blow big; stepping; the pages on phone and wide screen |
+| `tools/shot.cjs`, `tools/walk.cjs` | one blow big; stepping |
+| `tools/pages.sh OUT` | the three pages ready to go out: puts their folders together, plays bouts to the end, opens them on phone and wide screen (`tools/pages.cjs`) |
 
 ## The MMA master
 
@@ -24,6 +25,7 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `mma-real.mjs` | he beside 22,594 counted UFC rounds |
 | `mma-ring.py` | is he the same in training and in the game |
 | `chains.mjs A B [bouts] [gap]` | which blow follows which, and how many in a row. Gap .6 to see combinations, 1 to cut attacks |
+| `alone.mjs [style]` | does one of OUR rules cripple one of his styles: each of the six pure, beside the master kept in it |
 | `mma-alone.py` | which of his six styles beats whom. Look here before turning a knob |
 | `tune.mjs` | tries settings without saving them, everything on one line |
 | `why.mjs [who] [other] [bouts]` | why his blows do not land: too far, stepped away, blocked |
@@ -66,6 +68,6 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 
 | Tool | What it does |
 |---|---|
-| `tools/setup.sh`, `tools/rebuild.sh`, `tools/refit.sh` | an empty machine; does everything come back out of the repository; everything after a training, in order |
+| `tools/setup.sh`, `tools/rebuild.sh`, `tools/refit.sh` | an empty machine; does everything come back out of the repository; everything after a training, in order (`tools/refit-some.sh`: some styles only) |
 | `tools/paper.py`, `tools/quotes.py` | medical papers with their tables; do our quotes stand on their pages |
 | `tools/film.cjs` | a whole fight as a film ([how](../README.md#a-fight-for-a-film)) |

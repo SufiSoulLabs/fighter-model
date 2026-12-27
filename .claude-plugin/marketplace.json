@@ -1,0 +1,6 @@
+{
+  "name": "sufisoullabs-fighters",
+  "owner": { "name": "SufiSoulLabs" },
+  "description": "The fighter floor: a working model of 376 fighters, and what making it taught.",
+  "plugins": [{ "name": "fighter-floor", "source": "./", "description": "Fighters that fight in their own style, for games and staged film fights: the model, recorded moves, tools, sources and lessons." }]
+}

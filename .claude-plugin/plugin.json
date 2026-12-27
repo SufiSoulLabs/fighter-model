@@ -1,0 +1,8 @@
+{
+  "name": "fighter-floor",
+  "description": "Fighters that fight in their own style, for games and staged film fights: the model, recorded moves, tools, sources and lessons.",
+  "author": { "name": "SufiSoulLabs" },
+  "homepage": "https://github.com/SufiSoulLabs/fighter-model",
+  "keywords": ["game", "fighting", "martial-arts", "combat-ai", "animation"],
+  "skills": ["./.claude/skills/fighter-floor"]
+}

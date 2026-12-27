@@ -5,7 +5,8 @@ Asked for by the owner on 26 December 2026: "I don't want to ever repeat and hav
 | You want to | Open |
 |---|---|
 | know what the owner decided, and what is next | [PLAN.md](PLAN.md) |
-| know if a recording, project or paper was already seen | *Recordings* in [PLAN.md](PLAN.md#recordings), then [lessons.md](lessons.md), then [repos.md](repos.md) (389 names) |
+| work the way that paid off: measure, change, prove, look, write down | [method.md](method.md) |
+| find a recording, project, paper or site, or know if it was already seen | [sources.md](sources.md) |
 | make the MMA master better | *THE MASTER NOW* in [mma.txt](mma.txt) |
 | know what a tool or measuring script does | [measure/README.md](measure/README.md) |
 | put a real number on a blow, a throw, a condition | [science.md](science.md) |
@@ -28,7 +29,7 @@ Highest first. "Again when" says when to reach for it next time.
 | 8 | **Asked the owner once for all closed sites together** | Counts for Muay Thai, judo, sumo and wrestling the same day | Several sites are closed |
 | 9 | **Tried the owner's own example first** | Found in a minute what every test had missed | The owner describes a fighter |
 
-**Gave little for the effort:** 48 GitHub searches (611 projects, about 30 worth opening; the list is in `repos.md`, so do not search again); more words for the condition of a fighter, before the styles themselves were real; stances made up from words, 27 of them, all thrown away; averages of fairness, which hid hopeless pairs.
+**Gave little for the effort:** 48 GitHub searches (611 projects, about 30 worth opening; the list is in [repos.md](repos.md), so do not search again); more words for the condition of a fighter, before the styles themselves were real; stances made up from words, 27 of them, all thrown away; averages of fairness, which hid hopeless pairs.
 
 ## The floor: from this handbook alone to where we are
 
@@ -61,9 +62,11 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 | [Count a fight](https://claude.ai/artifact/Kimghx7Pb4CdrEjpcU7RU2) | `index.html` out of `count/`, the rest except `words.js` out of `fighters/`. Its red bars (`OURS`) are typed in |
 | [Book of fighting styles](https://claude.ai/artifact/PiATisxgkiVjem6Peern4X) | `index.html book.json clips.json` out of `fighters/book/` |
 
-How to use what people counted there: Count a fight** ([the page](https://claude.ai/artifact/Kimghx7Pb4CdrEjpcU7RU2), source in `count/`; the owner said yes, 26 December). Nobody has published counts of Kyokushin fights, so the owner taps what one fighter does in a real final. First a warm-up with our own fighter, whose blows we know: that says how far a count can be trusted. Counts lie in the page's store, collection `counts` (events with the time in the video). Before using them: at least two counts of the same minute that agree. The page needs `fighter.js`, `shadow.js`, `model.json` and `poses.json` beside it; the red bars (`OURS`) are typed in, count them again after a training.
+To change them: `tools/pages.sh OUT` puts the three folders together, plays bouts to the end and opens each page on phone and wide screen.
 
-**Working with the owner.** Short, plain words, the result first, a picture or a link before an explanation. Say what is weak and what was not checked without being asked. One question at the end at most, and only if the answer changes what you do. They correct the direction quickly and are usually right: write it down the same day, in their words, as a rule in [lessons.md](lessons.md). No talk of what waits (weapons, conditions) while the core is open.
+**What people counted on *Count a fight*** (the owner said yes, 26 December). Nobody has published counts of Kyokushin fights, so the owner taps what one fighter does in a real final. First a warm-up with our own fighter, whose blows we know: that says how far a count can be trusted. Counts lie in the page's store, collection `counts` (events with the time in the video). Before using them: at least two counts of the same minute that agree. The red bars (`OURS`) are typed in, count them again after a training.
+
+**Working with the owner:** [method.md](method.md#working-with-the-owner). They correct the direction quickly and are usually right. No talk of what waits (weapons, conditions) while the core is open.
 
 ## The ten rules that cost the most
 
@@ -108,7 +111,7 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 **From nothing to working:** `bash fighters/tools/setup.sh WORK`, then `bash fighters/tools/check.sh WORK/py/bin/python`. Tried on an empty folder on 26 December.
 
 **Give a style its own body**
-1. Look in *Recordings* in PLAN.md. Read the licence in the files. Adults only.
+1. Look in [sources.md](sources.md#recordings). Read the licence in the files. Adults only.
 2. Copy the nearest script in `measure/` (`karate-punch.py` is the shortest) and write `own/<stance name>.json`: frame 3 is the hit; end the clip when the recording ends, add nothing.
 3. A line in `stances.txt` with its source; `python stances.py`; `python poses.py`. **No recording? A film or photo from the side is enough for a stance:** `measure/stance-film.py` gives the numbers (only bounce and sway stay unknown); no `own/` file then.
 4. **Look at it:** `node fighters/tools/shot.cjs shotokan goju-ryu cross OUT`, and `tools/stand.cjs OUT.png STYLE...` beside the photo it came from. A number cannot see a wrong elbow.
@@ -137,40 +140,7 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 
 ## Tools
 
-**Ours** (what each file does: [README.md](README.md#files)). In `tools/`: `setup.sh` an empty machine, `check.sh` every check, `handbook.py` does the handbook name every file and only real ones, `known.py` how far are we, `strip.cjs` a film strip of a moment, `stand.cjs` how styles stand, side by side, `film.cjs` a whole film, `style.mjs` one style on one line, `quotes.py` do the quotes stand on their pages, `rebuild.sh` does everything come back, `refit.sh` after a training, `refit-some.sh` some styles after a change of the rules, `fair.mjs` who wins too often, `shot.cjs` pictures of one blow or the page, `pages.cjs` both pages on phone and wide screen, `walk.cjs` a strip of somebody walking, `drawn-look.py` find and draw pieces of GrappleMap, `paper.py` medical papers with their tables. In `../moves/`: readers for Harmony4D (`two.py`), GrappleMap (`drawn.py`), BVH (`bvh.py`).
-
-| Others' tools | For | How far |
-|---|---|---|
-| JAX, optax | the training, no graphics card needed | in use |
-| c3d | reading Vicon recordings | in use |
-| remotezip | single files out of a far zip | in use |
-| Playwright with Chromium | pictures and tests of the page | in use |
-| InstantHMR, RF-DETR | film to body | good on a slow move in a clear film, wrong on fast kicks |
-| [MHR](https://github.com/facebookresearch/MHR), torch | the bodies of the film: joint limits, flesh that moves with the pose, faces | in use, `film/pose.py` |
-| MediaPipe (pose, heavy) | body from a photo or film, for stances | **works from the side**, 5 to 9 pictures a second without a graphics card (`measure/stance-film.py`). In a crowd cut one person out first; a fence, or legs crossed in the picture, fool it. Good for how somebody stands, not for blows |
-| pyribs | evolving styles, later | top of its page read |
-| NightSkyEngine, Sakuga, BVH Motion Retargeter | into Unreal, Godot, other skeletons, later | tops of pages read |
-
-**Projects and sets that carry the model today:** [Harmony4D](https://huggingface.co/datasets/Jyun-Ting/Harmony4D), [GrappleMap](https://github.com/Eelis/GrappleMap), [G1 Moves](https://huggingface.co/datasets/exptech/g1-moves), [Carnegie Mellon](http://mocap.cs.cmu.edu), [ACCAD](https://accad.osu.edu/research/motion-lab/mocap-system-and-data), [Kyokushin](https://doi.org/10.6084/m9.figshare.12315629), [Karate Stances](https://doi.org/10.6084/m9.figshare.32288943). **Closest work by others:** oice and [Blade & Soul](https://arxiv.org/pdf/1904.03821). **Best list of recordings:** [awesome-animation-datasets](https://github.com/Shimingyi/awesome-animation-datasets).
-
-**Skills and guides.** What helped was reading, not a skill that does the work: [Vesper](https://github.com/SufiSoulLabs/vesper)'s `game-floor` handbook (its recorded blows and fight lessons were the beginning of this project), its `library/aesthetic/` before a page and `library/anti-slop/` after. The animation, Blender and game skills were not used for this model; for rigs and clean-up of recordings, `character-animation` and `blender-animation` are the ones to open first.
-
-**How a body is built:** [the anatomy handbook](https://github.com/SufiSoulLabs/vesper/tree/claude/friendly-goldberg-ca1cbl/library/anatomy) in Vesper (on that branch until it is merged): true sizes of 6,068 people, how far joints go, hands, faces, and what AI video gets wrong. Open it before changing a body or judging a picture.
-
-## Where to look, and how to get in
-
-| Place | Good for | How |
-|---|---|---|
-| Zenodo, figshare | raw recordings and counts | open to us; both can be searched by machine |
-| Hugging Face | recordings, models | open to us |
-| PubMed Central | counts, forces, speeds | `tools/paper.py`. Its web page and Europe PMC often refuse or break |
-| **J-STAGE**, jstage.jst.go.jp | sumo, judo, karate, kendo, taekwondo, back to 1968. Gave the first sumo stance and the first measured bounce | **search in Japanese** (相撲 動作分析), add `/_pdf` to the article's address, read with pymupdf (pdftotext loses the Japanese). Look at the figures: the numbers we need are often only drawn there |
-| federations' and small journals' sites | Muay Thai, sumo, judo, wrestling, which medicine does not count | plain web search, then ask the owner to open the site |
-| dvidshub.net | films in the public domain | its own search gives machines nothing: use a web search limited to the site. A page of a photo shows its whole gallery; the pictures lie on d1ldvf68ux039x.cloudfront.net (`.../1000w_q95.jpg`), the films on d34w7g4gy10iej.cloudfront.net |
-| Wikimedia Commons | photos, films | slowly: one request every 4 seconds, 500 px photos, obey `Retry-After`. A quick list got 429, and it lasted more than a day. Openverse (api.openverse.org) locks a shared address for 19 hours. Neither gave a stance |
-| osf.io (KickCap) | kickboxing recording | refuses machines. A person downloads it |
-
-A site that refuses or asks for proof that no robot reads is left alone, and the owner is told what a person could fetch there.
+Every tool by the question it answers: [measure/README.md](measure/README.md). Read it before writing a new one. Other people's tools and projects: [sources.md](sources.md). Skills and guides, and what each was worth: [method.md](method.md#skills-and-guides-what-each-was-worth-to-us).
 
 ## Known to fail today (27 December 2026)
 
@@ -178,6 +148,6 @@ Anything else that fails is new.
 
 - `fights.mjs`: 11 to 15 of 90 lines, changing a little with the bouts (run it to see which). `fair.mjs`: nobody.
 - `words-check.mjs`: one odd between conditions, 24% instead of at least 25 (25.4% over 1,500 bouts, 34 before the combinations: they make a small weakness cost more). It waits with the conditions.
-- `joints`: 3 of 92 clips, `armbar` (knee 163), `hip` and `turn` (elbow 160, 158), each a few degrees over.
+- `joints`: 3 of 93 clips, `armbar` (knee 163), `hip` and `turn` (elbow 160, 158), each a few degrees over.
 - The master still throws people five times as often as in real MMA: wanted ([mma.txt](mma.txt)); `choke` is hardly ever used.
 - The red bars on *Count a fight* are older than the new habits.

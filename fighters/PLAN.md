@@ -1,6 +1,6 @@
-# The fighter project: everything in one place
+# The fighter project: mission, decisions, what is next
 
-Read [START.md](START.md) first (what paid off, what cost most, recipes, tools), then this. It holds the mission, what was decided, where things stand, what is next and every useful link. **Keep it true: when something is done, decided or found, change it here the same day.** How the model works is in [README.md](README.md); fight moves are in [`moves/`](../moves/README.md).
+Read [START.md](START.md) first (what paid off, what cost most, recipes, tools), then this. It holds the mission, what was decided, where things stand and what is next. How we work: [method.md](method.md). Every link and source: [sources.md](sources.md). **Keep it true: when something is done, decided or found, change it here the same day.** How the model works is in [README.md](README.md); fight moves are in [`moves/`](../moves/README.md).
 
 Last changed: 27 December 2026.
 
@@ -56,7 +56,7 @@ Read this first if a chat was cut off. Numbers that a tool can count are not typ
 
 Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and combatives, measured on films and photos (the owner: "Recording won't help right? Look for pics"); combinations (half of his attacks, as counted in boxing), landing (43 of 100, real 44), takedowns halved (the owner: "keep half"); getting up from the ground (72 of 100 takedowns, real about 70; looks right now from the back and from hands and knees).
 
-**After him,** in the owner's order: heavy hits and what else good fighting games know (ideas only, never their moves or characters: *Video games*, below); the Hong Kong film styles; the other styles to the end ([ten.txt](ten.txt), counted by `tools/known.py`).
+**After him,** in the owner's order: heavy hits and what else good fighting games know (ideas only, never their moves or characters: *Video games*, at the end); the Hong Kong film styles; the other styles to the end ([ten.txt](ten.txt), counted by `tools/known.py`).
 **Heavy hits, begun 27 December, the pictures only (`take` and `bend` in `shadow.js`):** head snaps back, belly folds, knee gives, a hook turns him, all by the force of the blow; the world stops a moment longer for hard ones; a heavy last blow throws him off his feet (`flung`, `react.py`) in slow motion. The sizes are OUR OWN. Not done: being knocked down and getting up again in the middle of a bout (real men in 4% of their rounds, mma.txt; a rule for `ring.py` and `fighter.js`), sound, the same in the film.
 
 **Waits, begun:** the film. Two films are made, the way is in [README.md](README.md#a-fight-for-a-film). Open there: the owner's eye on the bodies, the depth and bones films tried in a video model, hands that grip, other places, sound.
@@ -72,7 +72,7 @@ Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and c
 | Own bodies | Stances: only measured or drawn ones ([stances.txt](stances.txt)). Own blows: Kyokushin, Shotokan, Goju-ryu. Own steps: Shotokan | `tools/known.py` |
 | Like real fights | 77 of 90 counts, 16 styles all win 40 to 60%, nobody defends against nothing. A game bout is taken 1.5 times as quick as a real one: our choice | `fights.mjs`, `tools/fair.mjs` |
 | Told apart | the right one of 376 first 84%, among five 97% | `exam.mjs` |
-| MMA master | beats all six of his styles, boxers least. Not finished | `measure/mma.mjs`, `measure/mma-real.mjs` |
+| MMA master | beats all six of his styles, Muay Thai least (69 of 100), boxers 75. A master by the numbers; nobody who trains MMA has watched him | `measure/mma.mjs`, `measure/mma-real.mjs` |
 | Full master (every style) | **not passed**, he hid in one style; not run since the new rules | `master.py` |
 | Body and picture | real skin, builds from measured people, left is left; three clips a few degrees over what a joint can do | `measure/joints.py`, `measure/sides.mjs`, `measure/balance.mjs` |
 | Describing | words in layers (`words.js`), says what it cannot show; unusual sentences are missed | `words-check.mjs` |
@@ -85,7 +85,8 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 
 **1. The body.** What every fighter stands on.
 - [ ] One standard skeleton that every recording is put on, and that fits other characters.
-- [ ] Stance, step, guard, being hit, falling, getting up.
+- [ ] Stance, step, guard: measured or drawn for 13 stances ([stances.txt](stances.txt)), missing for the other styles.
+- [x] Being hit, falling, getting up (`take`, `flung`, `rise` in `shadow.js`). Knocked down in the middle of a bout is missing.
 
 **2. The techniques.** Real recorded moves, one by one.
 - [x] The book of styles: which named moves belong to each style ([`book/`](book/README.md)). Asked for by the owner: "a compilation of all 200+ fighting styles with accurate moves".
@@ -136,73 +137,6 @@ Each ring stands on the one inside it. Rings 3 to 5 were built early, on 22 borr
 Missing styles by name: [README.md, *Not there yet*](README.md#not-there-yet).
 
 Styles left out of the book for lack of a source: [book/README.md](book/README.md).
-
-## Recordings
-
-| Set | What | In a product? |
-|---|---|---|
-| [Carnegie Mellon](http://mocap.cs.cmu.edu) | 60 fight recordings, in use | Yes. The raw recordings may not be resold |
-| [ACCAD, Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) | Martial arts, in use | Yes, CC BY 3.0, credit |
-| [Harmony4D](https://huggingface.co/datasets/Jyun-Ting/Harmony4D) ([code](https://github.com/jyuntins/harmony4d), [paper](https://arxiv.org/pdf/2410.20294)) | **Two people:** wrestling in use; MMA (5 files), karate (3), hugging, swords, ballroom | Marked MIT. 20 pictures a second. Take the 3D points, not the SMPL files. No hands, feet or swords |
-| [GrappleMap](https://github.com/Eelis/GrappleMap) (commit `032c8f9`; reader `moves/drawn.py`) | **Two people, drawn by hand** after named teachers: 1,485 throws, locks, chokes and escapes, joined like a map, 29 end in a tap. In use | Yes, public domain. Not a recording: the shapes are right, the speed is a guess. No jacket grips |
-| [G1 Moves](https://huggingface.co/datasets/exptech/g1-moves) (reader `moves/bvh.py`) | 27 karate recordings by Mike Gassaway. In use | Yes, CC BY 4.0, credit. The fingers never move, the wrist hardly bends |
-| Karate forms, Casa Paganini InfoMus (infomus.org/karate) | Bassai Dai and Heian Yondan, 7 people | Said to be CC BY 4.0 in [this paper](https://arxiv.org/pdf/2303.04244). The owner allowed the site on 26 December, but it does not answer (connection dropped); not seen yet |
-| [RTK Motion](https://huggingface.co/rtk-training) | Real two-person jiu-jitsu, hands included (kimura, de la riva, side control) | Costs 99 dollars for one recording; a free version is non-commercial. Not bought |
-| [judo_throws](https://huggingface.co/datasets/adenhaus/judo_throws), [BJJ positions](https://huggingface.co/datasets/carlosj934/BJJ_Positions_Submissions) | Videos and flat points of judo throws and jiu-jitsu | Marked MIT, but nobody says who filmed them. Not used |
-| [KungFu-Fiesta](https://huggingface.co/datasets/MingfuYAN/KungFu-Fiesta) | Two-person kung fu videos out of a game engine | **No**, non-commercial |
-| [Kyokushin karate](https://springernature.figshare.com/collections/Optical_motion_captured_dataset_of_selected_techniques_in_beginner_and_advanced_Kyokushin_karate_athletes/4981073) ([paper](https://www.nature.com/articles/s41597-021-00801-5)) | 37 people, 3,229 kicks and punches, four techniques | Yes, CC0 |
-| [UMONS-TAICHI](https://zenodo.org/records/2784581) | 2,200 tai chi recordings, 12 people | **No.** Its page says CC BY 4.0, but the licence inside its files and on its GitHub says non-commercial. Ask the makers first |
-| [Kinder-Gator 2.0](https://zenodo.org/records/4079507) | Adults and children, same moves, some punches and kicks | Yes, CC BY 4.0, credit |
-| [Environment-aware Motion Matching](https://zenodo.org/records/17220516) | One person moving, some boxing and weapon stances | Yes, CC BY 4.0, credit |
-| [HKMALA-Motion](https://huggingface.co/datasets/aLongZJU/HKMALA-Motion) ([code](https://github.com/wanglongzju/DirtyMoCap), [paper](https://arxiv.org/pdf/2609.19927)) | 22 named Chinese styles, the best match anywhere | **No**, not without written permission |
-| [KickCap](https://osf.io/pqnw5/) | Kickboxing in five situations, alone and with a partner (the partner is not recorded), October 2026 | Said to be CC BY 4.0. **Not seen yet:** its site refuses robots, a person has to download it |
-| Films of the American army, [DVIDS](https://www.dvidshub.net) | Real fights and lessons, marked public domain: boxing and combatives [963592](https://www.dvidshub.net/video/963592) (slow motion), [1002112](https://www.dvidshub.net/video/1002112), **boxing title bouts 2012** [151565](https://www.dvidshub.net/video/151565), [151471](https://www.dvidshub.net/video/151471), [151559](https://www.dvidshub.net/video/151559), [151538](https://www.dvidshub.net/video/151538) (nearly an hour each, whole bodies), All-Army combatives 2026 [1002236](https://www.dvidshub.net/video/1002236); MMA [954429](https://www.dvidshub.net/video/954429) (through a fence), [957702](https://www.dvidshub.net/video/957702) (short, but filmed inside the cage: use this one); kickboxing [1034192](https://www.dvidshub.net/video/1034192); Muay Thai [282046](https://www.dvidshub.net/video/282046), [914119](https://www.dvidshub.net/video/914119), [943116](https://www.dvidshub.net/video/943116), [823988](https://www.dvidshub.net/video/823988); judo [464031](https://www.dvidshub.net/video/464031) (two black belts sparring, whole bodies, 3 seconds), [903109](https://www.dvidshub.net/video/903109); jiu-jitsu [920113](https://www.dvidshub.net/video/920113), [1031853](https://www.dvidshub.net/video/1031853); taekwondo [414852](https://www.dvidshub.net/video/414852) | Films, not movement. [Terms](https://www.dvidshub.net/about/copyright): no army names or signs, no hint that the army approves, the people keep their right to their own picture. **Used for six stances** (`measure/stance-film.py`, `measure/stance-one.py`), numbers only, none of their pictures is in here. No use for stances: 963592 (ropes hide the legs), 903109, 823988, 943116, 941828, 914235, 947556, 913842, and 912785 (a kickboxing class for beginners); nor the photos of eight fight nights and lessons (first pictures 8906715, 8935706, 8936938, 8297694, 8229440, 9777578, 9809310, 7096442: they show blows, holds and faces, nobody waiting from the side); the four films All Army Combatives 2012 (150419, 150421 to 150423) are gone (404) |
-| Films on [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Videos_of_martial_arts) | Capoeira, judo, sambo, sumo | Each file has its own terms, several CC BY. Allows few requests: 429 after one quick list |
-| [KungfuAthlete](https://github.com/NPCLEI/KungFuAthleteBot) ([paper](https://arxiv.org/pdf/2602.13656)) | 848 kung fu clips from videos | **No**, its licence is unclear |
-| [AnimationGPT](https://github.com/fyyakaxyy/AnimationGPT) | 14,883 game fight moves | **No**, jittery, source unclear |
-| InterHuman, Inter-X, LAFAN1, AMASS, Bandai Namco, BONES-SEED, MotionMillion, SFU, NUS, ReMoCap | | **No**: research only, or terms not found |
-
-Look here first for any other movement: [awesome-animation-datasets](https://github.com/Shimingyi/awesome-animation-datasets), 45 sets measured, with licences and moving previews.
-
-## What others already learned
-
-| Source | What we take |
-|---|---|
-| [oice](https://github.com/thehon/oice-public), MIT, and its [diary](https://github.com/thehon/oice-public/blob/HEAD/JOURNEY.md) | Practise against older selves and other styles; keep play random enough; the judge may see the truth while the fighter sees late; test with a fresh attacker; train more than once, a good result may be luck |
-| [Blade & Soul](https://arxiv.org/pdf/1904.03821) | Styles made by paying for different behaviour, trained against each other |
-| [Regret over match-ups](https://arxiv.org/pdf/2401.12557) | Averages hide hopeless pairs; practise those more |
-| [Killer Instinct's shadows](https://www.gamedeveloper.com/programming/the-killer-groove-the-shadow-ai-of-killer-instinct) | Learning a player's style; a worse move now and then, on purpose |
-| [Style numbers for 47,864 chess players](https://arxiv.org/pdf/2502.14998) | A style as a row of numbers can be pushed and mixed |
-| [Street Fighter 6](https://automaton-media.com/en/news/street-fighter-6s-cpu-is-designed-to-feel-pressured-just-like-a-human-and-make-input-mistakes/), summary only | Fighters who make mistakes under pressure feel human |
-| [Sirlin on balance](https://sirlin.net/posts/game-balance-and-fantasy-strike), summary only | 7 to 3 pairs are normal in finished games |
-| [FightLadder](https://arxiv.org/abs/2406.02081), summary only | A benchmark; a fresh attacker beats every method |
-| [pyribs](https://github.com/icaros-usc/pyribs), MIT; [GAME](https://arxiv.org/pdf/2505.06617), summary only | Evolving many different good styles, not one winner |
-| [GA Character Balancer](https://github.com/M-Gimenes/Simulation), MIT; [game-balance-audit](https://github.com/chugligames/game-balance-audit), MIT; [Game Designer Studio](https://github.com/qiankuanggg-eng/game-designer-studio), MIT | Balancing by simulation; pages read, nothing taken yet |
-| [Martial arts for VR sparring](https://arxiv.org/pdf/2611.23825) | Close to our idea in one style, with physics |
-| [Boxing finals measured](https://pmc.ncbi.nlm.nih.gov/articles/PMC12197034); [88 studies of kicks](https://pmc.ncbi.nlm.nih.gov/articles/PMC10974023) | Real numbers for the cards |
-
-## Tools for getting it into games
-
-| For | Tool |
-|---|---|
-| Other skeletons, in Blender | [BVH Motion Retargeter](https://github.com/BacteriaJun/BVH-Motion-Retargeter), MIT, to Mixamo and Unreal 5 |
-| Reading BVH in Python | [bvh-python](https://github.com/20tab/bvh-python), MIT |
-| Unreal | [NightSkyEngine](https://github.com/WistfulHopes/NightSkyEngine), MIT |
-| Godot | [Sakuga Engine](https://github.com/NoisyChain/Sakuga-Engine), MIT; [Castagne](https://github.com/panthavma/castagne), own licence; [animation libraries](https://github.com/catprisbrey/Godot4-OpenAnimationLibraries), no licence; retargeting is built into Godot 4 |
-| Choosing the best next pose | Motion matching: [Unity](https://github.com/JLPM22/MotionMatching), [Godot](https://github.com/GuilhermeGSousa/godot-motion-matching), [the original](https://github.com/orangeduck/Motion-Matching), all MIT |
-
-All other projects that came up and touch this work, by name: [repos.md](repos.md). The longer notes: [lessons.md](lessons.md), *Many fighters with styles of their own*.
-
-## Mistakes already made
-
-The dearest ones, and what paid off, are in [START.md](START.md). Smaller ones, still true:
-
-- Each new move needed its own wiring in the net by hand. Now every move has one number, its own pull when it is a favourite (`f` in `train.py`), and `grow.py` carries an old model over to more moves by name.
-- "No free recordings of two people exist." They do. **Open the good finds, not only the search results.**
-- The fighters floated: feet have to be put on the floor for each move.
-- The model was balanced with edges it had never practised with.
-- "Fingers are open, so it is a chop." The fingers in those files never move at all. **Check that a measurement can change before believing it.**
-- One test run said the game and the training agree. Five runs, with the edges on, found a rounding slip at exactly 0.6 seconds. **Several seeds, everything switched on.**
 
 ## Video games as a source (owner's question, 26 December)
 
