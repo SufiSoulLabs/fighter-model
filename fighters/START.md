@@ -177,5 +177,5 @@ Anything else that fails is new.
 - `fights.mjs`: 11 to 15 of 90 lines, changing a little with the bouts (run it to see which). `fair.mjs`: nobody.
 - `words-check.mjs`: one odd between conditions, 24% instead of at least 25 (25.4% over 1,500 bouts, 34 before the combinations: they make a small weakness cost more). It waits with the conditions.
 - `joints`: 3 of 92 clips, `armbar` (knee 163), `hip` and `turn` (elbow 160, 158), each a few degrees over.
-- The master lands too little and throws too often ([mma.txt](mma.txt)); `choke` is hardly ever used.
+- The master throws people too often ([mma.txt](mma.txt)); `choke` is hardly ever used.
 - The red bars on *Count a fight* are older than the new habits.

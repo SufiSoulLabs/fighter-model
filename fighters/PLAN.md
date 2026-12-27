@@ -50,11 +50,10 @@ Read this first if a chat was cut off. Numbers that a tool can count are not typ
 
 **Working on: the MMA master, until he is a true master.** The owner, 27 December: heavy hits and combinations as in Street Fighter "but wait till he's a true master first". Where he stands, with every number: *THE MASTER NOW* in [mma.txt](mma.txt). What is left, in this order:
 
-1. **Land more:** 34 of 100 blows, real men 44. It fell from 39 when everybody he meets in himself began to defend better.
-2. **Combinations, the rest.** Built 27 December for him and seven sports, after counted boxing ([science.md](science.md#which-blow-follows-which)). Still open: 42 of 100 attacks are combinations, real about 50; three and more are rare; which kick follows which punch has no count.
-3. **Takedowns:** 4 a minute, real .27. They are his best pictures, so how many stay is the owner's choice.
-4. **His own stances:** boxing, kickboxing, Muay Thai and judo have no recorded one, so these four look alike. KickCap would give kickboxing; a person has to download it (*Recordings*).
-5. **Somebody who trains MMA watches him.** Nobody has. He is not a master before that.
+1. **Combinations, the rest.** Built 27 December for him and seven sports, after counted boxing ([science.md](science.md#which-blow-follows-which)). Landing is solved (45 of 100, real 44). Still open: 43 of 100 attacks are combinations, real about 50; three and more are rare; which kick follows which punch has no count.
+2. **Takedowns:** 3.2 a minute, real .27. They are his best pictures, so how many stay is the owner's choice.
+3. **His own stances:** boxing, kickboxing, Muay Thai and judo have no recorded one, so these four look alike. KickCap would give kickboxing; a person has to download it (*Recordings*).
+4. **Somebody who trains MMA watches him.** Nobody has. He is not a master before that.
 
 **After him,** in the owner's order: heavy hits and what else good fighting games know (ideas only, never their moves or characters: *Video games*, below); the Hong Kong film styles; the other styles to the end ([ten.txt](ten.txt), counted by `tools/known.py`).
 
