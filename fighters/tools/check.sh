@@ -6,7 +6,7 @@ run() { n=$1; show=$2; shift 2; timeout 170 "$@" > "$T/$n" 2>&1; r=$?; w=finishe
 book() { run handbook "BAD|handbook" python3 tools/handbook.py; run known "boxes|rror" python3 tools/known.py; }
 rules() { for s in 3 7 11; do ("$P" check.py brain.npz "$T/$s.json" $s > /dev/null 2>&1; run rules-$s "same|differ|rror" node check.mjs "$T/$s.json") & done; wait; }
 body() { run sides "." node measure/sides.mjs & run joints "clips|\{" "$P" measure/joints.py & run balance "BAD|rror" node measure/balance.mjs & wait; }
-words() { run words "BAD|rror" node words-check.mjs & run serve "BAD|NO|rror" node serve-check.mjs & wait; }
+words() { run words "BAD|rror" node words-check.mjs & NODE_PATH=$(npm root -g) run ends "ok|BAD|rror" node tools/ends.cjs . 2 & run serve "BAD|NO|rror" node serve-check.mjs & wait; }
 fights() { run real-fights "^NO|like the real|BLOCK" node fights.mjs; run fair "%" node tools/fair.mjs; }
 exam() { for p in card who styles bots fair; do while [ "$(jobs -r | wc -l)" -ge 3 ]; do sleep .3; done; run exam-$p "." node exam.mjs $p & done; wait; }
 if [ -n "$2" ]; then case $2 in book|body|rules|words|fights|exam) $2;; *) echo "no such part: $2"; exit 2;; esac; else book; body; rules; words; fights; exam; fi

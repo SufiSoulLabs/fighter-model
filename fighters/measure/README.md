@@ -11,6 +11,7 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `tools/known.py` | how far are we, style by style |
 | `fights.mjs`, `tools/style.mjs STYLE` | is a style like counted real fights; the same for one style on one line |
 | `tools/fair.mjs` | does every fitted style win about half |
+| `tools/ends.cjs [FOLDER]` | do whole bouts play to their end without an error, ours or a page about to go out |
 | `tools/stand.cjs OUT.png STYLE...` | how do styles stand, side by side in one picture |
 | `tools/strip.cjs A B MOVE OUT.png` | how does a moment look; `"straight>cross"` for two blows in a row. Look before calling anything done |
 | `tools/shot.cjs`, `tools/walk.cjs`, `tools/pages.cjs` | one blow big; stepping; the pages on phone and wide screen |

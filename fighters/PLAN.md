@@ -51,12 +51,13 @@ Read this first if a chat was cut off. Numbers that a tool can count are not typ
 **Working on: the MMA master, until he is a true master.** The owner, 27 December: heavy hits and combinations as in Street Fighter "but wait till he's a true master first". Where he stands, with every number: *THE MASTER NOW* in [mma.txt](mma.txt). What is left, in this order:
 
 1. **Better stances where only one person was measured:** kickboxing (in training), Muay Thai (a drill), judo (one black belt, upright, 4 moments). Boxing is well measured, MMA is the middle of four men since 27 December. All six new ones: [stances.txt](stances.txt), seen side by side with `tools/stand.cjs`. A stance changes only how he looks, not who wins.
-2. **Somebody who trains MMA watches him.** Nobody has. He is not a master before that.
+2. **Somebody who trains MMA watches him:** last, if ever (the owner, 27 December: "Nah. We'll do this last if ever"). It holds nothing up; do not ask again.
 3. **Small:** which kick follows which punch in MMA has no count ([science.md](science.md#which-blow-follows-which)); boxers are his hardest opponents (60%).
 
 Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and combatives, measured on films and photos (the owner: "Recording won't help right? Look for pics"); combinations (half of his attacks, as counted in boxing), landing (43 of 100, real 44), takedowns halved (the owner: "keep half"); getting up from the ground (72 of 100 takedowns, real about 70; looks right now from the back and from hands and knees).
 
 **After him,** in the owner's order: heavy hits and what else good fighting games know (ideas only, never their moves or characters: *Video games*, below); the Hong Kong film styles; the other styles to the end ([ten.txt](ten.txt), counted by `tools/known.py`).
+**Heavy hits, begun 27 December, the pictures only (`take` and `bend` in `shadow.js`):** head snaps back, belly folds, knee gives, a hook turns him, all by the force of the blow; the world stops a moment longer for hard ones; a heavy last blow throws him off his feet (`flung`, `react.py`) in slow motion. The sizes are OUR OWN. Not done: being knocked down and getting up again in the middle of a bout (real men in 4% of their rounds, mma.txt; a rule for `ring.py` and `fighter.js`), sound, the same in the film.
 
 **Waits, begun:** the film. Two films are made, the way is in [README.md](README.md#a-fight-for-a-film). Open there: the owner's eye on the bodies, the depth and bones films tried in a video model, hands that grip, other places, sound.
 
