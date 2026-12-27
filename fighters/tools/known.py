@@ -14,6 +14,6 @@ print('\nTHE TEN, without those left out (ten.txt says what yes means and what i
 for l in (h / 'ten.txt').read_text().splitlines():
     if l and l[0] != '#': n, w, y, *_ = [x.strip() for x in l.split('|')]; assert y in ('yes', 'partly', 'no') and w in ('stands', 'moves', 'defends', 'thinks') and n in B, l; n in S and T.setdefault(n, {}).update({w: y})
 for n, t in T.items():
-    seen = [M.get(n, {}).get(str(i), ['', 'like'])[1] in ('own', 'same', 'drawn') for i in range(len(B[n]['moves']))]; t['does'] = 'yes' if all(seen) and n in C else 'no' if not any(seen) else 'partly'; assert (t['stands'] == 'yes') == ('stance' in S[n]), n
+    seen = [M.get(n, {}).get(str(i), ['', 'like'])[1] in ('own', 'same', 'drawn') for i in range(len(B[n]['moves']))]; t['does'] = 'yes' if all(seen) and n in C else 'no' if not any(seen) else 'partly'; assert (t['stands'] != 'no') == ('stance' in S[n]), n
     print(f'{n:22}', *(f'{w} {t[w]:7}' for w in ('stands', 'moves', 'does', 'defends', 'thinks')), f'| {sum(seen)} of {len(seen)} moves to be seen | not yet: ' + ', '.join(m['name'] for m, s in zip(B[n]['moves'], seen) if not s))
 A = [y for t in T.values() for y in t.values()]; print('of', len(A), 'boxes: yes', A.count('yes'), '| partly', A.count('partly'), '| no', A.count('no'), '| complete styles', sum(set(t.values()) == {'yes'} for t in T.values()))

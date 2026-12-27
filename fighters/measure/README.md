@@ -11,6 +11,7 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `tools/known.py` | how far are we, style by style |
 | `fights.mjs`, `tools/style.mjs STYLE` | is a style like counted real fights; the same for one style on one line |
 | `tools/fair.mjs` | does every fitted style win about half |
+| `tools/stand.cjs OUT.png STYLE...` | how do styles stand, side by side in one picture |
 | `tools/strip.cjs A B MOVE OUT.png` | how does a moment look; `"straight>cross"` for two blows in a row. Look before calling anything done |
 | `tools/shot.cjs`, `tools/walk.cjs`, `tools/pages.cjs` | one blow big; stepping; the pages on phone and wide screen |
 
@@ -50,6 +51,7 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `karate-stances.py`, `karate-punch.py` | stance and back-hand punch of Shotokan and Goju-ryu (Porto, CC0) |
 | `shotokan-steps.py` | how Shotokan steps (Carnegie Mellon 135) |
 | `karate-bouts.py` | counts out of 20 point karate bouts |
+| `stance-film.py` | how people stand, out of any film that shows them from the side; `show` draws the bones on the pictures. Boxing, kickboxing, Muay Thai, combatives |
 | `kyokushin-fetch.py`, `kyokushin_read.py`, `kyokushin_bones.py` | single files out of the 9.9 GB zip; reading them, adults only; onto our skeleton |
 | `kyokushin.py`, `kyokushin-guard.py`, `kyokushin-moves.py` | its stance; its guard; `own/kumite.json`. Order of all of them: first lines of `kyokushin-moves.py` |
 | `kyokushin-speed.py`, `kyokushin-distance.py`, `kyokushin-book.py` | how fast; how near; the pictures for the book |

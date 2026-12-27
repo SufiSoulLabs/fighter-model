@@ -110,8 +110,8 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 **Give a style its own body**
 1. Look in *Recordings* in PLAN.md. Read the licence in the files. Adults only.
 2. Copy the nearest script in `measure/` (`karate-punch.py` is the shortest) and write `own/<stance name>.json`: frame 3 is the hit; end the clip when the recording ends, add nothing.
-3. A line in `stances.txt` with its source; `python stances.py`; `python poses.py`.
-4. **Look at it:** `node fighters/tools/shot.cjs shotokan goju-ryu cross OUT`. A number cannot see a wrong elbow.
+3. A line in `stances.txt` with its source; `python stances.py`; `python poses.py`. **No recording? A film or photo from the side is enough for a stance:** `measure/stance-film.py` gives the numbers (only bounce and sway stay unknown); no `own/` file then.
+4. **Look at it:** `node fighters/tools/shot.cjs shotokan goju-ryu cross OUT`, and `tools/stand.cjs OUT.png STYLE...` beside the photo it came from. A number cannot see a wrong elbow.
 5. Credit in the main README, and the count in PLAN.md.
 
 **Make a style think like real ones**
@@ -137,7 +137,7 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 
 ## Tools
 
-**Ours** (what each file does: [README.md](README.md#files)). In `tools/`: `setup.sh` an empty machine, `check.sh` every check, `handbook.py` does the handbook name every file and only real ones, `known.py` how far are we, `strip.cjs` a film strip of a moment, `film.cjs` a whole film, `style.mjs` one style on one line, `quotes.py` do the quotes stand on their pages, `rebuild.sh` does everything come back, `refit.sh` after a training, `refit-some.sh` some styles after a change of the rules, `fair.mjs` who wins too often, `shot.cjs` pictures of one blow or the page, `pages.cjs` both pages on phone and wide screen, `walk.cjs` a strip of somebody walking, `drawn-look.py` find and draw pieces of GrappleMap, `paper.py` medical papers with their tables. In `../moves/`: readers for Harmony4D (`two.py`), GrappleMap (`drawn.py`), BVH (`bvh.py`).
+**Ours** (what each file does: [README.md](README.md#files)). In `tools/`: `setup.sh` an empty machine, `check.sh` every check, `handbook.py` does the handbook name every file and only real ones, `known.py` how far are we, `strip.cjs` a film strip of a moment, `stand.cjs` how styles stand, side by side, `film.cjs` a whole film, `style.mjs` one style on one line, `quotes.py` do the quotes stand on their pages, `rebuild.sh` does everything come back, `refit.sh` after a training, `refit-some.sh` some styles after a change of the rules, `fair.mjs` who wins too often, `shot.cjs` pictures of one blow or the page, `pages.cjs` both pages on phone and wide screen, `walk.cjs` a strip of somebody walking, `drawn-look.py` find and draw pieces of GrappleMap, `paper.py` medical papers with their tables. In `../moves/`: readers for Harmony4D (`two.py`), GrappleMap (`drawn.py`), BVH (`bvh.py`).
 
 | Others' tools | For | How far |
 |---|---|---|
@@ -147,7 +147,7 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 | Playwright with Chromium | pictures and tests of the page | in use |
 | InstantHMR, RF-DETR | film to body | good on a slow move in a clear film, wrong on fast kicks |
 | [MHR](https://github.com/facebookresearch/MHR), torch | the bodies of the film: joint limits, flesh that moves with the pose, faces | in use, `film/pose.py` |
-| MediaPipe | body from a photo, for stances | planned, not tried on fights |
+| MediaPipe (pose, heavy) | body from a photo or film, for stances | **works from the side**, 5 to 9 pictures a second without a graphics card (`measure/stance-film.py`). In a crowd cut one person out first; a fence, or legs crossed in the picture, fool it. Good for how somebody stands, not for blows |
 | pyribs | evolving styles, later | top of its page read |
 | NightSkyEngine, Sakuga, BVH Motion Retargeter | into Unreal, Godot, other skeletons, later | tops of pages read |
 
@@ -164,8 +164,8 @@ It cost nothing in the ring: 66 of 75 real counts matched (65 before), all 17 fi
 | PubMed Central | counts, forces, speeds | `tools/paper.py`. Its web page and Europe PMC often refuse or break |
 | **J-STAGE**, jstage.jst.go.jp | sumo, judo, karate, kendo, taekwondo, back to 1968. Gave the first sumo stance and the first measured bounce | **search in Japanese** (相撲 動作分析), add `/_pdf` to the article's address, read with pymupdf (pdftotext loses the Japanese). Look at the figures: the numbers we need are often only drawn there |
 | federations' and small journals' sites | Muay Thai, sumo, judo, wrestling, which medicine does not count | plain web search, then ask the owner to open the site |
-| dvidshub.net | films in the public domain | its own search gives machines nothing: use a web search limited to the site |
-| Wikimedia Commons | photos, films | slowly: one request every 4 seconds, 500 px photos, obey `Retry-After`. A quick list got 429 |
+| dvidshub.net | films in the public domain | its own search gives machines nothing: use a web search limited to the site. A page of a photo shows its whole gallery; the pictures lie on d1ldvf68ux039x.cloudfront.net (`.../1000w_q95.jpg`), the films on d34w7g4gy10iej.cloudfront.net |
+| Wikimedia Commons | photos, films | slowly: one request every 4 seconds, 500 px photos, obey `Retry-After`. A quick list got 429, and it lasted more than a day. Openverse (api.openverse.org) locks a shared address for 19 hours. Neither gave a stance |
 | osf.io (KickCap) | kickboxing recording | refuses machines. A person downloads it |
 
 A site that refuses or asks for proof that no robot reads is left alone, and the owner is told what a person could fetch there.
