@@ -26,6 +26,7 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `mma-ring.py` | is he the same in training and in the game |
 | `chains.mjs A B [bouts] [gap]` | which blow follows which, and how many in a row. Gap .6 to see combinations, 1 to cut attacks |
 | `alone.mjs [style]` | does one of OUR rules cripple one of his styles: each of the six pure, beside the master kept in it |
+| `ends.mjs [style] [bouts]` | every blow, throw and hold of the master: how often it lands, how it fails, what it deals and costs. Look here first when he loses |
 | `own-sport.mjs [bouts] [styles]` | is every specialist at least as good in his own sport as the master is in it. Wanted: the master wins 50 or less. `SENSE='{"cover":6}'`, `PACE='{...}'`, `SEED` try settings |
 | `mma-alone.py` | which of his six styles beats whom. Look here before turning a knob |
 | `tune.mjs` | tries settings without saving them, everything on one line |
