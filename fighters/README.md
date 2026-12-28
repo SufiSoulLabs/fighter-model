@@ -58,7 +58,8 @@ It sees the other fighter 0.2 seconds late, as a person does.
 | `throw`, `lift` | puts the other one on the ground | the same, or ducking |
 | `clinch`, `waist` | holds; it hurts little by little | the same; ducking against `clinch` |
 | `hip`, `shoulder`, `trip` | over the hip, over the shoulder, a leg hooked from inside; the other one goes down | a blow in time, stepping back, `sprawl` |
-| `reap`, `snap` | the leg swept from behind; the head pulled down | a blow in time, stepping back |
+| `reap` | the leg swept from behind | a sprawl, a blow in time, stepping back |
+| `snap` | the head pulled down | a duck, a blow in time, stepping back |
 | `choke` | arm round the neck from behind | the same; ducking |
 | `guillotine`, `armbar`, `triangle`, `armlock`, `leglock` | a choke or lock on somebody who is on the ground | getting up in time, struggling |
 | `pin` | holds down somebody who is on the ground | getting up in time |
@@ -142,14 +143,15 @@ Train again: `bash fighters/tools/setup.sh WORK`, then `python fighters/train.py
 | Does it throw its favourites? | 70%, by chance 6% |
 | Three bouts watched, which of the 376 is it? | right first 82%, among five 98%, among twenty 99% |
 | Against simple opponents | one blow over and over 76% won, block and poke 93%, pressing anything 73% |
-| Like counted real fights? (`fights.mjs`) | 79 of 90 numbers; 16 styles win 40 to 60% each |
+| Like counted real fights? (`fights.mjs`) | 72 of 90 numbers (28 December) |
+| Equally strong, who wins? (`table.mjs`) | the 16 best known styles 13 to 85%: only skill differs, and ten of them have not been taught yet |
 | Any 60 fighters, not only those 16 | the weakest tenth wins 15%, the strongest 80%: **characters and little-known styles are not even yet** |
 
 What a condition does to the odds (drunk, angry, champion) was last measured before the new rules; `odds.py` and `words-check.mjs` do it. Weak: distance follows the card least; `choke` is hardly ever used.
 
 ## Asked for by the owner, for later
 
-**The rule for fairness (owner, 26 December 2026):** every style starts with a fair chance; the person's condition skews the odds, and mixing styles may too. `odds.py` learns how much a card wins by its nature alone and cancels that, then adds the `level` that was asked for. `level` 0 is a fair chance; `slip` is how often the fighter hesitates; both can be set on a card. Each bout also has good and bad days, so the weaker one can win.
+**The rule for fairness (owner, 26 December 2026):** every style starts with a fair chance; the person's condition skews the odds, and mixing styles may too. `odds.py` learns how much a card wins by its nature alone and cancels that, then adds the `level` that was asked for. Since 28 December the 16 styles with real habits are simply all equally strong and only skill differs (the owner: "all are equal and only their skills are different"; `par.mjs`); the others still go through `odds.py`. `level` 0 is a fair chance; `slip` is how often the fighter hesitates; both can be set on a card. Each bout also has good and bad days, so the weaker one can win.
 
 1. **Mix and match:** two or more styles become one fighter.
 2. **Evolve:** styles change over generations of fights, and good ones carry on.

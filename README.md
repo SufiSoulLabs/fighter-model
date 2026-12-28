@@ -4,7 +4,7 @@ Tell it which fighter you want, and it fights that way. For people who make smal
 
 > "He boxes, but he's drunk, impatient and angry, he has a history of guerrilla fighting."
 
-The model puts together a fighting style for him. Every style starts with an even chance; who the person is (drunk, calm, a beginner, a master) shifts the odds, but never decides the fight.
+The model puts together a fighting style for him. Every style is equally strong and only skill differs; who the person is (drunk, calm, a beginner, a master) shifts the odds, but never decides the fight.
 
 **Still being made.** The model in `fighters/model.json` works: its styles can be told apart, 16 of them fight much like counted real fights, and an MMA master changes between six styles inside one bout. Not finished: most styles have no stance or steps of their own yet, and nobody has tried it in a real game. Weapons come after hand to hand.
 
