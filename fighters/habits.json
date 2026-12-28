@@ -167,10 +167,10 @@
   "triangle": -20,
   "armlock": -20,
   "leglock": -20,
-  "tackle": 3.68,
-  "hip": 5.92,
-  "shoulder": 5.92,
-  "lift": 12.57
+  "tackle": 4.38,
+  "hip": 5.8,
+  "shoulder": 5.8,
+  "lift": 12.73
  },
  "taekwondo": {
   "cross": -20,
@@ -395,12 +395,12 @@
   "legkick": -20,
   "leglock": -20,
   "tackle": -20,
-  "shoulder": 3.13,
-  "hip": 0.65,
-  "trip": -0.2,
-  "reap": 0.25,
-  "lift": 7.29,
-  "close": 2.84,
+  "shoulder": 5.83,
+  "hip": 3.55,
+  "trip": 2.94,
+  "reap": -4.19,
+  "lift": 10.05,
+  "close": 2.63,
   "counter": -19
  },
  "savate": {
@@ -558,8 +558,8 @@
   "whirl": -20,
   "legkick": -20,
   "lift": -20,
-  "choke": 8.73,
-  "armbar": -1.33,
+  "choke": 8.43,
+  "armbar": -1.45,
   "triangle": -3.29
  },
  "point karate": {
