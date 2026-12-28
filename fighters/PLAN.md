@@ -52,7 +52,7 @@ Read this first if a chat was cut off. Numbers that a tool can count are not typ
 
 **Working on: the MMA master, until he is a great master; nothing else before** (the owner, 27 December: "Let's first build a great master in mma model, then everything else"; no new pages, no arenas). The six specialists now have judgement of their own (`sense.json`) and he wins less, honestly: every number under *THE MASTER NOW* in [mma.txt](mma.txt).
 
-**NEXT, in this order:** (a) raise him against boxers (57) and Muay Thai (56) by better mixing: look with `mma-alone.py`, `loses.mjs`, `alone.mjs boxing`; his jiu-jitsu and wrestling are hardly used against them, and against invented characters plain jiu-jitsu does almost as well as he does (70 and 73); (b) run again what is from before the specialists: `knock.mjs`, `mma-real.mjs`; (c) a fresh attacker, trained only to beat him, to find his holes; (d) the three pages of the owner still show the master of before: `tools/pages.sh`, look, update. Known and open: a drunk karate fighter beats a calm Muay Thai fighter 1 of 100, wanted 10 (`words-check.mjs`): clever specialists punish slips; the owner wants no work on the drunk now.
+**NEXT, in this order:** (a) the last points against boxers (71, aim 75) and Muay Thai (71): ask how his failed blows and holds end (`loses.mjs`, `throws.mjs`, `miss.mjs`), as for the throws on 28 December; he hardly uses jiu-jitsu (2 to 3%); (b) run again `overfit.mjs`, `knock.mjs`; (c) a fresh attacker, trained only to beat him, to find his holes; (d) the three pages of the owner still show the master of before: `tools/pages.sh`, look, update. Known and open: a drunk karate fighter beats a calm Muay Thai fighter 1 of 100, wanted 10 (`words-check.mjs`): clever specialists punish slips; the owner wants no work on the drunk now.
 
 What else is left, small:
 
@@ -76,9 +76,9 @@ Done 27 December: own stances for boxing, kickboxing, Muay Thai, judo, MMA and c
 | Book | [272 real styles, 1,548 named moves](book/README.md), 97% of the names found on a source page; 641 moves can be watched, most of them only an example | `book/match.py` |
 | Fighters | 376: 271 styles and 105 characters. Sumo is out ([out.txt](out.txt)). 47 shared moves; three favourites each. How a style thinks comes only from counts, rules or a quoted page; no source = the middle | `tools/known.py`, `styles.py` |
 | Own bodies | Stances: only measured or drawn ones ([stances.txt](stances.txt)). Own blows: Kyokushin, Shotokan, Goju-ryu. Own steps: Shotokan | `tools/known.py` |
-| Like real fights | 80 of 90 counts, 16 styles all win 40 to 60%, nobody defends against nothing. A game bout is taken 1.5 times as quick as a real one: our choice | `fights.mjs`, `tools/fair.mjs` |
-| Told apart | the right one of 376 first 83%, among five 98% | `exam.mjs` |
-| MMA master | wins at least half against all six specialists, who now know their own sport: 56 (Muay Thai) and 57 (boxing) to 100 (wrestling). Not yet a great master; nobody who trains MMA has watched him | `measure/mma.mjs`, `measure/mma-real.mjs` |
+| Like real fights | 79 of 90 counts, 16 styles all win 40 to 60%, nobody defends against nothing. A game bout is taken 1.5 times as quick as a real one: our choice | `fights.mjs`, `tools/fair.mjs` |
+| Told apart | the right one of 376 first 83%, among five 97% | `exam.mjs` |
+| MMA master | wins 71 (boxing, Muay Thai) to 97 (wrestling) of 100 against six specialists who know their own sport. Nobody who trains MMA has watched him | `measure/mma.mjs`, `measure/mma-real.mjs` |
 | Full master (every style) | **not passed**, he hid in one style; not run since the new rules | `master.py` |
 | Body and picture | real skin, builds from measured people, left is left; three clips a few degrees over what a joint can do | `measure/joints.py`, `measure/sides.mjs`, `measure/balance.mjs` |
 | Describing | words in layers (`words.js`), says what it cannot show; unusual sentences are missed | `words-check.mjs` |
