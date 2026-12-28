@@ -1,0 +1,17 @@
+// Teaches a specialist: looks for the judgement (sense.json) with which he does best against the other five, everybody equally strong, so that only skill counts. node fighters/tools/school.mjs "boxing" [tries 48] [seed]   Many tries on few bouts, the best on more, the last three on fresh ones. Prints, writes nothing: put the winner into sense.json, then tools/refit-some.sh and measure/level.mjs. About 6 minutes, three at a time. The best of many is partly luck: believe only the last lines
+import { readFileSync } from 'fs'; import { fork } from 'child_process'; import { fileURLToPath } from 'url'; import { open } from '../fighter.js'
+const m = JSON.parse(readFileSync(new URL('../model.json', import.meta.url))), W = JSON.parse(readFileSync(new URL('../sense.json', import.meta.url))), S = open(m), six = m.mma.styles, me = process.argv[2]
+const man = (s, sense = W[s]) => { const c = S.style(s); c.par = 1 / S.even(c); c.sense = sense; return c }
+const wins = (sense, n, seed) => { const out = six.filter(s => s !== me).map(o => { let w = 0; for (let j = 0; j < n; j++) { const B = S.bout(man(me, sense), man(o), `${seed} ${o} ${j}`); while (!B.over) B.step(); w += B.winner === 0 ? 1 : B.winner === null ? .5 : 0 } return w / n }); return { all: out.reduce((a, b) => a + b) / out.length, out } }
+if (process.send) process.on('message', ([k, sense, n, seed]) => process.send([k, wins(sense, n, seed)]))
+else {
+  const kids = [0, 1, 2].map(() => fork(fileURLToPath(import.meta.url), [me])), tries = +(process.argv[3] ?? 48), seed = process.argv[4] ?? 'school'
+  const run = (L, n, s) => new Promise(ok => { const out = []; let next = 0, left = L.length; for (const k of kids) { k.removeAllListeners('message'); const give = () => { if (next < L.length) k.send([next, L[next++], n, s]) }; k.on('message', ([i, r]) => { out[i] = { sense: L[i], ...r }; give(); if (!--left) ok(out.sort((a, b) => b.all - a.all)) }); give() } })
+  const grapples = Object.entries(S.about).some(([k, v]) => v.grab && v.down && (S.style(me).lean[k] ?? 0) > -20), strikes = Object.entries(S.about).some(([k, v]) => !v.grab && (S.style(me).lean[k] ?? 0) > -20)
+  const RANGE = { cover: [4, 20], halt: [0, 14], leave: [0, 16], ...(strikes && { punish: [0, 20], go: [0, 14], in: [0, .6], sure: [0, .3], patient: [0, 12] }), ...(grapples && { timed: [0, 12], setup: [0, 14], hold: [0, 14], prey: [0, 1.6], reap: [0, 8] }) }
+  const some = base => { const s = {}; for (const [k, [a, b]] of Object.entries(RANGE)) { const old = base[k] ?? 0; let v = Math.random() < .45 ? old : Math.random() < .25 ? 0 : a + (b - a) * Math.random(); if (k === 'prey') v = v > .8 ? 1 : 0; v = b > 2 ? Math.round(v) : +v.toFixed(2); if (v) s[k] = v } return s }
+  const show = (t, L, n) => { console.log(t); for (const r of L.slice(0, n)) console.log(' ', (100 * r.all).toFixed(0) + '%', r.out.map(x => (100 * x).toFixed(0)).join(' '), JSON.stringify(r.sense)) }
+  let L = await run([W[me], ...Array.from({ length: tries - 1 }, () => some(W[me]))], 10, seed); show('first', L, 4)
+  const top = L.slice(0, 5).map(r => r.sense); L = await run([W[me], ...top, ...top.flatMap(s => [some(s), some(s)])], 24, seed + 'b'); show('second', L, 4)
+  L = await run([W[me], ...L.map(r => r.sense).filter(s => s !== W[me]).slice(0, 2)], 50, seed + 'c'); show('fresh, 50 against each of ' + six.filter(s => s !== me).join(', ') + ' (as he is now: ' + JSON.stringify(W[me]) + ')', L, 3); kids.forEach(k => k.kill())
+}

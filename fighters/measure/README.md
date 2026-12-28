@@ -10,7 +10,9 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `tools/handbook.py` | does the handbook name every file, and only files that exist |
 | `tools/known.py` | how far are we, style by style |
 | `fights.mjs`, `tools/style.mjs STYLE` | is a style like counted real fights; the same for one style on one line |
-| `tools/fair.mjs` | does every fitted style win about half |
+| `level.mjs [bouts] [styles]` | the six specialists each against each, with the strength they really hit with (must be 1); `BARE`, `SENSE` try settings |
+| `table.mjs [bouts]` | the same for all 16 styles with real moves: who needs teaching |
+| `tools/school.mjs STYLE` | looks for the judgement with which a specialist does best, by many tries |
 | `tools/ends.cjs [FOLDER]` | do whole bouts play to their end without an error, ours or a page about to go out |
 | `tools/stand.cjs OUT.png STYLE...` | how do styles stand, side by side in one picture |
 | `tools/strip.cjs A B MOVE OUT.png` | how does a moment look; `"straight>cross"` for two blows in a row. Look before calling anything done |
@@ -28,7 +30,7 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `alone.mjs [style]` | does one of OUR rules cripple one of his styles: each of the six pure, beside the master kept in it |
 | `ends.mjs [style] [bouts]` | every blow, throw and hold of the master: how often it lands, how it fails, what it deals and costs. Look here first when he loses |
 | `mix.mjs [bouts]` | which styles the master uses against invented characters, and how often he wins |
-| `own-sport.mjs [bouts] [styles]` | is every specialist at least as good in his own sport as the master is in it. Wanted: the master wins 50 or less. `SENSE='{"cover":6}'`, `PACE='{...}'`, `SEED` try settings |
+| `own-sport.mjs [bouts] [styles]` | how the master does against each specialist in that one sport. No limit is wanted. `SENSE='{"cover":6}'`, `PACE='{...}'`, `CALM`, `SEED` try settings |
 | `mma-alone.py` | which of his six styles beats whom. Look here before turning a knob |
 | `tune.mjs` | tries settings without saving them, everything on one line |
 | `why.mjs [who] [other] [bouts]` | why his blows do not land: too far, stepped away, blocked |
