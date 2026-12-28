@@ -1,3 +1,31 @@
 # Styles the owner does not want in the model. style | when, and in whose words
 # Their pages, counts, stance and body stay in the book and in these files as research; nothing of them reaches styles.json, model.json, the odds or the tests. To bring one back delete its line, then styles.py, stances.py, habits.mjs STYLE, stances.py, par.mjs, stances.py.
 sumo | 26 December 2026: "take sumo out", after "I don't want any fighting style that isn't aesthetic"
+# 28 December 2026: "We can remove the non aesthetic ones from the other 356". The owner gave the rule, WE picked these 24 by what the book says they do; the owner may bring any back. Kept: whatever has throws, kicks or acrobatics of its own to look at (glima, schwingen, cornish, cumberland and mongolian wrestling, kurash, pehlwani, laamb, dambe, moringue, ladja). Weapon styles are not judged here: they wait.
+# (a) crude: gouging, biting, headbutts, stamping, kicked shins, wild fists
+rough and tumble | 28 December 2026, crude: gouging, biting
+dirty boxing | 28 December 2026, crude: holds the neck and hits, headbutts, shoulder bumps
+shin-kicking | 28 December 2026, crude: kicked shins
+devon wrestling | 28 December 2026, crude: kicked shins in hard shoes
+takanakuy | 28 December 2026, crude: a brawl that settles a quarrel
+vale tudo | 28 December 2026, crude: headbutts, stamps and kicks at a man on the ground
+defendu | 28 December 2026, crude: eyes, groin, neck
+# (b) lives on the ground, locked together (the owner, 26 December: only the good-looking parts of the ground)
+kosen judo | 28 December 2026, on the ground
+ground and pound | 28 December 2026, on the ground
+collegiate wrestling | 28 December 2026, on the ground
+luta livre | 28 December 2026, on the ground
+# (c) two men lean on each other's belt or jacket, then one throw the book has no name or picture for: in our ring they all look the same
+oil wrestling | 28 December 2026, leaning, no throw of its own
+alysh | 28 December 2026, leaning, no throw of its own
+kazakh kures | 28 December 2026, leaning, no throw of its own
+kokh | 28 December 2026, leaning, no throw of its own
+trânta | 28 December 2026, leaning, no throw of its own
+nuba wrestling | 28 December 2026, leaning, no throw of its own
+huka-huka | 28 December 2026, leaning, no throw of its own
+inbuan | 28 December 2026, leaning, no throw of its own
+lucha leonesa | 28 December 2026, leaning, no throw of its own
+lucha canaria | 28 December 2026, leaning, no throw of its own
+koresh | 28 December 2026, leaning, no throw of its own
+gulesh | 28 December 2026, leaning, no throw of its own
+kushti pahlavani | 28 December 2026, leaning, no throw of its own

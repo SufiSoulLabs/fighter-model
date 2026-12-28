@@ -43,7 +43,7 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 | `poses.json`: how the bodies move | the same, `own/`, and `react.json` (blown off his feet, made by `react.py` from the free library in Vesper); bones and knees put right by `bones.py` | `poses.py` |
 | `body.json`: the bodies themselves, skin, hands, builds | MakeHuman's body (CC0, inside the free package anny), `builds.txt`, `hands.json` | `body.py` |
 | `film/man0.json`, `man1.json`, skins: the two film actors | [MHR](https://github.com/facebookresearch/MHR) (Meta, Apache 2.0), `film/muscle.npz` (its maker `film/muscle.py` needs the older MakeHuman actors, which are not kept: the finished file is) | `film/people.py` |
-| `styles.json`: 377 fighters | `styles.txt`, the book, `traits.txt`, `favourites.txt` | `styles.py` |
+| `styles.json`: 352 fighters | `styles.txt`, the book, `traits.txt`, `favourites.txt` | `styles.py` |
 | `stances.json` | `stances.txt`, `steps.txt` | `stances.py` |
 | `brain.npz` | the rules in `ring.py`, about an hour | `train.py` |
 | `mma.json`: the MMA master's picker | the brain, about 4 minutes | `mma.py` |

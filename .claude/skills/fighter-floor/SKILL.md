@@ -1,6 +1,6 @@
 ---
 name: fighter-floor
-description: The floor for anything with fighters - a working, tested model of 376 fighters (boxing, judo, karate, Muay Thai, MMA and hundreds more) that a game or a staged film fight can use at once, with recorded moves, bodies, real fight counts, tools, sources and every mistake already paid for. Use it before building, tuning, judging or animating a fighter, a fight, a fighting style, a fight move, a throw or a combat AI; before searching for fight recordings or fight statistics; and when somebody asks for an opponent that fights in a certain way.
+description: The floor for anything with fighters - a working, tested model of 352 fighters (boxing, judo, karate, Muay Thai, MMA and hundreds more) that a game or a staged film fight can use at once, with recorded moves, bodies, real fight counts, tools, sources and every mistake already paid for. Use it before building, tuning, judging or animating a fighter, a fight, a fighting style, a fight move, a throw or a combat AI; before searching for fight recordings or fight statistics; and when somebody asks for an opponent that fights in a certain way.
 ---
 
 # The fighter floor
