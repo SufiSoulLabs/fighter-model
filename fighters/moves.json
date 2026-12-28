@@ -3,9 +3,9 @@
   "limb": "foot_r",
   "reach": 0.948,
   "height": 1.482,
-  "windup": 0.2,
+  "windup": 0.28,
   "speed": 4.35,
-  "recover": 0.458
+  "recover": 0.394
  },
  "heel": {
   "limb": "foot_l",
@@ -13,15 +13,15 @@
   "height": 1.726,
   "windup": 0.3,
   "speed": 6.7,
-  "recover": 0.458
+  "recover": 0.66
  },
  "scythe": {
   "limb": "foot_l",
   "reach": 0.512,
   "height": 1.888,
-  "windup": 0.2,
+  "windup": 0.304,
   "speed": 9.44,
-  "recover": 0.333
+  "recover": 0.516
  },
  "cross": {
   "limb": "hand_r",
@@ -51,9 +51,9 @@
   "limb": "foot_r",
   "reach": 0.866,
   "height": 1.441,
-  "windup": 0.24,
+  "windup": 0.304,
   "speed": 6.08,
-  "recover": 0.333
+  "recover": 0.516
  },
  "side": {
   "limb": "foot_r",
@@ -93,24 +93,24 @@
   "height": 0.251,
   "windup": 0.22,
   "speed": 7.24,
-  "recover": 0.25,
+  "recover": 0.44,
   "down": 0.8
  },
  "boot": {
   "limb": "foot_r",
   "reach": 0.948,
   "height": 0.879,
-  "windup": 0.24,
+  "windup": 0.28,
   "speed": 1.17,
-  "recover": 0.333
+  "recover": 0.394
  },
  "axe": {
   "limb": "foot_r",
   "reach": 0.918,
   "height": 1.267,
-  "windup": 0.26,
+  "windup": 0.304,
   "speed": 5.35,
-  "recover": 0.208
+  "recover": 0.516
  },
  "spun": {
   "limb": "foot_l",
@@ -118,7 +118,7 @@
   "height": 1.324,
   "windup": 0.3,
   "speed": 5.6,
-  "recover": 0.375
+  "recover": 0.66
  },
  "wheel": {
   "limb": "foot_l",
@@ -126,31 +126,31 @@
   "height": 1.314,
   "windup": 0.36,
   "speed": 8.55,
-  "recover": 0.375
+  "recover": 0.66
  },
  "arc": {
   "limb": "foot_r",
   "reach": 0.793,
   "height": 1.552,
-  "windup": 0.26,
+  "windup": 0.304,
   "speed": 6.9,
-  "recover": 0.417
+  "recover": 0.516
  },
  "low": {
   "limb": "foot_r",
   "reach": 0.939,
   "height": 0.995,
-  "windup": 0.22,
+  "windup": 0.248,
   "speed": 5.44,
-  "recover": 0.667
+  "recover": 0.44
  },
  "high": {
   "limb": "foot_r",
   "reach": 0.646,
   "height": 1.729,
-  "windup": 0.2,
+  "windup": 0.28,
   "speed": 4.14,
-  "recover": 0.458
+  "recover": 0.394
  },
  "crescent": {
   "limb": "foot_l",
@@ -158,7 +158,7 @@
   "height": 1.41,
   "windup": 0.34,
   "speed": 8.02,
-  "recover": 0.25
+  "recover": 0.516
  },
  "lash": {
   "limb": "hand_r",
@@ -188,9 +188,9 @@
   "limb": "foot_r",
   "reach": 0.824,
   "height": 1.537,
-  "windup": 0.26,
+  "windup": 0.304,
   "speed": 3.35,
-  "recover": 0.5
+  "recover": 0.516
  },
  "elbow": {
   "limb": "lowerarm_r",
@@ -208,7 +208,7 @@
   "height": 1.03,
   "windup": 0.3,
   "speed": 1.47,
-  "recover": 0.25,
+  "recover": 0.394,
   "dmg": 7,
   "cost": 11
  },
@@ -218,7 +218,7 @@
   "height": 0.48,
   "windup": 0.27,
   "speed": 3.88,
-  "recover": 0.25,
+  "recover": 0.44,
   "dmg": 5.5,
   "cost": 11
  },
@@ -397,7 +397,7 @@
   "hold": 0,
   "floor": 0,
   "lock": 0,
-  "hips": 0,
+  "hips": 1,
   "clip": "d-osoto"
  },
  "shoulder": {

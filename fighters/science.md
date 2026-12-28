@@ -10,6 +10,9 @@ Rule: whatever is built this way is marked `built`, never `recorded`. A number i
 |---|---|---|---|
 | Ten men without training, same plate, as hard as they could ([Stadler 2026](https://pubmed.ncbi.nlm.nih.gov/41692005/)) | middle values: elbow 922 N, punch 721 N, headbutt 652 N. Knee clearly highest, up to 2,521 N | punch 4.2, elbow 6.5 (1.5 times), knee 7 (1.7 times) | elbow 1.3 times a punch, headbutt 0.9 times, knee at least 2 times |
 | Boxers, straight punch ([Smith 2000](https://pubmed.ncbi.nlm.nih.gov/10902679/)) | back hand: elite 4,800 N, middle 3,722 N, beginner 2,381 N. Front hand: 2,847, 2,283, 1,604 | the level moves the odds only, not the force | front hand 0.6 times the back hand. An expert hits twice as hard as a beginner |
+| Ten elite amateurs, one plate ([Finlay 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10414587/), summary) | jab 1,645 N, straight 2,425, front hook 2,524, back hook 2,624 | jab 3.2, straight 4.2, hook 5.0: jab right, hook a little strong | hook at most 1.1 times the straight |
+| Sixteen cadets, one plate, punch and kick by the same people ([Vagner 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11359016/), table read) | first impact: straight punch 1,023 N, palm 1,968, elbow 1,878, front kick 3,111 | front kick 2.8 to 5.0, straight 4.2, elbow 6.5 | front kicks look too weak |
+| Fourteen karate experts, punches and kicks at the same dummy head (Schwartz 1986, PMID 3944635, summary) | both moved the head "in the same range" | high kicks deal up to twice a punch | open: at the head a kick may be too strong; the two studies above disagree with it on plates |
 | All kicks, a review ([2024](https://pubmed.ncbi.nlm.nih.gov/38535737/)) | round kick is fastest (up to 18.3 m/s), side kick hits hardest (up to 9,015 N) | side kick 5.7, round kick 6.3 | side kick above round kick |
 | Punches, elbows and palms on the ground, MMA ([2020](https://pubmed.ncbi.nlm.nih.gov/33114304/)) | of 91 trained people, elbow and palm passed the force that breaks a skull bone (5.1 kN) in 26 to 27% of blows, a punch in 10% | no palm in the ring | palm a little above the punch |
 | Upper-body blows, a review of many studies ([2020](https://pubmed.ncbi.nlm.nih.gov/32677587/)) | straight punches over 10 m/s | the recorded man reached 4 to 5 m/s: he did not hit at full speed | speed may be raised |
@@ -65,9 +68,9 @@ What was counted. Our numbers beside it: `measure/chains.mjs`.
 
 ## Measured by us on recordings
 
-Kyokushin, adults only, out of the open set (CC0). The ring does not use these yet.
+Kyokushin, adults only, out of the open set (CC0). The ring uses the times, not yet the distances.
 
-Measured on 8 adults (`measure/kyokushin-speed.py`), first movement to furthest point: punch .40 s, front kick .50, low round kick .46, high round kick .53, spinning back kick .40; top speed of wrist or ankle 6.7, 7.2, 8.6, 8.3, 8.1 m/s.
+Measured on 8 adults (`measure/kyokushin-speed.py`), first movement to furthest point: punch .40 s, front kick .50, low round kick .46, high round kick .53, spinning back kick .40; and back until ready again: .55, .52, .58, .68, .87 s (348 blows; in the ring since 28 December, `TIMES` in `measure.py`, scaled to our cross); top speed of wrist or ankle 6.7, 7.2, 8.6, 8.3, 8.1 m/s.
 
 Distance, 6 adults, 142 blows against another adult (`measure/kyokushin-distance.py`), hips to hips, metres on legs of .80:
 

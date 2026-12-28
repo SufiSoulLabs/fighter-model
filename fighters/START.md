@@ -145,12 +145,12 @@ Every tool by the question it answers: [measure/README.md](measure/README.md). R
 
 ## Known to fail today (27 December 2026)
 
-- `words`, new since strength is the same for all (28 December, night): an injured judoka beats a judoka 39 of 100 (wanted 35 at most), a drunken master a boxer 89 (85 at most: the boxer is the weakest of the six).
+- `words`, new since strength is the same for all and the boxer waits for his moment (28 December, late): an injured judoka beats a judoka 43 (35 at most), an angry boxer a calm one 2 (15 at least), a drunk boxer a calm one 4 (10 at least), a slightly drunk one 51 (50 at most). Wait with the conditions until the specialists are done.
 - `words`: a drunk karate fighter beats a calm Muay Thai fighter 1 of 100, wanted 10 to 35, since the specialists have judgement (`sense.json`). Left: the owner wants no work on the drunk now.
 
 Anything else that fails is new.
 
-- `fights.mjs`: 11 to 16 of 90 lines, changing a little with the bouts (run it to see which). `measure/table.mjs`: who wins under 40% needs teaching, not strength.
+- `fights.mjs`: about 18 of 90 lines, changing a little with the bouts (run it to see which). `measure/table.mjs`: who wins under 40% needs teaching, not strength.
 - `words-check.mjs`: one odd between conditions, 24% instead of at least 25 (25.4% over 1,500 bouts, 34 before the combinations: they make a small weakness cost more). It waits with the conditions.
 - `joints`: 3 of 93 clips, `armbar` (knee 163), `hip` and `turn` (elbow 160, 158), each a few degrees over.
 - The master still throws people five times as often as in real MMA: wanted ([mma.txt](mma.txt)); `choke` is hardly ever used.
