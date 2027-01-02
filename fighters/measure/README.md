@@ -10,6 +10,8 @@ How to call one stands in its first lines. `node` for `.mjs` and `.cjs`, the pyt
 | `tools/handbook.py` | does the handbook name every file, and only files that exist |
 | `tools/known.py` | how far are we, style by style |
 | `fights.mjs`, `tools/style.mjs STYLE` | is a style like counted real fights; the same for one style on one line |
+| `alone-ring.py [styles]` | the master kept in ONE style against each of the six: where his skill is weak. First thing to run before `mma.py`. `PACE`, `CALM` |
+| `takedowns.mjs BOUTS "boxing,master"` | the master: wins, throws tried a minute, how many work, blows. `PACE`, `CALM`, `MMA`, `SEED` |
 | `when.mjs STYLE "other style" [bouts]` | at what moment his blows land and what they cost him: ready, just missed, hurt. Shows the skill he lacks |
 | `level.mjs [bouts] [styles]` | the six specialists each against each, with the strength they really hit with (must be 1); `BARE`, `SENSE` try settings |
 | `table.mjs [bouts]` | the same for all 16 styles with real moves: who needs teaching |

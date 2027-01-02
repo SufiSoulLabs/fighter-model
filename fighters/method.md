@@ -39,7 +39,7 @@ In this order; each step is some hundred times cheaper than the next. **Most of 
 1. Mend the rules of the world (what costs breath, when a blow can reach).
 2. Bind an instinct to its moment ("steps back *when a blow is coming*"), as a push on the wish, not as a fine.
 3. Fit the habits to counted real ones (`habits.mjs`, `par.mjs`): a minute.
-4. Teach a small picker on top of the finished brain (`mma.py`): four minutes.
+4. Teach a small picker on top of the finished brain (`mma.py`): seven minutes.
 5. Train the brain: an hour, only with the whole list of changes ready. The last one was not better than the old.
 
 Always: the same rules stand in the training and in the game and are compared to the last digit (`check.py`, `check.mjs`); keep the old brain; note what a trained thing was trained *with*.

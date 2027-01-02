@@ -46,7 +46,7 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 | `styles.json`: 352 fighters | `styles.txt`, the book, `traits.txt`, `favourites.txt` | `styles.py` |
 | `stances.json` | `stances.txt`, `steps.txt` | `stances.py` |
 | `brain.npz` | the rules in `ring.py`, about an hour | `train.py` |
-| `mma.json`: the MMA master's picker | the brain, about 4 minutes | `mma.py` |
+| `mma.json`: the MMA master's picker | the brain, about 7 minutes | `mma.py` |
 | `odds.json`, `model.json` | the brain | `odds.py`, `pack.py` |
 | `chain.json`: combinations | written by hand from [science.md](science.md#which-blow-follows-which) and our own numbers; `stances.py` and `pack.py` carry it into the cards and the model | - |
 | `sense.json`: the good judgement of the six specialists (how much he wants a fitting defence, does not step into a blow, waits for an opening, punishes a miss, sets up big throws; `cover`, `check`, `sprawl`: how well he defends against blows, low kicks, grabs, as his sport trains it) | written by hand, OUR OWN numbers, found with `measure/level.mjs` and `tools/school.mjs`; `stances.py` carries it onto the cards. After a change: `tools/refit-some.sh` | - |
