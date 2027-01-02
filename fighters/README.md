@@ -143,7 +143,7 @@ Train again: `bash fighters/tools/setup.sh WORK`, then `python fighters/train.py
 | Does it throw its favourites? | 70%, by chance 6% |
 | Three bouts watched, which of the 376 is it? | right first 82%, among five 98%, among twenty 99% |
 | Against simple opponents | one blow over and over 76% won, block and poke 93%, pressing anything 73% |
-| Like counted real fights? (`fights.mjs`) | 72 of 90 numbers (28 December) |
+| Like counted real fights? (`fights.mjs`) | 70 of 90 numbers (2 January 2027) |
 | Equally strong, who wins? (`table.mjs`) | the 16 best known styles 13 to 85%: only skill differs, and ten of them have not been taught yet |
 | Any 60 fighters, not only those 16 | the weakest tenth wins 15%, the strongest 80%: **characters and little-known styles are not even yet** |
 

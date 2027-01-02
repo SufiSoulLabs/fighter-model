@@ -1,8 +1,8 @@
 {
- "boxing": {"cover": 20, "check": 2, "sprawl": 2, "halt": 4, "leave": 10, "punish": 20, "wait": 14},
- "kickboxing": {"cover": 20, "check": 20, "sprawl": 2, "halt": 8, "punish": 16, "leave": 10},
- "muay thai": {"cover": 20, "check": 20, "sprawl": 6, "halt": 8, "punish": 16, "leave": 10},
- "freestyle wrestling": {"cover": 4, "sprawl": 18, "timed": 8, "setup": 11, "hold": 5},
- "judo": {"cover": 4, "sprawl": 18, "timed": 6, "setup": 8, "hold": 8, "prey": 1},
- "brazilian jiu-jitsu": {"cover": 4, "sprawl": 12, "setup": 2}
+ "boxing": {"cover": 20, "check": 2, "sprawl": 2, "halt": 4, "leave": 10, "punish": 20, "wait": 14, "read": 10},
+ "kickboxing": {"cover": 20, "check": 20, "sprawl": 2, "halt": 8, "punish": 16, "leave": 10, "read": 10},
+ "muay thai": {"cover": 20, "check": 20, "sprawl": 6, "halt": 8, "punish": 16, "leave": 10, "read": 10},
+ "freestyle wrestling": {"cover": 4, "sprawl": 18, "timed": 8, "setup": 11, "hold": 5, "read": 10},
+ "judo": {"cover": 4, "sprawl": 18, "timed": 6, "setup": 8, "hold": 8, "prey": 1, "read": 10},
+ "brazilian jiu-jitsu": {"cover": 4, "sprawl": 12, "setup": 2, "read": 10}
 }

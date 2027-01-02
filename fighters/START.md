@@ -49,7 +49,7 @@ You start from the finished thing, not from zero: the brain, the bodies, the cou
 | `mma.json`: the MMA master's picker | the brain, about 7 minutes | `mma.py` |
 | `odds.json`, `model.json` | the brain | `odds.py`, `pack.py` |
 | `chain.json`: combinations | written by hand from [science.md](science.md#which-blow-follows-which) and our own numbers; `stances.py` and `pack.py` carry it into the cards and the model | - |
-| `sense.json`: the good judgement of the six specialists (how much he wants a fitting defence, does not step into a blow, waits for an opening, punishes a miss, sets up big throws; `cover`, `check`, `sprawl`: how well he defends against blows, low kicks, grabs, as his sport trains it) | written by hand, OUR OWN numbers, found with `measure/level.mjs` and `tools/school.mjs`; `stances.py` carries it onto the cards. After a change: `tools/refit-some.sh` | - |
+| `sense.json`: the good judgement of the six specialists (how much he wants a fitting defence, does not step into a blow, waits for an opening, punishes a miss, sets up big throws; `cover`, `check`, `sprawl`: how well he defends against blows, low kicks, grabs, as his sport trains it; `wait`: no blow at a man who stands ready; `read`: memory, meets a move more willingly the more often it came) | written by hand, OUR OWN numbers, found with `measure/level.mjs` and `tools/school.mjs`; `stances.py` carries it onto the cards. After a change: `tools/refit-some.sh` | - |
 | `habits.json`, `par.json` | `fights.txt`, `rules.txt`, the model | `habits.mjs`, `par.mjs` |
 
 **How we know that this is true:** on 26 December a fresh copy was followed with nothing else at hand. Moves, bodies, styles, stances and model came out the same to the last byte. It also showed what was missing: one script that ran only on our machine, and four tools we used every day and had never saved. All are in now. The recordings came last and failed: the script did not know where the Kyokushin ones live. Mended, and then `clips.json` and `matched.json` came out the same too. Done again on 27 December after the handbook was put in order: empty folder, `setup.sh` (20 s), `rebuild.sh quick` all the same, every part of `check.sh` but the exam, the MMA master wins as often there. Later that day once more, after all sources went onto one page: a stance source had not reached the made files (mended), then moves, bodies in motion, styles, stances and model the same, every part of `check.sh` run. That evening the whole of it, recordings and bodies too: all the same. Only teaching the master and training the brain were not repeated. **Do it again before every big step, and whenever somebody says the handbook is complete:** `bash fighters/tools/rebuild.sh WORK PYTHON` does all of it and says `same` or `BAD` for each file. Where you have to ask or guess, the handbook is wrong: mend it there and then.
@@ -145,12 +145,12 @@ Every tool by the question it answers: [measure/README.md](measure/README.md). R
 
 ## Known to fail today (27 December 2026)
 
-- `words`, new since strength is the same for all and the boxer waits for his moment (28 December, late): an injured judoka beats a judoka 43 (35 at most), an angry boxer a calm one 2 (15 at least), a drunk boxer a calm one 4 (10 at least), a slightly drunk one 51 (50 at most). Wait with the conditions until the specialists are done.
+- `words`, new since strength is the same for all and the boxer waits for his moment (28 December, late): an injured judoka beats a judoka 43 (35 at most), an angry boxer a calm one 1 (15 at least), a drunk boxer a calm one 3 (10 at least), a champion a rookie 98 (98 at most). Wait with the conditions until the specialists are done.
 - `words`: a drunk karate fighter beats a calm Muay Thai fighter 1 of 100, wanted 10 to 35, since the specialists have judgement (`sense.json`). Left: the owner wants no work on the drunk now.
 
 Anything else that fails is new.
 
-- `fights.mjs`: about 18 of 90 lines, changing a little with the bouts (run it to see which). `measure/table.mjs`: who wins under 40% needs teaching, not strength.
+- `fights.mjs`: about 20 of 90 lines, changing a little with the bouts (run it to see which). `measure/table.mjs`: who wins under 40% needs teaching, not strength.
 - `words-check.mjs`: one odd between conditions, 24% instead of at least 25 (25.4% over 1,500 bouts, 34 before the combinations: they make a small weakness cost more). It waits with the conditions.
 - `joints`: 3 of 93 clips, `armbar` (knee 163), `hip` and `turn` (elbow 160, 158), each a few degrees over.
 - The master still throws people five times as often as in real MMA: wanted ([mma.txt](mma.txt)); `choke` is hardly ever used.
